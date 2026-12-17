@@ -1,10 +1,81 @@
 # 经济金融论文排版
 
-[English](README.md) · [国内中文模板](assets/profiles/cn/) · [国际英文模板](assets/profiles/en/) · [MIT 许可](LICENSE)
+[English](README.md) · [快速开始](#快速开始) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [MIT 许可](LICENSE)
 
-用现有结果制作可编辑的 Word 论文、三线回归表、原生公式、事件研究图和理论机制图。两套模板共用一组模拟的公司债数据，便于直接比较统计口径、章节结构和图表标注。
+用已有的研究结果生成可编辑的 Word 论文、三线回归表、原生公式和图表。可直接运行 Python 脚本，也可通过 [Skill 和 MCP](#skill-和-mcp) 使用。
 
-![公司债利差的两条可能影响路径，使用模拟示例](assets/profiles/cn/mechanism.png)
+两套样稿使用同一组模拟公司债数据。点击题名与摘要可阅读完整的 3 页样稿，点击表格或图可查看大图。
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center"><a href="docs/previews/manuscript-cn.pdf">中文样稿 · PDF</a></th>
+      <th width="50%" align="center"><a href="docs/previews/manuscript-en.pdf">English · PDF</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="docs/previews/manuscript-cn.pdf"><img src="docs/previews/title-cn.png" alt="信息披露与公司债利差的中文样稿，含页眉、题名、摘要及关键词" width="100%"></a>
+      </td>
+      <td align="center">
+        <a href="docs/previews/manuscript-en.pdf"><img src="docs/previews/title-en.png" alt="English manuscript on disclosure and corporate bond spreads, with abstract and keywords" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>三线回归表</strong><br>
+        <a href="docs/previews/table-cn.png"><img src="docs/previews/table-cn.png" alt="三线回归表列出两种规格、聚类标准误及 95% 置信区间。行业内比较的估计值为 −8 个基点。" width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>Regression table</strong><br>
+        <a href="docs/previews/table-en.png"><img src="docs/previews/table-en.png" alt="Two specifications with clustered standard errors and 95% confidence intervals. The within-industry estimate is −8 basis points." width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>事件研究图</strong><br>
+        <a href="assets/profiles/cn/event.png"><img src="assets/profiles/cn/event.png" alt="以 2022 年为参照的逐年利差变化。空心点为参照年，竖线为逐点 95% 置信区间。" width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>Event study</strong><br>
+        <a href="assets/profiles/en/event.png"><img src="assets/profiles/en/event.png" alt="Annual spread differences relative to 2022. The open circle marks the reference year and bars show pointwise 95% intervals." width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>研究思维导图</strong><br>
+        <a href="assets/profiles/cn/mindmap.png"><img src="assets/profiles/cn/mindmap.png" alt="以新增披露要求与公司债利差为中心，分为样本与口径、可检验预测、识别与推断。" width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>Mind map</strong><br>
+        <a href="assets/profiles/en/mindmap.png"><img src="assets/profiles/en/mindmap.png" alt="Research questions grouped by sample and units, predictions, and identification." width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>理论机制图</strong><br>
+        <a href="assets/profiles/cn/mechanism.png"><img src="assets/profiles/cn/mechanism.png" alt="信息透明度提高可能使利差收窄，合规支出增加可能使利差扩大。" width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>Mechanisms</strong><br>
+        <a href="assets/profiles/en/mechanism.png"><img src="assets/profiles/en/mechanism.png" alt="The information channel could lower spreads and compliance costs could raise them." width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>样本筛选图</strong><br>
+        <a href="assets/profiles/cn/flow.png"><img src="assets/profiles/cn/flow.png" alt="初始 240 家企业，剔除报价不全的 36 家和缺少基准收益率的 24 家，保留 180 家。" width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>Sample selection</strong><br>
+        <a href="assets/profiles/en/flow.png"><img src="assets/profiles/en/flow.png" alt="The sample falls from 240 to 180 issuers after excluding 36 without complete quotes and 24 without benchmark yields." width="100%"></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+思维导图供研究构思时单独使用。两份 PDF 均含公式、回归表、事件研究图、理论机制图和样本筛选图。
 
 ## 快速开始
 
@@ -35,16 +106,16 @@ python -I -B -X utf8 scripts/smoke.py
 3. 将实际系数、区间和参照期填入事件图 CSV，修改机制图、样本筛选图、思维导图的 JSON。按 [制图说明](references/chart-usage.md) 输出 SVG，重新导出正文要用的 PNG 后再生成 Word。改动 CSV 不会自动更新表格或嵌图。
 4. 用 `check` 比对表格单元格、内嵌图片、图表标题及注释。程序不估计回归，也不判断识别策略、引文和译文是否准确。不同电脑字体会影响分页，投稿前请逐页检查。
 
-![模拟事件研究，空心点表示参照期，竖线为逐点区间](assets/profiles/cn/event.png)
-
 ## 期刊索引
 
-| 范围 | 期刊 | 指南 | 刊印实例 | 本地检索入口 |
+| 范围 | 期刊 | 指南 | 刊印观察条数 | 本地检索入口 |
 | --- | ---: | ---: | ---: | --- |
 | [国内中文](references/journals-cn.csv) | 10 | 7 | 11 | `docs/index-cn.html` |
 | [国际英文](references/journals-en.csv) | 8 | 7 | 11 | `docs/index-en.html` |
 
-下载后直接打开 HTML 即可离线筛选。原文链接需要联网。单篇刊例只反映该文的处理方式，历史指南可能已经更新。请以目标刊当前要求为准。
+索引覆盖 18 种期刊。22 条版式观察来自 12 种期刊的 18 篇论文（中文 8 篇、英文 10 篇），同一篇论文可有多条记录。另有 14 条指南记录，其中 6 种期刊只收录了指南。样例用于比较排版方法，不能据此推断各类版式的使用频率。
+
+下载后可直接打开 HTML 离线筛选。原文链接需要联网，投稿前请核对目标期刊的最新要求。
 
 ## Skill 和 MCP
 

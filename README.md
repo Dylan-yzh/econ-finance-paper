@@ -1,12 +1,81 @@
 # Econ Finance Paper
 
-[简体中文](README.zh-CN.md) · [English example](assets/profiles/en/) · [中文示例](assets/profiles/cn/) · [MIT license](LICENSE)
+[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [MIT license](LICENSE)
 
-Build editable Word manuscripts for economics and finance, plot event studies, and check that tables and figures match the supplied results. Run the Python scripts directly, load the editorial [skill](SKILL.md), or connect a local MCP client.
+Build editable Word manuscripts, regression tables and figures for economics and finance. Use the Python scripts, the [editorial skill](SKILL.md) or a [local MCP server](#local-mcp-server).
 
-![Simulated bond spread changes around a disclosure rule. The omitted year is marked by an open circle.](assets/profiles/en/event.png)
+Both editions use the same simulated bond data. Select a title to read the three-page PDF. Select any table or figure to enlarge it.
 
-*Illustration with simulated data. The vertical lines show pointwise intervals. The open circle marks the reference period.*
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center"><a href="docs/previews/manuscript-en.pdf">English · PDF</a></th>
+      <th width="50%" align="center"><a href="docs/previews/manuscript-cn.pdf">中文样稿 · PDF</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="docs/previews/manuscript-en.pdf"><img src="docs/previews/title-en.png" alt="English manuscript on disclosure and corporate bond spreads, with abstract and keywords" width="100%"></a>
+      </td>
+      <td align="center">
+        <a href="docs/previews/manuscript-cn.pdf"><img src="docs/previews/title-cn.png" alt="信息披露与公司债利差的中文样稿，含页眉、题名、摘要及关键词" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Regression table</strong><br>
+        <a href="docs/previews/table-en.png"><img src="docs/previews/table-en.png" alt="Two specifications with clustered standard errors and 95% confidence intervals. The within-industry estimate is −8 basis points." width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>三线回归表</strong><br>
+        <a href="docs/previews/table-cn.png"><img src="docs/previews/table-cn.png" alt="三线回归表列出两种规格、聚类标准误及 95% 置信区间。行业内比较的估计值为 −8 个基点。" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Event study</strong><br>
+        <a href="assets/profiles/en/event.png"><img src="assets/profiles/en/event.png" alt="Annual spread differences relative to 2022. The open circle marks the reference year and bars show pointwise 95% intervals." width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>事件研究图</strong><br>
+        <a href="assets/profiles/cn/event.png"><img src="assets/profiles/cn/event.png" alt="以 2022 年为参照的逐年利差变化。空心点为参照年，竖线为逐点 95% 置信区间。" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Mind map</strong><br>
+        <a href="assets/profiles/en/mindmap.png"><img src="assets/profiles/en/mindmap.png" alt="Research questions grouped by sample and units, predictions, and identification." width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>研究思维导图</strong><br>
+        <a href="assets/profiles/cn/mindmap.png"><img src="assets/profiles/cn/mindmap.png" alt="以新增披露要求与公司债利差为中心，分为样本与口径、可检验预测、识别与推断。" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Mechanisms</strong><br>
+        <a href="assets/profiles/en/mechanism.png"><img src="assets/profiles/en/mechanism.png" alt="The information channel could lower spreads and compliance costs could raise them." width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>理论机制图</strong><br>
+        <a href="assets/profiles/cn/mechanism.png"><img src="assets/profiles/cn/mechanism.png" alt="信息透明度提高可能使利差收窄，合规支出增加可能使利差扩大。" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Sample selection</strong><br>
+        <a href="assets/profiles/en/flow.png"><img src="assets/profiles/en/flow.png" alt="The sample falls from 240 to 180 issuers after excluding 36 without complete quotes and 24 without benchmark yields." width="100%"></a>
+      </td>
+      <td align="center">
+        <strong>样本筛选图</strong><br>
+        <a href="assets/profiles/cn/flow.png"><img src="assets/profiles/cn/flow.png" alt="初始 240 家企业，剔除报价不全的 36 家和缺少基准收益率的 24 家，保留 180 家。" width="100%"></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+The mind map is a separate planning aid. Each PDF includes the equation, regression table, event study, mechanism diagram and sample selection chart.
 
 ## Build your first manuscript
 
@@ -44,9 +113,7 @@ python scripts/figures.py event assets/profiles/en/event.csv --base=-1 --xlabel 
 python scripts/figures.py diagram assets/profiles/en/mechanism.json -o mechanism.svg
 ```
 
-![Two possible channels linking disclosure to bond spreads in the simulated example](assets/profiles/en/mechanism.png)
-
-The [English style notes](assets/profiles/en/style.md) distinguish an author's submission requirements from choices observed in print. Browse the [international index](references/journals-en.csv) or [Chinese index](references/journals-cn.csv). For searchable offline copies, open `docs/index-en.html` or `docs/index-cn.html` locally. The 36 records cover 18 journals. Check current author guidelines for your target journal.
+The [English style notes](assets/profiles/en/style.md) distinguish an author's submission requirements from choices observed in print. Browse the [international index](references/journals-en.csv) or [Chinese index](references/journals-cn.csv). For searchable offline copies, open `docs/index-en.html` or `docs/index-cn.html` locally. The index covers 18 journals. It contains 14 guide entries and 22 layout observations from 18 distinct articles across 12 journals. Six journals are represented by guidance alone. These examples illustrate editorial choices. They do not measure how often journals use each format. Check the current guidelines before submitting.
 
 ## Local MCP server
 
