@@ -204,6 +204,7 @@ def event(args, width):
         text(panel, px+10, (y1+y0)/2, ylab, 9, rotate=True)
         text(panel, (x0+x1)/2, y1+28, xlab, 9)
         last_end = -math.inf
+        previous = None
         for t, pos in zip(periods, positions):
             frac = (pos-positions[0]) / (positions[-1]-positions[0]) if len(periods)>1 else .5
             x = x0 + margin + frac*usable
@@ -214,8 +215,18 @@ def event(args, width):
             line(panel, x, y1, x, y1+2.5)
             text(panel, x, y1+13, tick, 8.5)
             if t not in series or series[t][0] == "missing":
+                previous = None
                 continue
             kind, mid, lo, hi = series[t]
+            if args.connect and previous is not None:
+                anchor, px0, py0 = previous
+                if args.categorical or math.isclose(pos-anchor, 1):
+                    segment = element(panel, "line", x1=px0, y1=py0, x2=x, y2=y(mid),
+                                      stroke="#505050", stroke_width=.65, data_join="adjacent")
+                    # Keep lines behind all markers, including the hollow reference point.
+                    panel.remove(segment)
+                    panel.insert(0, segment)
+            previous = pos, x, y(mid)
             point = element(panel, "g", data_period=t, data_kind=kind)
             if kind == "estimate":
                 line(point, x, y(lo), x, y(hi), .9)
@@ -236,6 +247,9 @@ def connector(g, start, end, cfg, defaults, across, gap):
     a, b = start
     c, d = end
     bends = [(a, b), (c-gap, b), (c-7, d), (c-4 if arrow else c, d)]
+    if defaults.get("routing") == "orthogonal":
+        elbow = c - gap / 2
+        bends = [(a, b), (elbow, b), (elbow, d), (c-4 if arrow else c, d)]
     if b == d:
         bends = [bends[0], bends[-1]]
     def coords(pts):
@@ -249,8 +263,9 @@ def connector(g, start, end, cfg, defaults, across, gap):
 def diagram(args, width):
     config = json.loads(args.input.read_text(encoding="utf-8-sig"))
     check(isinstance(config, dict) and "root" in config and
-          set(config) <= {"title","direction","root","outcome","arrow","style"},
-          "Diagram requires root; allowed options: title,direction,outcome,arrow,style")
+          set(config) <= {"title","direction","root","outcome","arrow","style","routing"},
+          "Diagram requires root; allowed options: title,direction,outcome,arrow,style,routing")
+    check(config.get("routing", "direct") in ("direct","orthogonal"), "Invalid connector routing")
     direction = config.get("direction","LR")
     check(direction in ("LR","TB"), "direction must be LR or TB")
     across = direction == "LR"
@@ -348,6 +363,7 @@ def main():
         if kind == "event":
             cli.add_argument("--base", help="Period already included in each panel")
             cli.add_argument("--categorical", action="store_true", help="Equally spaced in first-seen order")
+            cli.add_argument("--connect", action="store_true", help="Join adjacent observed periods only")
             cli.add_argument("--columns", type=int, choices=(1,2), default=1)
             cli.add_argument("--xlabel", default="相对期")
             cli.add_argument("--ylabel", default="估计系数")

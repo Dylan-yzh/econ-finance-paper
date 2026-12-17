@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160mm" height="86.783mm" viewBox="0 0 453.543 246" role="img">
+  <title>Study design</title>
+  <rect x="0" y="0" width="453.543" height="246" fill="white" />
+  <g id="paths">
+    <polyline points="135.514,113.667 148.014,113.667 148.014,41 160.514,41" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="135.514,123 160.514,123" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="135.514,132.333 148.014,132.333 148.014,205 160.514,205" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="293.029,34 305.529,34 305.529,20.5 318.029,20.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="293.029,48 305.529,48 305.529,61.5 318.029,61.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="293.029,116 305.529,116 305.529,102.5 318.029,102.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="293.029,130 305.529,130 305.529,143.5 318.029,143.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="293.029,198 305.529,198 305.529,184.5 318.029,184.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polyline points="293.029,212 305.529,212 305.529,225.5 318.029,225.5" fill="none" stroke="#111" stroke-width="0.74" />
+  </g>
+  <g id="node-1">
+    <rect x="3" y="109" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="69.257" y="126.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Study design</text>
+  </g>
+  <g id="node-2">
+    <rect x="160.514" y="27" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="226.772" y="44.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Question</text>
+  </g>
+  <g id="node-3">
+    <rect x="318.029" y="6.5" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="384.286" y="23.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Shock and timing</text>
+  </g>
+  <g id="node-4">
+    <rect x="318.029" y="47.5" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="384.286" y="64.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Comparison group</text>
+  </g>
+  <g id="node-5">
+    <rect x="160.514" y="109" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="226.772" y="126.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Measurement</text>
+  </g>
+  <g id="node-6">
+    <rect x="318.029" y="88.5" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="384.286" y="105.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Entry and exit</text>
+  </g>
+  <g id="node-7">
+    <rect x="318.029" y="129.5" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="384.286" y="146.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Outcome and unit</text>
+  </g>
+  <g id="node-8">
+    <rect x="160.514" y="191" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="226.772" y="208.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Identification</text>
+  </g>
+  <g id="node-9">
+    <rect x="318.029" y="170.5" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="384.286" y="187.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Pre-trends</text>
+  </g>
+  <g id="node-10">
+    <rect x="318.029" y="211.5" width="132.514" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="384.286" y="228.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Other shocks</text>
+  </g>
+</svg>

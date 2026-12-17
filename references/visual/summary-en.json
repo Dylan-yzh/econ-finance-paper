@@ -1,0 +1,842 @@
+{
+  "all": {
+    "papers": 600,
+    "figure": {
+      "n": 1986,
+      "localized": 1868,
+      "unlocalized": 118,
+      "different_boxes": 1855,
+      "pixel_color": {
+        "color": 1203,
+        "mono": 665
+      },
+      "vector_dash": 191,
+      "large_image": 1085,
+      "panel_text_cue": 49,
+      "shape": {
+        "bar": 270,
+        "diagram": 235,
+        "interval": 218,
+        "line": 737,
+        "map": 92,
+        "matrix": 17,
+        "mixed": 71,
+        "other": 114,
+        "scatter": 102,
+        "unclear": 130
+      },
+      "caption_position": {
+        "above": 362,
+        "below": 1506
+      }
+    },
+    "table": {
+      "n": 2431,
+      "localized": 2219,
+      "unlocalized": 212,
+      "different_boxes": 2219,
+      "pixel_color": {
+        "color": 212,
+        "mono": 2007
+      },
+      "vector_dash": 1,
+      "large_image": 104,
+      "panel_text_cue": 186,
+      "long_vertical": 196,
+      "three_long_horizontal_no_long_vertical": 1001,
+      "numerical_stars": 761,
+      "note_cue": {
+        "below": 977,
+        "none": 1242
+      }
+    },
+    "event": {
+      "n": 16,
+      "kind": {
+        "absent": 2,
+        "interval": 11,
+        "line": 1,
+        "mixed": 1,
+        "scatter": 1
+      },
+      "color": {
+        "color": 7,
+        "mono": 7,
+        "na": 2
+      },
+      "panels": {
+        "1": 2,
+        "2": 6,
+        "4": 4,
+        "5": 1,
+        "9": 1,
+        "unknown": 2
+      },
+      "interval_style": {
+        "band": 1,
+        "bars": 10,
+        "blocks": 1,
+        "na": 3,
+        "none": 1
+      },
+      "connected": {
+        "na": 3,
+        "no": 6,
+        "yes": 7
+      },
+      "matched": {
+        "n": 13,
+        "kind": {
+          "interval": 11,
+          "line": 1,
+          "mixed": 1
+        },
+        "color": {
+          "color": 6,
+          "mono": 7
+        },
+        "panels": {
+          "1": 1,
+          "2": 6,
+          "4": 4,
+          "5": 1,
+          "9": 1
+        },
+        "interval_style": {
+          "band": 1,
+          "bars": 10,
+          "blocks": 1,
+          "none": 1
+        },
+        "connected": {
+          "no": 6,
+          "yes": 7
+        }
+      }
+    },
+    "mechanism": {
+      "n": 19,
+      "kind": {
+        "flow": 1,
+        "line": 1,
+        "mechanism": 15,
+        "mixed": 1,
+        "other": 1
+      },
+      "color": {
+        "color": 5,
+        "mono": 14
+      },
+      "panels": {
+        "1": 17,
+        "2": 1,
+        "4": 1
+      },
+      "structure": {
+        "lr": 13,
+        "na": 3,
+        "other": 3
+      },
+      "matched": {
+        "n": 15,
+        "kind": {
+          "mechanism": 15
+        },
+        "color": {
+          "color": 3,
+          "mono": 12
+        },
+        "panels": {
+          "1": 15
+        },
+        "structure": {
+          "lr": 12,
+          "other": 3
+        }
+      }
+    },
+    "regression": {
+      "n": 30,
+      "kind": {
+        "absent": 1,
+        "table": 29
+      },
+      "color": {
+        "color": 5,
+        "mono": 24,
+        "na": 1
+      },
+      "panels": {
+        "1": 25,
+        "2": 2,
+        "3": 1,
+        "5": 1,
+        "unknown": 1
+      },
+      "vertical": {
+        "na": 1,
+        "no": 26,
+        "yes": 3
+      },
+      "stat": {
+        "na": 1,
+        "other": 8,
+        "se": 11,
+        "t": 3,
+        "unclear": 7
+      },
+      "group_header": {
+        "na": 1,
+        "no": 17,
+        "yes": 12
+      },
+      "note_side": {
+        "above": 1,
+        "below": 26,
+        "na": 1,
+        "none": 2
+      },
+      "stat_detail": {
+        "no_table": 1,
+        "p_ci_se": 1,
+        "p_values": 3,
+        "sd": 2,
+        "se": 11,
+        "se_t_ci": 1,
+        "simulation": 1,
+        "t": 3,
+        "unidentified": 7
+      },
+      "matched": {
+        "n": 29,
+        "kind": {
+          "table": 29
+        },
+        "color": {
+          "color": 5,
+          "mono": 24
+        },
+        "panels": {
+          "1": 25,
+          "2": 2,
+          "3": 1,
+          "5": 1
+        },
+        "vertical": {
+          "no": 26,
+          "yes": 3
+        },
+        "stat": {
+          "other": 8,
+          "se": 11,
+          "t": 3,
+          "unclear": 7
+        },
+        "group_header": {
+          "no": 17,
+          "yes": 12
+        },
+        "note_side": {
+          "above": 1,
+          "below": 26,
+          "none": 2
+        },
+        "stat_detail": {
+          "p_ci_se": 1,
+          "p_values": 3,
+          "sd": 2,
+          "se": 11,
+          "se_t_ci": 1,
+          "simulation": 1,
+          "t": 3,
+          "unidentified": 7
+        }
+      }
+    },
+    "spot_figure": {
+      "n": 35,
+      "kind": {
+        "absent": 2,
+        "bar": 4,
+        "distribution": 2,
+        "flow": 4,
+        "interval": 1,
+        "line": 7,
+        "map": 3,
+        "mechanism": 4,
+        "mixed": 1,
+        "other": 4,
+        "scatter": 3
+      },
+      "color": {
+        "color": 14,
+        "mono": 19,
+        "na": 2
+      },
+      "panels": {
+        "1": 23,
+        "2": 4,
+        "4": 5,
+        "9": 1,
+        "unknown": 2
+      },
+      "structure": {
+        "lr": 3,
+        "na": 27,
+        "other": 3,
+        "tb": 2
+      }
+    },
+    "spot_table": {
+      "n": 35,
+      "kind": {
+        "table": 35
+      },
+      "color": {
+        "color": 7,
+        "mono": 28
+      },
+      "panels": {
+        "1": 34,
+        "2": 1
+      },
+      "vertical": {
+        "no": 32,
+        "yes": 3
+      },
+      "stat": {
+        "na": 25,
+        "other": 5,
+        "se": 2,
+        "t": 1,
+        "unclear": 2
+      }
+    }
+  },
+  "economics": {
+    "papers": 517,
+    "figure": {
+      "n": 1751,
+      "localized": 1645,
+      "unlocalized": 106,
+      "different_boxes": 1632,
+      "pixel_color": {
+        "color": 1113,
+        "mono": 532
+      },
+      "vector_dash": 179,
+      "large_image": 926,
+      "panel_text_cue": 43,
+      "shape": {
+        "bar": 250,
+        "diagram": 130,
+        "interval": 207,
+        "line": 701,
+        "map": 79,
+        "matrix": 12,
+        "mixed": 63,
+        "other": 103,
+        "scatter": 93,
+        "unclear": 113
+      },
+      "caption_position": {
+        "above": 325,
+        "below": 1320
+      }
+    },
+    "table": {
+      "n": 2059,
+      "localized": 1912,
+      "unlocalized": 147,
+      "different_boxes": 1912,
+      "pixel_color": {
+        "color": 187,
+        "mono": 1725
+      },
+      "vector_dash": 1,
+      "large_image": 103,
+      "panel_text_cue": 169,
+      "long_vertical": 188,
+      "three_long_horizontal_no_long_vertical": 815,
+      "numerical_stars": 647,
+      "note_cue": {
+        "below": 932,
+        "none": 980
+      }
+    },
+    "event": {
+      "n": 16,
+      "kind": {
+        "absent": 2,
+        "interval": 11,
+        "line": 1,
+        "mixed": 1,
+        "scatter": 1
+      },
+      "color": {
+        "color": 7,
+        "mono": 7,
+        "na": 2
+      },
+      "panels": {
+        "1": 2,
+        "2": 6,
+        "4": 4,
+        "5": 1,
+        "9": 1,
+        "unknown": 2
+      },
+      "interval_style": {
+        "band": 1,
+        "bars": 10,
+        "blocks": 1,
+        "na": 3,
+        "none": 1
+      },
+      "connected": {
+        "na": 3,
+        "no": 6,
+        "yes": 7
+      },
+      "matched": {
+        "n": 13,
+        "kind": {
+          "interval": 11,
+          "line": 1,
+          "mixed": 1
+        },
+        "color": {
+          "color": 6,
+          "mono": 7
+        },
+        "panels": {
+          "1": 1,
+          "2": 6,
+          "4": 4,
+          "5": 1,
+          "9": 1
+        },
+        "interval_style": {
+          "band": 1,
+          "bars": 10,
+          "blocks": 1,
+          "none": 1
+        },
+        "connected": {
+          "no": 6,
+          "yes": 7
+        }
+      }
+    },
+    "mechanism": {
+      "n": 8,
+      "kind": {
+        "line": 1,
+        "mechanism": 6,
+        "mixed": 1
+      },
+      "color": {
+        "color": 3,
+        "mono": 5
+      },
+      "panels": {
+        "1": 6,
+        "2": 1,
+        "4": 1
+      },
+      "structure": {
+        "lr": 4,
+        "na": 2,
+        "other": 2
+      },
+      "matched": {
+        "n": 6,
+        "kind": {
+          "mechanism": 6
+        },
+        "color": {
+          "color": 1,
+          "mono": 5
+        },
+        "panels": {
+          "1": 6
+        },
+        "structure": {
+          "lr": 4,
+          "other": 2
+        }
+      }
+    },
+    "regression": {
+      "n": 24,
+      "kind": {
+        "absent": 1,
+        "table": 23
+      },
+      "color": {
+        "color": 5,
+        "mono": 18,
+        "na": 1
+      },
+      "panels": {
+        "1": 20,
+        "2": 2,
+        "3": 1,
+        "unknown": 1
+      },
+      "vertical": {
+        "na": 1,
+        "no": 20,
+        "yes": 3
+      },
+      "stat": {
+        "na": 1,
+        "other": 7,
+        "se": 8,
+        "t": 3,
+        "unclear": 5
+      },
+      "group_header": {
+        "na": 1,
+        "no": 15,
+        "yes": 8
+      },
+      "note_side": {
+        "above": 1,
+        "below": 21,
+        "na": 1,
+        "none": 1
+      },
+      "stat_detail": {
+        "no_table": 1,
+        "p_ci_se": 1,
+        "p_values": 3,
+        "sd": 2,
+        "se": 8,
+        "simulation": 1,
+        "t": 3,
+        "unidentified": 5
+      },
+      "matched": {
+        "n": 23,
+        "kind": {
+          "table": 23
+        },
+        "color": {
+          "color": 5,
+          "mono": 18
+        },
+        "panels": {
+          "1": 20,
+          "2": 2,
+          "3": 1
+        },
+        "vertical": {
+          "no": 20,
+          "yes": 3
+        },
+        "stat": {
+          "other": 7,
+          "se": 8,
+          "t": 3,
+          "unclear": 5
+        },
+        "group_header": {
+          "no": 15,
+          "yes": 8
+        },
+        "note_side": {
+          "above": 1,
+          "below": 21,
+          "none": 1
+        },
+        "stat_detail": {
+          "p_ci_se": 1,
+          "p_values": 3,
+          "sd": 2,
+          "se": 8,
+          "simulation": 1,
+          "t": 3,
+          "unidentified": 5
+        }
+      }
+    },
+    "spot_figure": {
+      "n": 28,
+      "kind": {
+        "absent": 1,
+        "bar": 4,
+        "distribution": 2,
+        "flow": 3,
+        "interval": 1,
+        "line": 6,
+        "map": 3,
+        "mechanism": 2,
+        "mixed": 1,
+        "other": 2,
+        "scatter": 3
+      },
+      "color": {
+        "color": 13,
+        "mono": 14,
+        "na": 1
+      },
+      "panels": {
+        "1": 17,
+        "2": 4,
+        "4": 5,
+        "9": 1,
+        "unknown": 1
+      },
+      "structure": {
+        "lr": 2,
+        "na": 23,
+        "other": 2,
+        "tb": 1
+      }
+    },
+    "spot_table": {
+      "n": 28,
+      "kind": {
+        "table": 28
+      },
+      "color": {
+        "color": 7,
+        "mono": 21
+      },
+      "panels": {
+        "1": 27,
+        "2": 1
+      },
+      "vertical": {
+        "no": 25,
+        "yes": 3
+      },
+      "stat": {
+        "na": 18,
+        "other": 5,
+        "se": 2,
+        "t": 1,
+        "unclear": 2
+      }
+    }
+  },
+  "related": {
+    "papers": 83,
+    "figure": {
+      "n": 235,
+      "localized": 223,
+      "unlocalized": 12,
+      "different_boxes": 223,
+      "pixel_color": {
+        "color": 90,
+        "mono": 133
+      },
+      "vector_dash": 12,
+      "large_image": 159,
+      "panel_text_cue": 6,
+      "shape": {
+        "bar": 20,
+        "diagram": 105,
+        "interval": 11,
+        "line": 36,
+        "map": 13,
+        "matrix": 5,
+        "mixed": 8,
+        "other": 11,
+        "scatter": 9,
+        "unclear": 17
+      },
+      "caption_position": {
+        "above": 37,
+        "below": 186
+      }
+    },
+    "table": {
+      "n": 372,
+      "localized": 307,
+      "unlocalized": 65,
+      "different_boxes": 307,
+      "pixel_color": {
+        "color": 25,
+        "mono": 282
+      },
+      "vector_dash": 0,
+      "large_image": 1,
+      "panel_text_cue": 17,
+      "long_vertical": 8,
+      "three_long_horizontal_no_long_vertical": 186,
+      "numerical_stars": 114,
+      "note_cue": {
+        "below": 45,
+        "none": 262
+      }
+    },
+    "event": {
+      "n": 0,
+      "matched": {
+        "n": 0
+      }
+    },
+    "mechanism": {
+      "n": 11,
+      "kind": {
+        "flow": 1,
+        "mechanism": 9,
+        "other": 1
+      },
+      "color": {
+        "color": 2,
+        "mono": 9
+      },
+      "panels": {
+        "1": 11
+      },
+      "structure": {
+        "lr": 9,
+        "na": 1,
+        "other": 1
+      },
+      "matched": {
+        "n": 9,
+        "kind": {
+          "mechanism": 9
+        },
+        "color": {
+          "color": 2,
+          "mono": 7
+        },
+        "panels": {
+          "1": 9
+        },
+        "structure": {
+          "lr": 8,
+          "other": 1
+        }
+      }
+    },
+    "regression": {
+      "n": 6,
+      "kind": {
+        "table": 6
+      },
+      "color": {
+        "mono": 6
+      },
+      "panels": {
+        "1": 5,
+        "5": 1
+      },
+      "vertical": {
+        "no": 6
+      },
+      "stat": {
+        "other": 1,
+        "se": 3,
+        "unclear": 2
+      },
+      "group_header": {
+        "no": 2,
+        "yes": 4
+      },
+      "note_side": {
+        "below": 5,
+        "none": 1
+      },
+      "stat_detail": {
+        "se": 3,
+        "se_t_ci": 1,
+        "unidentified": 2
+      },
+      "matched": {
+        "n": 6,
+        "kind": {
+          "table": 6
+        },
+        "color": {
+          "mono": 6
+        },
+        "panels": {
+          "1": 5,
+          "5": 1
+        },
+        "vertical": {
+          "no": 6
+        },
+        "stat": {
+          "other": 1,
+          "se": 3,
+          "unclear": 2
+        },
+        "group_header": {
+          "no": 2,
+          "yes": 4
+        },
+        "note_side": {
+          "below": 5,
+          "none": 1
+        },
+        "stat_detail": {
+          "se": 3,
+          "se_t_ci": 1,
+          "unidentified": 2
+        }
+      }
+    },
+    "spot_figure": {
+      "n": 7,
+      "kind": {
+        "absent": 1,
+        "flow": 1,
+        "line": 1,
+        "mechanism": 2,
+        "other": 2
+      },
+      "color": {
+        "color": 1,
+        "mono": 5,
+        "na": 1
+      },
+      "panels": {
+        "1": 6,
+        "unknown": 1
+      },
+      "structure": {
+        "lr": 1,
+        "na": 4,
+        "other": 1,
+        "tb": 1
+      }
+    },
+    "spot_table": {
+      "n": 7,
+      "kind": {
+        "table": 7
+      },
+      "color": {
+        "mono": 7
+      },
+      "panels": {
+        "1": 7
+      },
+      "vertical": {
+        "no": 7
+      }
+    }
+  },
+  "coverage": {
+    "candidate_pages": 3770,
+    "checks": 135,
+    "checked_pages": 128,
+    "checked_papers": 87,
+    "color_check": {
+      "agree": 31,
+      "unpaired": 3,
+      "disagree": 1
+    },
+    "vertical_check": {
+      "agree": 32,
+      "unpaired": 3
+    }
+  }
+}

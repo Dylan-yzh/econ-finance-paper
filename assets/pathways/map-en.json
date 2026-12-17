@@ -1,0 +1,44 @@
+{
+  "title": "Study design",
+  "direction": "LR",
+  "routing": "orthogonal",
+  "arrow": false,
+  "root": {
+    "label": "Study design",
+    "children": [
+      {
+        "label": "Question",
+        "children": [
+          {
+            "label": "Shock and timing"
+          },
+          {
+            "label": "Comparison group"
+          }
+        ]
+      },
+      {
+        "label": "Measurement",
+        "children": [
+          {
+            "label": "Entry and exit"
+          },
+          {
+            "label": "Outcome and unit"
+          }
+        ]
+      },
+      {
+        "label": "Identification",
+        "children": [
+          {
+            "label": "Pre-trends"
+          },
+          {
+            "label": "Other shocks"
+          }
+        ]
+      }
+    ]
+  }
+}

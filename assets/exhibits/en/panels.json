@@ -1,0 +1,73 @@
+{
+  "kind": "line",
+  "palette": "duo",
+  "title": "Bond spreads by issuer type (simulated)",
+  "note": "Both panels share a scale. The 2022 observation for highly leveraged unlisted issuers is missing.",
+  "xlabel": "Year",
+  "ylabel": "Bond spread (bp)",
+  "include_zero": false,
+  "x": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "panels": [
+    {
+      "label": "A. Listed issuers",
+      "series": [
+        {
+          "label": "High leverage",
+          "values": [
+            188,
+            172,
+            183,
+            192,
+            178,
+            161
+          ]
+        },
+        {
+          "label": "Low leverage",
+          "values": [
+            147,
+            136,
+            151,
+            155,
+            148,
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B. Unlisted issuers",
+      "series": [
+        {
+          "label": "High leverage",
+          "values": [
+            216,
+            231,
+            null,
+            209,
+            217,
+            201
+          ]
+        },
+        {
+          "label": "Low leverage",
+          "values": [
+            172,
+            158,
+            169,
+            186,
+            178,
+            155
+          ]
+        }
+      ]
+    }
+  ]
+}

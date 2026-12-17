@@ -83,10 +83,10 @@ def validate_spec(spec: Path) -> None:
 def invoke(script: str, directory: Path, *args: object) -> str:
     """Run only a packaged Python entry point, with no shell or caller-defined switches."""
     target = HERE / script
-    if script not in {"figures.py", "journal.py"} or not target.is_file():
+    if script not in {"figures.py", "journal.py", "exhibits.py", "panel_table.py"} or not target.is_file():
         raise ValueError("Required helper is missing in this installation.")
     python = sys.executable
-    if script == "journal.py":
+    if script in {"journal.py", "panel_table.py"}:
         python = os.environ.get("ECON_DOCUMENT_PYTHON") or python
         if not Path(python).is_absolute() or not Path(python).is_file():
             raise ValueError("ECON_DOCUMENT_PYTHON must be an absolute interpreter path.")
@@ -105,7 +105,7 @@ def invoke(script: str, directory: Path, *args: object) -> str:
 
 def write_result(root: Path, dest: str, source: Path, helper: str, action: str,
                  options: tuple[str, ...] = ()) -> dict:
-    ext = ".docx" if action == "build" else ".svg"
+    ext = ".docx" if action == "build" or helper == "panel_table.py" else ".svg"
     local(root, dest, (ext,), True)
     with tempfile.TemporaryDirectory(prefix=".econ-", dir=root) as temp:
         output = Path(temp) / ("result" + ext)
@@ -125,6 +125,7 @@ def make_server(root: Path):
     server = MCPServer("econ-finance-paper", log_level="WARNING")
 
     layout_index = runpy.run_path(str(HERE / "layout.py"))
+    visuals = runpy.run_path(str(HERE / "visual_evidence.py"))
 
     def tool(func):
         @functools.wraps(func)
@@ -149,8 +150,15 @@ def make_server(root: Path):
         fixed += [f"{stem}.{ext}" for stem in ("flow","mindmap","mechanism","event") for ext in ("png","svg")]
         with tempfile.TemporaryDirectory(prefix=".econ-", dir=root) as tmp:
             staged = Path(tmp)
-            for name in fixed:
-                original = template / name
+            assets = HERE.parent / "assets"
+            originals = {name: template / name for name in fixed}
+            for stem in ("forest", "line", "bars", "panels"):
+                originals[stem + ".json"] = assets / "exhibits" / code / (stem + ".json")
+            originals["table.json"] = assets / "panel-tables" / (code + ".json")
+            originals["pathways.json"] = assets / "pathways" / (code + ".json")
+            originals["outline.json"] = assets / "pathways" / ("map-" + code + ".json")
+            fixed = list(originals)
+            for name, original in originals.items():
                 if not original.is_file() or original.is_symlink():
                     raise ValueError("Template assets incomplete.")
                 (staged / name).write_bytes(original.read_bytes())
@@ -206,9 +214,34 @@ def make_server(root: Path):
                                         limit, offset, query)
 
     @tool
+    def visual_evidence(profile: str, feature: str = "figure", journal: str = "",
+                        group: str = "all", shape: str = "", limit: int = 5, offset: int = 0) -> dict:
+        """Look up cn/en figure and table measurements or targeted event, mechanism, regression, spot_table, spot_figure page checks. Use a full journal name. Optional figure shape: line, interval, bar, scatter, diagram, map, matrix, mixed, other, unclear. Candidate and review counts are not journal adoption rates."""
+        return visuals["query"](profile, feature, journal, group, shape, limit, offset)
+
+    def exhibit(profile: str, source: str, output: str, helper: str) -> dict:
+        if profile not in ("cn", "en"):
+            raise ValueError("Choose cn or en.")
+        src = local(root, source, (".json",))
+        if src.stat().st_size > 1024 * 1024:
+            raise ValueError("Use a JSON file up to 1 MiB.")
+        return write_result(root, output, src, helper, profile)
+
+    @tool
+    def draw_exhibit(profile: str, source: str, output: str) -> dict:
+        """Draw a forest plot with supplied bounds, a line chart or grouped bars from a project JSON. Use cn/en and a new SVG path. Line and bar charts can share scales across panels."""
+        return exhibit(profile, source, output, "exhibits.py")
+
+    @tool
+    def build_panel_table(profile: str, source: str, output: str) -> dict:
+        """Build a native Word regression table with grouped headers, panels and explicit SE or t labels from a project JSON. Supply cn/en and a new DOCX path."""
+        return exhibit(profile, source, output, "panel_table.py")
+
+    @tool
     def draw_event(source: str, output: str, base: str | None = None, columns: int = 1,
-                   xlabel: str = "相对期", ylabel: str = "估计系数", categorical: bool = False) -> dict:
-        """Turn a project CSV of periods, estimates and intervals into a new SVG event plot."""
+                   xlabel: str = "相对期", ylabel: str = "估计系数", categorical: bool = False,
+                   connect: bool = False) -> dict:
+        """Create a new SVG from a project CSV of periods, estimates and intervals. Set connect to join adjacent observed periods. A missing period breaks the line."""
         src = local(root, source, (".csv",))
         if columns not in (1, 2) or any(len(v) > 120 for v in (xlabel, ylabel, base or "")):
             raise ValueError("Use one or two columns with short axis labels.")
@@ -217,11 +250,13 @@ def make_server(root: Path):
             opts.append("--base=" + base)
         if categorical:
             opts.append("--categorical")
+        if connect:
+            opts.append("--connect")
         return write_result(root, output, src, "figures.py", "event", tuple(opts))
 
     @tool
     def draw_diagram(source: str, output: str) -> dict:
-        """Render a mechanism, screening flow or mind map JSON tree to a new SVG file."""
+        """Render a mechanism, screening flow or mind map JSON tree to a new SVG file. Use routing=orthogonal for elbow connectors."""
         return write_result(root, output, local(root, source, (".json",)), "figures.py", "diagram")
 
     @tool

@@ -1,0 +1,97 @@
+{
+  "caption": "Table I. Disclosure and corporate bond financing (simulated data)",
+  "groups": [
+    {
+      "label": "Low initial leverage",
+      "columns": ["Baseline", "With controls"]
+    },
+    {
+      "label": "High initial leverage",
+      "columns": ["Baseline", "With controls"]
+    }
+  ],
+  "statistic": "t",
+  "cluster": "issuer",
+  "note_position": "above",
+  "vertical_rules": false,
+  "note": "This example groups issuers by pre-policy leverage. The low and high groups include 85 and 95 issuers, respectively. A dash marks an omitted regressor.",
+  "star_note": "***, ** and * indicate significance at 1%, 5% and 10%, respectively.",
+  "panels": [
+    {
+      "label": "Bond spread (basis points)",
+      "rows": [
+        {
+          "label": "Exposed × Post",
+          "values": ["−6.00*", "−5.40", "−10.00**", "−9.60**"],
+          "stats": ["−1.88", "−1.50", "−2.50", "−2.40"]
+        },
+        {
+          "label": "Log assets",
+          "values": ["—", "−2.40**", "—", "−3.30***"],
+          "stats": ["—", "−2.40", "—", "−3.00"]
+        },
+        {
+          "label": "Return on assets",
+          "values": ["—", "−0.50", "—", "−0.90*"],
+          "stats": ["—", "−1.25", "—", "−1.80"]
+        }
+      ],
+      "summary": [
+        {
+          "label": "Issuer fixed effects",
+          "values": ["Yes", "Yes", "Yes", "Yes"]
+        },
+        {
+          "label": "Year fixed effects",
+          "values": ["Yes", "Yes", "Yes", "Yes"]
+        },
+        {
+          "label": "Observations",
+          "values": ["510", "510", "570", "570"]
+        },
+        {
+          "label": "Adjusted R²",
+          "values": ["0.521", "0.547", "0.493", "0.511"]
+        }
+      ]
+    },
+    {
+      "label": "Maturity at issuance (years)",
+      "rows": [
+        {
+          "label": "Exposed × Post",
+          "values": ["0.080", "0.060", "0.180**", "0.140*"],
+          "stats": ["1.60", "1.20", "2.25", "1.75"]
+        },
+        {
+          "label": "Log assets",
+          "values": ["—", "0.120***", "—", "0.090**"],
+          "stats": ["—", "3.00", "—", "2.25"]
+        },
+        {
+          "label": "Return on assets",
+          "values": ["—", "0.015", "—", "0.010"],
+          "stats": ["—", "1.25", "—", "1.00"]
+        }
+      ],
+      "summary": [
+        {
+          "label": "Issuer fixed effects",
+          "values": ["Yes", "Yes", "Yes", "Yes"]
+        },
+        {
+          "label": "Year fixed effects",
+          "values": ["Yes", "Yes", "Yes", "Yes"]
+        },
+        {
+          "label": "Observations",
+          "values": ["510", "510", "570", "570"]
+        },
+        {
+          "label": "Adjusted R²",
+          "values": ["0.346", "0.365", "0.319", "0.342"]
+        }
+      ]
+    }
+  ]
+}

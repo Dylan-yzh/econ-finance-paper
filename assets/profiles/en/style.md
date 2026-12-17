@@ -31,3 +31,7 @@ The remaining drawings take JSON files of the same name. Preserve the SVG files 
 ## Compare a target journal
 
 Use `journal_layout` with `profile="en"`. Check years, sample size, columns and label sizes against the [journal results](../../../references/layout/report-en.md). Preserve submission fonts and spacing. Inspect a [candidate page](../../../references/layout/audit.md) before copying a caption convention.
+
+## Visual evidence
+
+Use the [English page review](../../../references/visual/report-en.md) to check journal-specific choices. Event estimates may stand alone or be joined for adjacent observations. Check each note for the actual statistic before setting a grouped table. The forest template accepts supplied bounds. Keep a planning outline separate from proposed mechanisms.

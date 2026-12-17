@@ -1,6 +1,6 @@
 # 经济金融论文排版
 
-[English](README.md) · [快速开始](#快速开始) · [版式统计](references/layout/report-cn.md) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [MIT 许可](LICENSE)
+[English](README.md) · [快速开始](#快速开始) · [版式统计](references/layout/report-cn.md) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [图表专项](#图表专项与新模板) · [MIT 许可](LICENSE)
 
 用已有的研究结果生成可编辑的 Word 论文、三线回归表、原生公式和图表。可直接运行 Python 脚本，也可通过 [Skill 和 MCP](#skill-和-mcp) 使用。
 
@@ -77,6 +77,24 @@
 
 思维导图供研究构思时单独使用。两份 PDF 均含公式、回归表、事件研究图、理论机制图和样本筛选图。
 
+## 图表专项与新模板
+
+第二轮重新扫描全部 1,000 篇 PDF。2,940 个图题候选按缩略图外观编码，4,738 个表题候选按几何和像素测量。223 篇中另有 291 个不同页面接受 308 项定向核查。图题候选中 146 个无法可靠分类。100 个机制候选页中确认 84 个有机制图。统计按语言和期刊分别查询。
+
+[中文统计](references/visual/report-cn.md) · [英文统计](references/visual/report-en.md) · [原页核查方法](references/visual/methods.md) · [制图选型](references/chart-usage.md)
+
+下方均为模拟数据或假设路径。横向系数图保留给定的区间端点，折线分面共享刻度，Word 表中的组标题和单元格可以编辑。
+
+<table>
+  <tr><th width="50%">中文</th><th width="50%">English</th></tr>
+  <tr><td><a href="assets/exhibits/cn/forest.svg"><img src="assets/exhibits/cn/forest.svg" width="100%" alt="横向点区间图"></a></td><td><a href="assets/exhibits/en/forest.svg"><img src="assets/exhibits/en/forest.svg" width="100%" alt="Forest plot"></a></td></tr>
+  <tr><td><a href="assets/exhibits/cn/panels.svg"><img src="assets/exhibits/cn/panels.svg" width="100%" alt="同尺度多面板"></a></td><td><a href="assets/exhibits/en/panels.svg"><img src="assets/exhibits/en/panels.svg" width="100%" alt="Shared-scale panels"></a></td></tr>
+  <tr><td><a href="assets/pathways/cn.svg"><img src="assets/pathways/cn.svg" width="100%" alt="直角机制路径"></a></td><td><a href="assets/pathways/en.svg"><img src="assets/pathways/en.svg" width="100%" alt="Mechanism paths"></a></td></tr>
+  <tr><td><a href="assets/panel-tables/cn.png"><img src="assets/panel-tables/cn.png" width="100%" alt="分组表"></a></td><td><a href="assets/panel-tables/en.png"><img src="assets/panel-tables/en.png" width="100%" alt="Grouped table"></a></td></tr>
+</table>
+
+[图表源文件](assets/exhibits/README.md) · [Word 分组回归表](assets/panel-tables/README.md) · [研究思维导图](assets/pathways/map-cn.svg)
+
 ## 1,000 篇已发表论文的版式统计
 
 [中文逐刊报告](references/layout/report-cn.md) · [英文逐刊报告](references/layout/report-en.md) · [页码抽查](references/layout/audit.md) · [复算说明](research/README.md)
@@ -140,7 +158,7 @@ python -I -B -X utf8 scripts/smoke.py
 ## Skill 和 MCP
 
 - 支持 Skill 的客户端可将完整仓库放在技能目录，保留文件夹名称 `econ-finance-paper`，入口为 [SKILL.md](SKILL.md)。只用命令行时无需注册服务。
-- [本机 MCP 配置和九项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
+- [本机 MCP 配置和十二项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
 - 服务通过标准输入输出运行，只处理本地文件。客户端可能将请求和结果交给模型提供方。敏感数据应遵守原始授权和所在机构的共享要求。
 
 ## 版权与来源

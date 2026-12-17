@@ -31,3 +31,7 @@
 ## 按目标刊校准
 
 用 `journal_layout` 查询中文期刊和同组样本，先核对年份、篇数与分栏。报告中的印刷字号只用于比较。表题行、表内数字与表注分开处理。查[逐刊数据](../../../references/layout/report-cn.md)和[复核说明](../../../references/layout/audit.md)。
+
+## 图表选型
+
+[中文原页专项](../../../references/visual/report-cn.md)中，不同期刊的长竖线检出比例差异明显。先对照目标刊，再用分组表的 vertical_rules 和 note_position 设置细节。需要连线的事件研究可用 connect，缺期必须显式记录。比较多个估计值时可用横向点区间图。构思图与理论路径分开。

@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" lang="en" width="160mm" height="63.5mm" viewBox="0 0 453.543 180">
+  <title>Bond spread estimates by specification (simulated)</title>
+  <desc>Each row shows a synthetic estimate and supplied pointwise 95% interval. The rows do not test group differences.</desc>
+  <rect x="0" y="0" width="453.543" height="180" fill="white" />
+  <g id="headers">
+    <line x1="4" y1="3" x2="449.543" y2="3" stroke="#161616" stroke-width="0.9" />
+    <text x="6" y="15" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Specification</text>
+    <text x="344.403" y="15" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Estimate</text>
+    <text x="411.768" y="15" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">95% CI</text>
+    <line x1="4" y1="20" x2="449.543" y2="20" stroke="#161616" stroke-width="0.55" />
+  </g>
+  <text x="6" y="33" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616" font-weight="bold">Main and alternative specifications</text>
+  <g id="row-1">
+    <line x1="264.675" y1="38" x2="264.675" y2="56" stroke="#585858" stroke-width="0.7" stroke-dasharray="3 2" />
+    <text x="15" y="50" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Baseline</text>
+    <text x="344.403" y="50" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−8.00</text>
+    <text x="411.768" y="50" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">[−16.82, 0.82]</text>
+    <line x1="185.388" y1="47" x2="268.54" y2="47" stroke="#161616" stroke-width="0.9" />
+    <line x1="185.388" y1="44.4" x2="185.388" y2="49.6" stroke="#161616" stroke-width="0.85" />
+    <line x1="268.54" y1="44.4" x2="268.54" y2="49.6" stroke="#161616" stroke-width="0.85" />
+    <circle cx="226.964" cy="47" r="2.35" fill="#161616" />
+  </g>
+  <g id="row-2">
+    <line x1="264.675" y1="56" x2="264.675" y2="74" stroke="#585858" stroke-width="0.7" stroke-dasharray="3 2" />
+    <text x="15" y="68" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Shorter window</text>
+    <text x="344.403" y="68" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−6.40</text>
+    <text x="411.768" y="68" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">[−13.30, 1.20]</text>
+    <line x1="201.981" y1="65" x2="270.332" y2="65" stroke="#161616" stroke-width="0.9" />
+    <line x1="201.981" y1="62.4" x2="201.981" y2="67.6" stroke="#161616" stroke-width="0.85" />
+    <line x1="270.332" y1="62.4" x2="270.332" y2="67.6" stroke="#161616" stroke-width="0.85" />
+    <circle cx="234.506" cy="65" r="2.35" fill="#161616" />
+  </g>
+  <g id="row-3">
+    <line x1="264.675" y1="74" x2="264.675" y2="92" stroke="#585858" stroke-width="0.7" stroke-dasharray="3 2" />
+    <text x="15" y="86" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Alternative weights</text>
+    <text x="344.403" y="86" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−7.20</text>
+    <text x="411.768" y="86" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">[−15.60, 2.30]</text>
+    <line x1="191.139" y1="83" x2="275.517" y2="83" stroke="#161616" stroke-width="0.9" />
+    <line x1="191.139" y1="80.4" x2="191.139" y2="85.6" stroke="#161616" stroke-width="0.85" />
+    <line x1="275.517" y1="80.4" x2="275.517" y2="85.6" stroke="#161616" stroke-width="0.85" />
+    <circle cx="230.735" cy="83" r="2.35" fill="#161616" />
+  </g>
+  <text x="6" y="103" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616" font-weight="bold">Subsamples by firm size</text>
+  <g id="row-4">
+    <line x1="264.675" y1="108" x2="264.675" y2="126" stroke="#585858" stroke-width="0.7" stroke-dasharray="3 2" />
+    <text x="15" y="120" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Smaller firms</text>
+    <text x="344.403" y="120" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−10.30</text>
+    <text x="411.768" y="120" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">[−21.80, −0.60]</text>
+    <line x1="161.913" y1="117" x2="261.847" y2="117" stroke="#161616" stroke-width="0.9" />
+    <line x1="161.913" y1="114.4" x2="161.913" y2="119.6" stroke="#161616" stroke-width="0.85" />
+    <line x1="261.847" y1="114.4" x2="261.847" y2="119.6" stroke="#161616" stroke-width="0.85" />
+    <circle cx="216.123" cy="117" r="2.35" fill="#161616" />
+  </g>
+  <g id="row-5">
+    <line x1="264.675" y1="126" x2="264.675" y2="144" stroke="#585858" stroke-width="0.7" stroke-dasharray="3 2" />
+    <text x="15" y="138" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Larger firms</text>
+    <text x="344.403" y="138" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−3.40</text>
+    <text x="411.768" y="138" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">[−11.10, 4.70]</text>
+    <line x1="212.351" y1="135" x2="286.83" y2="135" stroke="#161616" stroke-width="0.9" />
+    <line x1="212.351" y1="132.4" x2="212.351" y2="137.6" stroke="#161616" stroke-width="0.85" />
+    <line x1="286.83" y1="132.4" x2="286.83" y2="137.6" stroke="#161616" stroke-width="0.85" />
+    <circle cx="248.648" cy="135" r="2.35" fill="#161616" />
+  </g>
+  <g id="axis">
+    <line x1="123.26" y1="146" x2="311.813" y2="146" stroke="#161616" stroke-width="0.65" />
+    <line x1="123.26" y1="146" x2="123.26" y2="149" stroke="#161616" stroke-width="0.65" />
+    <text x="123.26" y="159" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">−30</text>
+    <line x1="170.398" y1="146" x2="170.398" y2="149" stroke="#161616" stroke-width="0.65" />
+    <text x="170.398" y="159" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">−20</text>
+    <line x1="217.537" y1="146" x2="217.537" y2="149" stroke="#161616" stroke-width="0.65" />
+    <text x="217.537" y="159" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">−10</text>
+    <line x1="264.675" y1="146" x2="264.675" y2="149" stroke="#161616" stroke-width="0.65" />
+    <text x="264.675" y="159" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">0</text>
+    <line x1="311.813" y1="146" x2="311.813" y2="149" stroke="#161616" stroke-width="0.65" />
+    <text x="311.813" y="159" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">10</text>
+    <text x="226.772" y="174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" fill="#161616">Change in spread (basis points)</text>
+  </g>
+</svg>

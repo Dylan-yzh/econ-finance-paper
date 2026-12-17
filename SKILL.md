@@ -24,6 +24,14 @@ description: 国内中文与国际英文经济、金融及能源环境实证论�
 
 For a submission follow the current author guide. For a published-style comparison, use one language and journal at a time. Cite the denominator and year range, verify candidate pages, and disclose unavailable evidence. If a title is absent, label any broader comparison explicitly.
 
+## 选图与定表 / Match evidence to the question
+
+1. 用 `visual_evidence` 分语言查目标刊。先看样本数，再看形态和原页。figure/table 是候选，mechanism/event/regression 是定向核查。对照 statistics.matched 与总记录数。截图只能表明形态，不能认定推断方法。无 MCP 时用 `python scripts/visual_evidence.py en figure --journal JFQA --shape interval`。见[中文](references/visual/report-cn.md)、[英文](references/visual/report-en.md)和[数据定义](references/visual/methods.md)。
+2. 比较不同规格或群体，用 `draw_exhibit` 的 forest，在相同单位下保留真实区间端点。组间差异须单独检验。趋势用 line，离散类别用 bars，可用同轴多面板。动态估计用 `draw_event`，按证据决定是否 connect。缺失不补零，基期不画误差棒。画累计收益前先确认基准和复利口径。见[中英文模板](assets/exhibits/README.md)。
+3. 回归表先查原始统计量、聚类层级、样本和固定效应，不能从括号或语言猜标准误或 t 值。多组表用 `build_panel_table` 输出[独立可编辑 Word 表](assets/panel-tables/README.md)，按刊决定是否有竖线及表注位置。正文中要比较的精确值仍应保留在表内。
+4. 机制图以可解释的理论路径为主，必要时用直角分支与汇合，注明尚未检验的渠道。构思图去箭头，筛选图核查各分支人数与单位。思维导图不作为已发表机制证据。没有专用渲染器的地图、散点等要说明限制。
+5. Review the target journal before borrowing a form. Use the published page for evidence and a template for execution. Preserve missing values, distinguish pointwise intervals from simultaneous coverage and separate planning maps from tested paths.
+
 ## 决定风格
 
 - 用户给定模板及任务阶段优先。目标明确时查 [刊物证据索引](references/journals.csv) 对应行，辨认历史指南、当前作者要求和正式刊印实例。需要现行细则时查官网原文，核对匿名送审、录用后制版与附录规则，指出实际冲突。分栏、单篇配色、图题位置以及括号里的统计量不可跨刊照套。

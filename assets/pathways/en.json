@@ -1,0 +1,31 @@
+{
+  "title": "Competing hypotheses for bond spreads",
+  "direction": "LR",
+  "routing": "orthogonal",
+  "root": {
+    "label": "Stricter\ndisclosure",
+    "children": [
+      {
+        "label": "Information",
+        "children": [
+          {
+            "label": "More precise\nrisk estimates"
+          }
+        ]
+      },
+      {
+        "label": "Compliance",
+        "style": "dashed",
+        "children": [
+          {
+            "label": "Higher filing\ncosts",
+            "style": "dashed"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "label": "Corporate\nbond spreads"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "bars",
+  "palette": "duo",
+  "title": "Five visual forms among figure candidates",
+  "xlabel": "Visual form",
+  "ylabel": "Share of candidates (%)",
+  "x": [
+    "Line",
+    "Interval",
+    "Bar",
+    "Diagram",
+    "Map"
+  ],
+  "series": [
+    {
+      "label": "Econ/finance (n=1751)",
+      "values": [
+        40.0,
+        11.8,
+        14.3,
+        7.4,
+        4.5
+      ]
+    },
+    {
+      "label": "Related fields (n=235)",
+      "values": [
+        15.3,
+        4.7,
+        8.5,
+        44.7,
+        5.5
+      ]
+    }
+  ]
+}

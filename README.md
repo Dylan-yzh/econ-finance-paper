@@ -1,6 +1,6 @@
 # Econ Finance Paper
 
-[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [Layout data](references/layout/report-en.md) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [MIT license](LICENSE)
+[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [Layout data](references/layout/report-en.md) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [Visual evidence](#visual-evidence-and-new-templates) · [MIT license](LICENSE)
 
 Build editable Word manuscripts, regression tables and figures for economics and finance. Use the Python scripts, the [editorial skill](SKILL.md) or a [local MCP server](#local-mcp-server).
 
@@ -76,6 +76,24 @@ Both editions use the same simulated bond data. Select a title to read the three
 </table>
 
 The mind map is a separate planning aid. Each PDF includes the equation, regression table, event study, mechanism diagram and sample selection chart.
+
+## Visual evidence and new templates
+
+The second pass rescanned all 1,000 PDFs. It covers 2,940 figure candidates coded from thumbnails and 4,738 table candidates measured using geometry and pixels. The targeted review comprised 308 checks on 291 distinct pages from 223 articles. We retained 146 unclear figure candidates. Of 100 first mechanism candidates, 84 showed a mechanism diagram. Query the two languages separately.
+
+[English results](references/visual/report-en.md) · [中文统计](references/visual/report-cn.md) · [Coding and checks](references/visual/methods.md) · [Chart sources](assets/exhibits/README.md)
+
+These examples use simulated data and hypothetical pathways. Forest plots preserve the supplied bounds. Panels share scales. The grouped Word table has editable cells and spanning headers.
+
+<table>
+  <tr><th width="50%">English</th><th width="50%">中文</th></tr>
+  <tr><td><a href="assets/exhibits/en/forest.svg"><img src="assets/exhibits/en/forest.svg" width="100%" alt="Forest plot"></a></td><td><a href="assets/exhibits/cn/forest.svg"><img src="assets/exhibits/cn/forest.svg" width="100%" alt="横向点区间图"></a></td></tr>
+  <tr><td><a href="assets/exhibits/en/panels.svg"><img src="assets/exhibits/en/panels.svg" width="100%" alt="Shared-scale panels"></a></td><td><a href="assets/exhibits/cn/panels.svg"><img src="assets/exhibits/cn/panels.svg" width="100%" alt="同尺度多面板"></a></td></tr>
+  <tr><td><a href="assets/pathways/en.svg"><img src="assets/pathways/en.svg" width="100%" alt="Mechanism paths"></a></td><td><a href="assets/pathways/cn.svg"><img src="assets/pathways/cn.svg" width="100%" alt="直角机制路径"></a></td></tr>
+  <tr><td><a href="assets/panel-tables/en.png"><img src="assets/panel-tables/en.png" width="100%" alt="Grouped table"></a></td><td><a href="assets/panel-tables/cn.png"><img src="assets/panel-tables/cn.png" width="100%" alt="分组表"></a></td></tr>
+</table>
+
+[Grouped Word tables](assets/panel-tables/README.md) · [Research outline](assets/pathways/map-en.svg) · [Connected event study](assets/pathways/event-en.svg)
 
 ## Layouts in 1,000 published papers
 
@@ -158,13 +176,16 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `create_cn_paper` | `{"folder":"Example-CN"}` |
 | `journal_layout` | `{"profile":"en","journal":"JFQA"}` |
 | `find_layout_examples` | `{"profile":"cn","journal":"财经研究","feature":"event","limit":3}` |
+| `visual_evidence` | `{"profile":"en","feature":"figure","shape":"interval","limit":3}` |
+| `draw_exhibit` | `{"profile":"en","source":"Example-EN/forest.json","output":"estimates.svg"}` |
+| `build_panel_table` | `{"profile":"en","source":"Example-EN/table.json","output":"grouped.docx"}` |
 | `find_evidence` | `{"profile":"en","query":"Energy Policy","limit":3}` |
 | `draw_event` | `{"source":"Example-EN/event.csv","output":"event.svg","xlabel":"Year","ylabel":"Spread change (bp)"}` |
 | `draw_diagram` | `{"source":"Example-EN/flow.json","output":"flow.svg"}` |
 | `build_paper` | `{"source":"Example-EN/paper.json","output":"draft.docx"}` |
 | `check_paper` | `{"source":"draft.docx","spec":"Example-EN/paper.json"}` |
 
-Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all nine tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
+Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all twelve tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
 
 ## License and sources
 

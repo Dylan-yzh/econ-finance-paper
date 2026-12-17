@@ -14,3 +14,25 @@ Python 3.10+ 标准库即可运行。以下从技能根目录调用，输入均�
 从末端分支连接到共同结果时，连线沿用该分支末端的线型和箭头设置。若在 outcome 中指定 style 或 arrow，对应设置对所有汇入线生效。
 
 宽度用 --width-mm 调整。渲染后按成稿宽度检查标签遮挡、符号缺失、图内外单位及灰度效果。需要 Word 嵌图时可用本地 SVG 渲染器生成 300 至 600 dpi PNG 并同时交付矢量源。
+
+## 按证据选图 / Choose an exhibit
+
+先查[中文原页记录](visual/report-cn.md)或[英文原页记录](visual/report-en.md)，再确认目标刊和研究目的。原页观察与本工具的模拟示例分开使用。
+
+| 比较对象 / Question | 输入与实现 / Inputs and output |
+| --- | --- |
+| 跨规格比较 / Comparable estimates | [横向点区间图](../assets/exhibits/cn/forest.json)直接使用点估计与上下端点，零线适合差值。Comparisons across subgroups still need a formal difference test. |
+| 多序列或多面板 / Shared axes | [折线与柱图](../assets/exhibits/README.md)支持 2 或 4 个同尺度面板。Use separate axes for different units. Supply null for gaps. |
+| 年度动态 / Event study | `draw_event` 默认不连线。可选 `connect=true` 或 CLI `--connect`。Only consecutive numeric periods one unit apart or adjacent categorical positions can connect. Explicit missing rows break the path. Normalized bases keep a hollow marker and no interval. |
+| 理论机制 / Proposed channels | [中文](../assets/pathways/cn.json) · [English](../assets/pathways/en.json)。`routing="orthogonal"` 选择直角连接，`direct` 保留原样。Explain solid and dashed branches. Do not imply tested mediation. |
+| 思维导图 / Research outline | [中文](../assets/pathways/map-cn.json) · [English](../assets/pathways/map-en.json)。无箭头并列节点。Keep the planning map separate from the causal argument. Inspect high-degree branching and redraw if edges overlap. |
+| 跨列表头与多组回归 / Panel tables | [Word 分组表](../assets/panel-tables/README.md)独立生成可编辑表格。Specify the actual statistic and cluster unit. Copy the table into the manuscript and recheck the page break. |
+
+```sh
+python scripts/figures.py event assets/profiles/cn/event.csv --connect --xlabel 相对年份 --ylabel 利差变化（基点） -o connected.svg
+python scripts/figures.py diagram assets/pathways/map-en.json -o outline.svg
+python scripts/exhibits.py en assets/exhibits/en/forest.json -o estimates.svg
+python scripts/panel_table.py cn assets/panel-tables/cn.json -o grouped.docx
+```
+
+样本库还能检索地图、散点与热图。当前没有为这些形态提供专用渲染器。These search categories do not imply renderer support.

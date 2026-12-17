@@ -30,3 +30,22 @@ Source pages can move or replace a file. The two paper CSVs are the frozen selec
 ## 中文说明
 
 默认命令只读校验两套 CSV 和整刊汇总。只查询统计无需安装 PDF 解析器。重测全文时需要自行持有与清单哈希完全一致的合法副本。文件名不限，按内容校验。单篇中文提取参数用 `--lang zh`，查询中文统计则用 `cn`。包含资料库封面的论文按表中 `cover_pages` 跳过封面，返回的页码仍以整个 PDF 为准。脚本不联网，不保存原文内容。
+
+## Verify the visual evidence / 图表专项复核
+
+Run the lightweight checks first. The journal rollups are computed from the candidate and visual coding files. The verifier also checks the page selection for the targeted review. Add `--write` to replace only the two visual summaries and two visual journal CSVs.
+
+```sh
+python -I -B -X utf8 research/verify_visual.py
+python -I -B -X utf8 scripts/visual_evidence.py cn mechanism --limit 2
+python -I -B -X utf8 scripts/visual_evidence.py en figure --shape interval --journal JFQA
+```
+
+Optional PDF verification runs independently of the MCP environment. Use a separate Python 3.13 environment. The following commands need exact local copies, use CPU and make no network calls after installing the dependencies. They reproduce the object CSVs only. Visual annotations are separate, fixed observations. The comparison checks text-normalized CSV content. To write new measurements instead, add `--output` with a new directory name.
+
+```sh
+python -m pip install -r research/visual-requirements.txt
+python -I -B -X utf8 research/visual_scan.py "/path/to/local/pdfs" --jobs 4
+```
+
+查看[分类与测量方法](../references/visual/methods.md)。轻量校验复算分组统计、检查原页抽取和编号。PDF 重测会逐篇扫描、渲染候选页、核对像素和几何指标。缩略图判断和定向原页判断为固定输入，无法仅由几何测量复原。

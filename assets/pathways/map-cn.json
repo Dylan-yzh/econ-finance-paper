@@ -1,0 +1,44 @@
+{
+  "title": "研究设计核对",
+  "direction": "LR",
+  "routing": "orthogonal",
+  "arrow": false,
+  "root": {
+    "label": "研究设计核对",
+    "children": [
+      {
+        "label": "研究问题",
+        "children": [
+          {
+            "label": "冲击与时点"
+          },
+          {
+            "label": "比较对象"
+          }
+        ]
+      },
+      {
+        "label": "样本与测量",
+        "children": [
+          {
+            "label": "进入与退出"
+          },
+          {
+            "label": "结果与单位"
+          }
+        ]
+      },
+      {
+        "label": "识别风险",
+        "children": [
+          {
+            "label": "事前趋势"
+          },
+          {
+            "label": "同期冲击"
+          }
+        ]
+      }
+    ]
+  }
+}

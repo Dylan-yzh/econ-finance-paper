@@ -1,0 +1,46 @@
+{
+  "kind": "bars",
+  "title": "Changes in capital spending by industry (simulated)",
+  "note": "Each bar reports a descriptive year-over-year change in percentage points.",
+  "xlabel": "Industry",
+  "ylabel": "Capex share change (pp)",
+  "x": [
+    "Manufacturing",
+    "Mining",
+    "Construction",
+    "Transport",
+    "Utilities"
+  ],
+  "series": [
+    {
+      "label": "2023",
+      "values": [
+        0.8,
+        -0.9,
+        0.4,
+        0.3,
+        1.4
+      ]
+    },
+    {
+      "label": "2024",
+      "values": [
+        1.4,
+        -0.4,
+        -0.7,
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "label": "2025",
+      "values": [
+        1.1,
+        0.3,
+        -0.1,
+        1.3,
+        0.5
+      ]
+    }
+  ]
+}

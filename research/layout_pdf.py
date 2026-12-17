@@ -189,7 +189,7 @@ def measure(path, lang, skip=0, audit=None):
         return _scan(doc, path, lang, skip, audit)
 
 
-def _scan(doc, path, lang, skip, audit):
+def _scan(doc, path, lang, skip, audit, on_caption=None):
     if not doc.is_pdf or doc.needs_pass or not 0 <= skip < len(doc):
         raise ValueError("Unreadable document or invalid cover count")
     sizes, fonts, leads, columns, counts = (Counter() for _ in range(5))
@@ -278,6 +278,8 @@ def _scan(doc, path, lang, skip, audit):
                     for z in rows
                     if y - 9 <= z[2] < y + 42 and z[3] >= x - 30 and z[1] <= x1 + 30
                 )
+                if on_caption is not None:
+                    on_caption(i, kind, num, row, near)
                 if kind == "figure":
                     if EVENT.search(near):
                         counts["event"] += 1

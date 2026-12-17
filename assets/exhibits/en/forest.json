@@ -1,0 +1,45 @@
+{
+  "kind": "forest",
+  "title": "Bond spread estimates by specification (simulated)",
+  "note": "Each row shows a synthetic estimate and supplied pointwise 95% interval. The rows do not test group differences.",
+  "xlabel": "Change in spread (basis points)",
+  "interval": "95% CI",
+  "digits": 2,
+  "rows": [
+    {
+      "group": "Main and alternative specifications",
+      "label": "Baseline",
+      "estimate": -8.0,
+      "lo": -16.82,
+      "hi": 0.82
+    },
+    {
+      "group": "Main and alternative specifications",
+      "label": "Shorter window",
+      "estimate": -6.4,
+      "lo": -13.3,
+      "hi": 1.2
+    },
+    {
+      "group": "Main and alternative specifications",
+      "label": "Alternative weights",
+      "estimate": -7.2,
+      "lo": -15.6,
+      "hi": 2.3
+    },
+    {
+      "group": "Subsamples by firm size",
+      "label": "Smaller firms",
+      "estimate": -10.3,
+      "lo": -21.8,
+      "hi": -0.6
+    },
+    {
+      "group": "Subsamples by firm size",
+      "label": "Larger firms",
+      "estimate": -3.4,
+      "lo": -11.1,
+      "hi": 4.7
+    }
+  ]
+}

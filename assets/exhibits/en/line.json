@@ -1,0 +1,55 @@
+{
+  "kind": "line",
+  "title": "Cumulative abnormal returns around disclosure (simulated)",
+  "note": "Synthetic returns use a market model benchmark and accumulate from day −5. The vertical line marks disclosure.",
+  "xlabel": "Trading days relative to disclosure",
+  "ylabel": "CAR (%)",
+  "reference": 0,
+  "x": [
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "series": [
+    {
+      "label": "High leverage",
+      "values": [
+        0.02,
+        -0.05,
+        0.06,
+        0.12,
+        0.18,
+        0.51,
+        0.72,
+        0.67,
+        0.74,
+        0.87,
+        0.85
+      ]
+    },
+    {
+      "label": "Low leverage",
+      "values": [
+        -0.03,
+        0.06,
+        0.01,
+        -0.08,
+        0.08,
+        0.18,
+        0.2,
+        0.35,
+        0.29,
+        0.24,
+        0.31
+      ]
+    }
+  ]
+}
