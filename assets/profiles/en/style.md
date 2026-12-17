@@ -27,3 +27,7 @@ The file paper.json expects mechanism.png, flow.png and event.png in the same di
 ```
 
 The remaining drawings take JSON files of the same name. Preserve the SVG files and export each manuscript figure as a 300–600 dpi PNG at its final aspect ratio. Run build_paper with an unused output name, then run check_paper against the same specification. Inspect the rendered pages for broken lines, clipped labels and page breaks. This workflow does not estimate a regression.
+
+## Compare a target journal
+
+Use `journal_layout` with `profile="en"`. Check years, sample size, columns and label sizes against the [journal results](../../../references/layout/report-en.md). Preserve submission fonts and spacing. Inspect a [candidate page](../../../references/layout/audit.md) before copying a caption convention.

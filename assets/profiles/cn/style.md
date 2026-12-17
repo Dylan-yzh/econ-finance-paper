@@ -27,3 +27,7 @@
 ```
 
 其余三图从同名 JSON 生成。重制图形后保留 SVG，按输出比例将正文三图导出为 300 至 600 dpi 的 PNG，再用 build_paper 另存 Word，使用 check_paper 比对表格、图和注释。最后逐页检查断行、区间端点、字号和留白。程序不会根据 CSV 重估回归。
+
+## 按目标刊校准
+
+用 `journal_layout` 查询中文期刊和同组样本，先核对年份、篇数与分栏。报告中的印刷字号只用于比较。表题行、表内数字与表注分开处理。查[逐刊数据](../../../references/layout/report-cn.md)和[复核说明](../../../references/layout/audit.md)。

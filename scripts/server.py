@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path, PureWindowsPath
 import re
+import runpy
 import stat
 import subprocess
 import sys
@@ -123,6 +124,8 @@ def write_result(root: Path, dest: str, source: Path, helper: str, action: str,
 def make_server(root: Path):
     server = MCPServer("econ-finance-paper", log_level="WARNING")
 
+    layout_index = runpy.run_path(str(HERE / "layout.py"))
+
     def tool(func):
         @functools.wraps(func)
         def handle(*args, **kwargs):
@@ -187,6 +190,20 @@ def make_server(root: Path):
             hits = [{f: row.get(f) or "" for f in FIELDS} for row in reader
                     if any(phrase in (row.get(f) or "").casefold() for f in FIELDS)]
         return {"count": len(hits), "offset": offset, "items": hits[offset:offset + limit]}
+
+    @tool
+    def journal_layout(profile: str, journal: str = "", group: str = "all",
+                       year_from: int = 0, year_to: int = 0) -> dict:
+        """Summarize published layouts, one language at a time. Use cn or en, an optional full journal title or explicit alias, group all/economics/related and inclusive metadata years (zero unbounded). Returns sample sizes, columns, point sizes, page dimensions and candidate counts. Not submission rules."""
+        return layout_index["summary"](profile, journal, group, year_from, year_to)
+
+    @tool
+    def find_layout_examples(profile: str, feature: str = "table", journal: str = "",
+                             group: str = "all", year_from: int = 0, year_to: int = 0,
+                             limit: int = 5, offset: int = 0, query: str = "") -> dict:
+        """Find cited paper IDs, URLs and first PDF candidate pages in cn or en. Features: body (article only, pdf_page is null), table, figure, three_rule, regression, event, mechanism, se, tstat, ci, note. Filter by journal, group, years, title/DOI/ID query. Inspect before citing. Never fetches a PDF."""
+        return layout_index["examples"](profile, feature, journal, group, year_from, year_to,
+                                        limit, offset, query)
 
     @tool
     def draw_event(source: str, output: str, base: str | None = None, columns: int = 1,

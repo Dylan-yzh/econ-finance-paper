@@ -1,0 +1,317 @@
+{
+  "all": {
+    "papers": 400,
+    "journals": 16,
+    "papers_by_journal": {
+      "上海财经大学学报": 45,
+      "东北大学学报（社会科学版）": 20,
+      "中央财经大学学报": 32,
+      "人口研究": 13,
+      "地理学报": 12,
+      "地理研究": 12,
+      "地理科学进展": 12,
+      "外国经济与管理": 32,
+      "科技进步与对策": 18,
+      "科研管理": 20,
+      "经济地理": 30,
+      "经济理论与经济管理": 16,
+      "经济科学": 50,
+      "自然资源学报": 15,
+      "财经研究": 51,
+      "资源科学": 22
+    },
+    "pages": 6050,
+    "metadata_years": [
+      2022,
+      2026
+    ],
+    "columns": {
+      "one": 258,
+      "two": 142,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "distributions": {
+      "body_pt": {
+        "n": 400,
+        "median": 10.3,
+        "q1": 9.7,
+        "q3": 10.5
+      },
+      "line_pitch_pt": {
+        "n": 259,
+        "median": 15.1,
+        "q1": 13.0,
+        "q3": 15.7
+      },
+      "table_label_pt": {
+        "n": 372,
+        "median": 9.0,
+        "q1": 8.8,
+        "q3": 9.1
+      },
+      "figure_label_pt": {
+        "n": 287,
+        "median": 9.0,
+        "q1": 8.8,
+        "q3": 9.0
+      },
+      "page_width_mm": {
+        "n": 400,
+        "median": 209.9,
+        "q1": 191.0,
+        "q3": 210.0
+      },
+      "page_height_mm": {
+        "n": 400,
+        "median": 291.0,
+        "q1": 266.0,
+        "q3": 297.0
+      },
+      "pages": {
+        "n": 400,
+        "median": 15.0,
+        "q1": 12.0,
+        "q3": 17.0
+      },
+      "tables": {
+        "n": 400,
+        "median": 6.0,
+        "q1": 4.0,
+        "q3": 8.0
+      },
+      "figures": {
+        "n": 400,
+        "median": 2.0,
+        "q1": 0.0,
+        "q3": 4.0
+      }
+    },
+    "font_tags_top5": {
+      "FZSSK--GBK1-0": 284,
+      "shcd_fzss.ttf": 45,
+      "SimSun": 21,
+      "FZSSJW--GB1-0": 20,
+      "SSJ-PK74820000002": 6
+    },
+    "font_tag_n": 384,
+    "papers_with_candidate": {
+      "table": 372,
+      "figure": 287,
+      "three_rule": 149,
+      "regression": 211,
+      "event": 44,
+      "mechanism": 81,
+      "se": 197,
+      "tstat": 120,
+      "ci": 63,
+      "note": 307
+    },
+    "table_candidates": 2307,
+    "figure_candidates": 954
+  },
+  "economics": {
+    "papers": 224,
+    "journals": 6,
+    "papers_by_journal": {
+      "上海财经大学学报": 45,
+      "中央财经大学学报": 32,
+      "经济地理": 30,
+      "经济理论与经济管理": 16,
+      "经济科学": 50,
+      "财经研究": 51
+    },
+    "pages": 3505,
+    "metadata_years": [
+      2022,
+      2026
+    ],
+    "columns": {
+      "one": 174,
+      "two": 50,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "distributions": {
+      "body_pt": {
+        "n": 224,
+        "median": 10.3,
+        "q1": 9.9,
+        "q3": 10.3
+      },
+      "line_pitch_pt": {
+        "n": 116,
+        "median": 15.25,
+        "q1": 12.0,
+        "q3": 15.7
+      },
+      "table_label_pt": {
+        "n": 207,
+        "median": 9.0,
+        "q1": 9.0,
+        "q3": 9.1
+      },
+      "figure_label_pt": {
+        "n": 148,
+        "median": 9.0,
+        "q1": 8.95,
+        "q3": 9.1
+      },
+      "page_width_mm": {
+        "n": 224,
+        "median": 209.9,
+        "q1": 209.9,
+        "q3": 210.0
+      },
+      "page_height_mm": {
+        "n": 224,
+        "median": 297.0,
+        "q1": 291.0,
+        "q3": 297.0
+      },
+      "pages": {
+        "n": 224,
+        "median": 15.0,
+        "q1": 14.0,
+        "q3": 17.0
+      },
+      "tables": {
+        "n": 224,
+        "median": 6.0,
+        "q1": 4.0,
+        "q3": 8.0
+      },
+      "figures": {
+        "n": 224,
+        "median": 2.0,
+        "q1": 0.0,
+        "q3": 3.0
+      }
+    },
+    "font_tags_top5": {
+      "FZSSK--GBK1-0": 128,
+      "shcd_fzss.ttf": 45,
+      "SimSun": 21,
+      "FZSSJW--GB1-0": 20
+    },
+    "font_tag_n": 214,
+    "papers_with_candidate": {
+      "table": 207,
+      "figure": 148,
+      "three_rule": 36,
+      "regression": 114,
+      "event": 30,
+      "mechanism": 32,
+      "se": 125,
+      "tstat": 74,
+      "ci": 35,
+      "note": 181
+    },
+    "table_candidates": 1332,
+    "figure_candidates": 477
+  },
+  "related": {
+    "papers": 176,
+    "journals": 10,
+    "papers_by_journal": {
+      "东北大学学报（社会科学版）": 20,
+      "人口研究": 13,
+      "地理学报": 12,
+      "地理研究": 12,
+      "地理科学进展": 12,
+      "外国经济与管理": 32,
+      "科技进步与对策": 18,
+      "科研管理": 20,
+      "自然资源学报": 15,
+      "资源科学": 22
+    },
+    "pages": 2545,
+    "metadata_years": [
+      2022,
+      2026
+    ],
+    "columns": {
+      "one": 84,
+      "two": 92,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "distributions": {
+      "body_pt": {
+        "n": 176,
+        "median": 10.3,
+        "q1": 9.7,
+        "q3": 10.5
+      },
+      "line_pitch_pt": {
+        "n": 143,
+        "median": 15.0,
+        "q1": 14.3,
+        "q3": 15.6
+      },
+      "table_label_pt": {
+        "n": 165,
+        "median": 8.8,
+        "q1": 8.2,
+        "q3": 9.0
+      },
+      "figure_label_pt": {
+        "n": 139,
+        "median": 8.8,
+        "q1": 8.2,
+        "q3": 9.0
+      },
+      "page_width_mm": {
+        "n": 176,
+        "median": 201.0,
+        "q1": 187.0,
+        "q3": 216.0
+      },
+      "page_height_mm": {
+        "n": 176,
+        "median": 276.25,
+        "q1": 260.0,
+        "q3": 291.0
+      },
+      "pages": {
+        "n": 176,
+        "median": 15.0,
+        "q1": 11.0,
+        "q3": 17.0
+      },
+      "tables": {
+        "n": 176,
+        "median": 6.0,
+        "q1": 4.0,
+        "q3": 7.0
+      },
+      "figures": {
+        "n": 176,
+        "median": 2.0,
+        "q1": 1.0,
+        "q3": 4.0
+      }
+    },
+    "font_tags_top5": {
+      "FZSSK--GBK1-0": 156,
+      "SSJ-PK74820000002": 6,
+      "SSJ-PK748200001c7": 6,
+      "SSJ-PK748200001ee": 2
+    },
+    "font_tag_n": 170,
+    "papers_with_candidate": {
+      "table": 165,
+      "figure": 139,
+      "three_rule": 113,
+      "regression": 97,
+      "event": 14,
+      "mechanism": 49,
+      "se": 72,
+      "tstat": 46,
+      "ci": 28,
+      "note": 126
+    },
+    "table_candidates": 975,
+    "figure_candidates": 477
+  }
+}

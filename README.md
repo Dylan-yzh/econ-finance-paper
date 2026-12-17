@@ -1,6 +1,6 @@
 # Econ Finance Paper
 
-[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [MIT license](LICENSE)
+[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [Layout data](references/layout/report-en.md) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [MIT license](LICENSE)
 
 Build editable Word manuscripts, regression tables and figures for economics and finance. Use the Python scripts, the [editorial skill](SKILL.md) or a [local MCP server](#local-mcp-server).
 
@@ -77,6 +77,26 @@ Both editions use the same simulated bond data. Select a title to read the three
 
 The mind map is a separate planning aid. Each PDF includes the equation, regression table, event study, mechanism diagram and sample selection chart.
 
+## Layouts in 1,000 published papers
+
+[English results](references/layout/report-en.md) · [中文统计](references/layout/report-cn.md) · [Page checks](references/layout/audit.md) · [Reproduce](research/README.md)
+
+| Sample | Journals | Papers | Article pages | Mostly one column | Median body size |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [English · ABDC](references/layout/journals-en.csv) | 35 | 600 | 15,878 | 506/600 | 10.0 pt |
+| [Chinese · CSSCI](references/layout/journals-cn.csv) | 16 | 400 | 6,050 | 258/400 | 10.3 pt |
+
+These are measurements of accessible published PDFs. The sample includes related management and applied fields. Select `--group economics` to restrict the comparison. Each paper has the same weight within its language. Use the target journal's current instructions for submissions.
+
+```sh
+python scripts/layout.py en --journal JFQA
+python scripts/layout.py cn --journal 财经研究 --feature event --limit 3
+```
+
+Use a full journal title or a supported alias. Partial matches return suggestions only, even when just one title looks similar.
+
+The queries use the packaged [English](references/layout/papers-en.csv) and [Chinese](references/layout/papers-cn.csv) indexes offline. Match an article by ID, DOI or title with `--feature body --query`. Page numbers include repository covers. Check the linked page before citing a feature. PDF files are not redistributed.
+
 ## Build your first manuscript
 
 Use Python 3.10 or later. The package versions in this release were tested with Python 3.13. Run these commands in a fresh checkout.
@@ -113,7 +133,7 @@ python scripts/figures.py event assets/profiles/en/event.csv --base=-1 --xlabel 
 python scripts/figures.py diagram assets/profiles/en/mechanism.json -o mechanism.svg
 ```
 
-The [English style notes](assets/profiles/en/style.md) distinguish an author's submission requirements from choices observed in print. Browse the [international index](references/journals-en.csv) or [Chinese index](references/journals-cn.csv). For searchable offline copies, open `docs/index-en.html` or `docs/index-cn.html` locally. The index covers 18 journals. It contains 14 guide entries and 22 layout observations from 18 distinct articles across 12 journals. Six journals are represented by guidance alone. These examples illustrate editorial choices. They do not measure how often journals use each format. Check the current guidelines before submitting.
+The [English style notes](assets/profiles/en/style.md) distinguish an author's submission requirements from choices observed in print. Browse the [international index](references/journals-en.csv) or [Chinese index](references/journals-cn.csv). For searchable offline copies, open `docs/index-en.html` or `docs/index-cn.html` locally. This separate reading list covers 18 journals. Do not add these entries to the measured corpus. It contains 14 guide entries and 22 layout observations from 18 distinct articles across 12 journals. Six journals are represented by guidance alone. These examples illustrate editorial choices. They do not measure how often journals use each format. Check the current guidelines before submitting.
 
 ## Local MCP server
 
@@ -136,13 +156,15 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | --- | --- |
 | `create_en_paper` | `{"folder":"Example-EN"}` |
 | `create_cn_paper` | `{"folder":"Example-CN"}` |
+| `journal_layout` | `{"profile":"en","journal":"JFQA"}` |
+| `find_layout_examples` | `{"profile":"cn","journal":"财经研究","feature":"event","limit":3}` |
 | `find_evidence` | `{"profile":"en","query":"Energy Policy","limit":3}` |
 | `draw_event` | `{"source":"Example-EN/event.csv","output":"event.svg","xlabel":"Year","ylabel":"Spread change (bp)"}` |
 | `draw_diagram` | `{"source":"Example-EN/flow.json","output":"flow.svg"}` |
 | `build_paper` | `{"source":"Example-EN/paper.json","output":"draft.docx"}` |
 | `check_paper` | `{"source":"draft.docx","spec":"Example-EN/paper.json"}` |
 
-Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all seven tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
+Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all nine tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
 
 ## License and sources
 

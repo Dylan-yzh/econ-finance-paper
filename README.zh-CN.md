@@ -1,6 +1,6 @@
 # 经济金融论文排版
 
-[English](README.md) · [快速开始](#快速开始) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [MIT 许可](LICENSE)
+[English](README.md) · [快速开始](#快速开始) · [版式统计](references/layout/report-cn.md) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [MIT 许可](LICENSE)
 
 用已有的研究结果生成可编辑的 Word 论文、三线回归表、原生公式和图表。可直接运行 Python 脚本，也可通过 [Skill 和 MCP](#skill-和-mcp) 使用。
 
@@ -77,6 +77,26 @@
 
 思维导图供研究构思时单独使用。两份 PDF 均含公式、回归表、事件研究图、理论机制图和样本筛选图。
 
+## 1,000 篇已发表论文的版式统计
+
+[中文逐刊报告](references/layout/report-cn.md) · [英文逐刊报告](references/layout/report-en.md) · [页码抽查](references/layout/audit.md) · [复算说明](research/README.md)
+
+| 样本 | 期刊 | 论文 | 正文及附录等页数 | 以单栏为主 | 正文主字号中位数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [中文 · CSSCI](references/layout/journals-cn.csv) | 16 | 400 | 6,050 | 258/400 | 10.3 磅 |
+| [英文 · ABDC](references/layout/journals-en.csv) | 35 | 600 | 15,878 | 506/600 | 10.0 磅 |
+
+样本包含经济金融和相关管理、资源、地理等交叉领域。两种语言分开统计，每篇等权。只比较经济金融组时加 `--group economics`。刊印版式可供参考，投稿仍按具体期刊的现行要求。
+
+```sh
+python scripts/layout.py cn --journal 财经研究 --feature event --limit 3
+python scripts/layout.py en --journal JFQA
+```
+
+使用 MCP 时可用 `journal_layout` 查单刊分布，用 `find_layout_examples` 定位图表候选页。请填完整刊名或预设简称，近似刊名只作提示。
+
+查询离线读取[中文逐篇清单](references/layout/papers-cn.csv)和[英文逐篇清单](references/layout/papers-en.csv)。按编号、DOI 或题名检索可用 `--feature body --query`。命中页码含资料库封面，引用细节前请回看原页。仓库不分发来源论文全文。
+
 ## 快速开始
 
 使用 Python 3.10 或更高版本。发布前测试环境为 Python 3.13。在新目录执行以下命令。
@@ -106,21 +126,21 @@ python -I -B -X utf8 scripts/smoke.py
 3. 将实际系数、区间和参照期填入事件图 CSV，修改机制图、样本筛选图、思维导图的 JSON。按 [制图说明](references/chart-usage.md) 输出 SVG，重新导出正文要用的 PNG 后再生成 Word。改动 CSV 不会自动更新表格或嵌图。
 4. 用 `check` 比对表格单元格、内嵌图片、图表标题及注释。程序不估计回归，也不判断识别策略、引文和译文是否准确。不同电脑字体会影响分页，投稿前请逐页检查。
 
-## 期刊索引
+## 投稿指南与原页笔记
 
 | 范围 | 期刊 | 指南 | 刊印观察条数 | 本地检索入口 |
 | --- | ---: | ---: | ---: | --- |
 | [国内中文](references/journals-cn.csv) | 10 | 7 | 11 | `docs/index-cn.html` |
 | [国际英文](references/journals-en.csv) | 8 | 7 | 11 | `docs/index-en.html` |
 
-索引覆盖 18 种期刊。22 条版式观察来自 12 种期刊的 18 篇论文（中文 8 篇、英文 10 篇），同一篇论文可有多条记录。另有 14 条指南记录，其中 6 种期刊只收录了指南。样例用于比较排版方法，不能据此推断各类版式的使用频率。
+另有一份独立的阅读索引，覆盖 18 种期刊，不能与上面的全文统计相加。22 条版式观察来自 12 种期刊的 18 篇论文（中文 8 篇、英文 10 篇），同一篇论文可有多条记录。另有 14 条指南记录，其中 6 种期刊只收录了指南。样例用于比较排版方法，不能据此推断各类版式的使用频率。
 
 下载后可直接打开 HTML 离线筛选。原文链接需要联网，投稿前请核对目标期刊的最新要求。
 
 ## Skill 和 MCP
 
 - 支持 Skill 的客户端可将完整仓库放在技能目录，保留文件夹名称 `econ-finance-paper`，入口为 [SKILL.md](SKILL.md)。只用命令行时无需注册服务。
-- [本机 MCP 配置和七项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
+- [本机 MCP 配置和九项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
 - 服务通过标准输入输出运行，只处理本地文件。客户端可能将请求和结果交给模型提供方。敏感数据应遵守原始授权和所在机构的共享要求。
 
 ## 版权与来源

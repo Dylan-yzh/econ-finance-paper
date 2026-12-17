@@ -61,6 +61,34 @@ async def test(work: Path):
                        else getattr(res, "structuredContent", None))
                 return obj if obj else json.loads(res.content[0].text)
 
+            require({"journal_layout", "find_layout_examples"}.issubset(names), "Missing corpus tools")
+            await call("journal_layout", profile="all", reject=True)
+            await call("journal_layout", profile="en", journal="Economics", reject=True)
+            await call("journal_layout", profile="en", journal="Journal of Labor Economics", reject=True)
+            iza = await call("journal_layout", profile="en", journal="IZA Journal of Labor Economics")
+            require(iza["papers"] == 20, "Exact journal selection failed")
+            await call("find_layout_examples", profile="cn", feature="not_a_feature", reject=True)
+            await call("find_layout_examples", profile="en", limit=16, reject=True)
+            await call("journal_layout", profile="cn", year_from=2025, year_to=2024, reject=True)
+            for code, papers, journals, title, topic in [
+                ("cn", 400, 16, "财经研究", "event"),
+                ("en", 600, 35, "JFQA", "table"),
+            ]:
+                overview = await call("journal_layout", profile=code)
+                require((overview["papers"], overview["journals"]) == (papers, journals), "Sample changed")
+                require(sum(overview["columns"].values()) == papers, "Invalid column denominator")
+                single = await call("journal_layout", profile=code, journal=title)
+                require(single["journals"] == 1 and single["papers"] >= 10, "Journal selection")
+                match = await call("find_layout_examples", profile=code, journal=title, feature=topic, limit=1)
+                item = match["items"][0]
+                require(item["pdf_page"] > item["skip_cover"] and item["paper_id"].startswith(code.upper()+"-"), "Invalid page")
+                check = await call("find_layout_examples", profile=code, query=item["paper_id"], feature="body")
+                require(check["count"] == 1 and check["items"][0]["sha256"] == item["sha256"], "Index join failed")
+                require(check["items"][0]["pdf_page"] is None, "Article metrics must not imply a page")
+                empty = await call("journal_layout", profile=code, journal="UnlistedXYZ123")
+                require(empty["papers"] == 0, "Unlisted journal silently substituted")
+                print(code, papers, "papers in", journals, "journals, first", topic, "at PDF page", item["pdf_page"])
+
             index = await call("find_evidence", limit=1)
             require(index["count"] and len(index["items"]) == 1, "Empty journal index")
             for code in ("cn","en"):

@@ -37,6 +37,8 @@
 |---|---|---|
 | create_cn_paper | `{"folder":"国内示例"}` | 在工作区新建中文模拟示例及图源 |
 | create_en_paper | `{"folder":"International"}` | Create an English sample, editable figures and Word file |
+| journal_layout | `{"profile":"en","journal":"JFQA"}` | 分栏、字号、纸张尺寸、有效样本数与图表候选数量 |
+| find_layout_examples | `{"profile":"cn","journal":"财经研究","feature":"event","limit":3}` | 原文链接、可得 DOI、物理页码、文件摘要 |
 | find_evidence | `{"query":"Energy Policy","limit":5,"offset":0}` | 本地期刊索引内的匹配总数与条目，区分作者要求和单篇实例 |
 | draw_event | `{"source":"event.csv","output":"动态.svg","columns":2}` | 事件图路径、字节数和 SHA-256 |
 | draw_diagram | `{"source":"mechanism.json","output":"机制.svg"}` | 可编辑 SVG，样本流程图和思维导图分别传 flow.json 和 mindmap.json |
@@ -49,8 +51,14 @@ find_evidence 可选 profile 参数，cn 查国内，en 查国际并以英文返
 
 服务只接受 stdio，按固定工具执行，无远程监听端口。输入须为已有普通文件，不接受绝对路径、上级跳转、软链接、重解析点和硬链接。CSV 和 JSON 单个文件最多 8 MiB，图片 32 MiB，DOCX 64 MiB。每次辅助程序最长运行 90 秒。请在受信任的独立工作目录运行，不与会在处理期间替换目录或文件的进程共享。此接口没有操作系统级隔离能力。
 
-在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖七项工具、图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
+在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖九项工具、图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
 
 ```text
 python -I -B -X utf8 scripts/smoke.py
 ```
+
+## 如何核查已发表的版式
+
+两个新工具仅查阅随包数据。必填 `profile` 取 `cn` 或 `en`。可按 `journal` 指定刊名，或按 `group` 选择 `economics`、`related`、`all`，并用 `year_from`、`year_to` 指定含端点的元数据年份。只接受规范化后的完整刊名或预设简称（如 `JFQA`）。未命中时返回 0，有近似刊名时提示并终止查询，即使只有一个近似刊名也不会自动替换。
+
+`find_layout_examples` 支持 `body`（整篇）、`table`、`figure`、`three_rule`、`regression`、`event`、`mechanism`、`se`、`tstat`、`ci`、`note`。用 `query` 搜题名、编号、DOI 或 SHA-256。每次最多 15 条，可用 `offset` 翻页。除整篇外，返回候选物理页码，含资料库封面。命中后请回看原文。详见[中文统计](layout/report-cn.md)及[英文统计](layout/report-en.md)。

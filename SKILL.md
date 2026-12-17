@@ -1,6 +1,6 @@
 ---
 name: econ-finance-paper
-description: 国内中文与国际英文经济、金融及能源环境实证论文排版。Format English and Chinese economics and finance manuscripts, tables, event studies and diagrams. 用于期刊或学术竞赛稿、三线回归表、双重差分事件图、金融组合与CAR表、机制图、样本流程和研究思维导图、Word成稿、数表一致性与匿名核对。适合指定期刊或按中文应用经济学惯例重排，单纯行情查询和新估计不触发。
+description: 国内中文与国际英文经济、金融及能源环境实证论文排版。Format English and Chinese economics and finance manuscripts, tables, event studies and diagrams. 用于期刊或学术竞赛稿、三线回归表、双重差分事件图、金融组合与CAR表、机制图、样本流程和研究思维导图、Word成稿、数表一致性与匿名核对。支持按刊查询中英文版式分布、候选图表原文页码和出版样例。适合指定期刊或按中文应用经济学惯例重排，单纯行情查询和新估计不触发。
 ---
 
 # 经济金融论文排版
@@ -14,10 +14,20 @@ description: 国内中文与国际英文经济、金融及能源环境实证论�
 - 同时交付两种语言时，使用相同的原始结果，分别检查数字、参照期、单位、表格列序、推断和结论。不得复用模板中的模拟数字。用 find_evidence 的 profile 参数筛选 cn 或 en，省略时搜索全库。每个模板含可编辑 Word 所需输入、三类插图和一幅独立思维导图。命令行可直接在各模板目录用 journal.py build 处理 paper.json。
 - 客户端调用须给工作区内的相对路径。create_cn_paper 和 create_en_paper 只生成模拟范例，不翻译真实论文。真实论文另用对应语言写好 JSON，手工核对译文后调用 build_paper 和 check_paper。修改 SVG 后，须同步渲染 PNG 再构建文稿。
 
+## 先选期刊，再定格式 / Journal evidence
+
+1. 先确认是投稿稿、复刻刊印样式还是仅看数据。用户模板与目标期刊现行指南优先。投稿时保留审稿行距、匿名要求和作者须知明确指定的字体。刊印稿的物理尺寸不可直接套入投稿稿。
+2. 查当前语言的 `journal_layout`。指定刊名时只用该刊的分布。未命中就明说无样本，再查 `find_evidence` 的指南与单篇笔记。不能用别刊统计冒充。用完整刊名或预设简称。检索只提示近似刊名时，先核对是否为同一刊，不能自动替换。未给刊名可用 `group="economics"` 查经济金融组，或用 `related` 查交叉组。不可混合两种语言求均值。
+3. 报篇数、元数据年份、栏目分布、主字号的中位数和四分位数。跨年分栏变化时用 `year_from` 和 `year_to` 分段，少于 10 篇要提醒样本小。以《中央财经大学学报》为例，样本既有单栏又有双栏，不能一律改双栏。物理磅数不是字号规范，字体标签不是本机字体，基线距离不等同于 Word 行距倍数。对照文稿时分开列出观察、编辑选择及仍需核实的要求。
+4. 用 `find_layout_examples` 检索 `table`、`figure`、`three_rule`、`regression`、`event`、`mechanism`、`se`、`tstat`、`ci`、`note` 或 `body`。先对照可访问原页，再引用图表细节。记录刊名、题名、来源和含封面的 PDF 页码。正文只提及的例子要排除。打不开就标为候选，不能称已核验。不要由统计术语推断括号内统计量，不能将命中率写成真实采用率。思维导图单独作为研究构思工具。
+5. 无 MCP 时运行 `python scripts/layout.py cn --journal 财经研究 --feature event` 或 `python scripts/layout.py en --journal JFQA`。查[中文统计](references/layout/report-cn.md)、[English results](references/layout/report-en.md)和[页码抽查](references/layout/audit.md)。查询离线完成，无需提供原始稿件。
+
+For a submission follow the current author guide. For a published-style comparison, use one language and journal at a time. Cite the denominator and year range, verify candidate pages, and disclose unavailable evidence. If a title is absent, label any broader comparison explicitly.
+
 ## 决定风格
 
 - 用户给定模板及任务阶段优先。目标明确时查 [刊物证据索引](references/journals.csv) 对应行，辨认历史指南、当前作者要求和正式刊印实例。需要现行细则时查官网原文，核对匿名送审、录用后制版与附录规则，指出实际冲突。分栏、单篇配色、图题位置以及括号里的统计量不可跨刊照套。
-- 默认用中文应用经济学实证稿式样。A4 单栏，正文宋体 10.5 磅，数字和英文 Times New Roman，图表题黑体 10 磅，表内 9.5 磅，注 9 磅。白底、黑字、细线、可黑白辨读。保留单色点线或必要的符号区别。图中用线型和点形区分各组，结论放回正文。
+- 仅在中文稿缺少特定模板和目标刊要求时，使用以下应用经济学实证稿起点。A4 单栏，正文宋体 10.5 磅，数字和英文 Times New Roman，图表题黑体 10 磅，表内 9.5 磅，注 9 磅。白底、黑字、细线、可黑白辨读。保留单色点线或必要的符号区别。图中用线型和点形区分各组，结论放回正文。
 - 段落、题注、引文、金融与计量推断核查见 [审稿和排版细则](references/editorial.md)。正文交代经济量级与识别边界，表格给精确值，图展示轨迹或路径。资料不足时标明具体缺口，不补造结果或书目。
 
 ## 选择操作

@@ -1,0 +1,357 @@
+{
+  "all": {
+    "papers": 600,
+    "journals": 35,
+    "papers_by_journal": {
+      "Agricultural and Resource Economics Review": 21,
+      "Business Strategy and the Environment": 13,
+      "Corporate Social Responsibility and Environmental Management": 10,
+      "Econometric Theory": 21,
+      "Environment and Development Economics": 18,
+      "Environmental and Resource Economics": 14,
+      "Financial History Review": 22,
+      "Financial Innovation": 20,
+      "Health Economics": 10,
+      "Health Economics Review": 20,
+      "IZA Journal of Labor Economics": 20,
+      "International Journal of Central Banking": 14,
+      "International Tax and Public Finance": 13,
+      "Journal of Agricultural and Applied Economics": 22,
+      "Journal of Benefit-Cost Analysis": 18,
+      "Journal of Business Economics": 15,
+      "Journal of Business Ethics": 10,
+      "Journal of Demographic Economics": 20,
+      "Journal of Financial and Quantitative Analysis": 22,
+      "Journal of Institutional Economics": 22,
+      "Journal of Pension Economics & Finance": 22,
+      "Journal of Population Economics": 11,
+      "Journal of Wine Economics": 20,
+      "Macroeconomic Dynamics": 21,
+      "Management Review Quarterly": 11,
+      "Prague Economic Papers": 20,
+      "Quantitative Economics": 22,
+      "Review of Economic Analysis": 21,
+      "Review of Managerial Science": 11,
+      "Small Business Economics": 13,
+      "Sustainable Development": 12,
+      "The European Journal of Health Economics": 14,
+      "The Journal of Economic History": 22,
+      "Theoretical Economics": 22,
+      "World Trade Review": 13
+    },
+    "pages": 15878,
+    "metadata_years": [
+      2013,
+      2026
+    ],
+    "columns": {
+      "one": 506,
+      "two": 94,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "distributions": {
+      "body_pt": {
+        "n": 600,
+        "median": 10.0,
+        "q1": 9.8,
+        "q3": 10.0
+      },
+      "line_pitch_pt": {
+        "n": 598,
+        "median": 12.0,
+        "q1": 11.7,
+        "q3": 13.0
+      },
+      "table_label_pt": {
+        "n": 492,
+        "median": 8.0,
+        "q1": 7.7,
+        "q3": 9.0
+      },
+      "figure_label_pt": {
+        "n": 471,
+        "median": 8.0,
+        "q1": 7.7,
+        "q3": 8.5
+      },
+      "page_width_mm": {
+        "n": 600,
+        "median": 174.0,
+        "q1": 155.0,
+        "q3": 210.0
+      },
+      "page_height_mm": {
+        "n": 600,
+        "median": 247.0,
+        "q1": 234.9,
+        "q3": 276.0
+      },
+      "pages": {
+        "n": 600,
+        "median": 25.0,
+        "q1": 18.0,
+        "q3": 33.0
+      },
+      "tables": {
+        "n": 600,
+        "median": 3.0,
+        "q1": 1.0,
+        "q3": 6.0
+      },
+      "figures": {
+        "n": 600,
+        "median": 2.0,
+        "q1": 1.0,
+        "q3": 4.0
+      }
+    },
+    "font_tags_top5": {
+      "AdvOT1ef757c0": 119,
+      "STIX-Regular": 89,
+      "TimesNewRomanPSMT": 74,
+      "MinionPro-Regular": 66,
+      "Utopia-Regular": 44
+    },
+    "font_tag_n": 600,
+    "papers_with_candidate": {
+      "table": 492,
+      "figure": 471,
+      "three_rule": 276,
+      "regression": 181,
+      "event": 16,
+      "mechanism": 19,
+      "se": 265,
+      "tstat": 68,
+      "ci": 143,
+      "note": 272
+    },
+    "table_candidates": 2431,
+    "figure_candidates": 1986
+  },
+  "economics": {
+    "papers": 517,
+    "journals": 28,
+    "papers_by_journal": {
+      "Agricultural and Resource Economics Review": 21,
+      "Econometric Theory": 21,
+      "Environment and Development Economics": 18,
+      "Environmental and Resource Economics": 14,
+      "Financial History Review": 22,
+      "Financial Innovation": 20,
+      "Health Economics": 10,
+      "Health Economics Review": 20,
+      "IZA Journal of Labor Economics": 20,
+      "International Journal of Central Banking": 14,
+      "International Tax and Public Finance": 13,
+      "Journal of Agricultural and Applied Economics": 22,
+      "Journal of Benefit-Cost Analysis": 18,
+      "Journal of Demographic Economics": 20,
+      "Journal of Financial and Quantitative Analysis": 22,
+      "Journal of Institutional Economics": 22,
+      "Journal of Pension Economics & Finance": 22,
+      "Journal of Population Economics": 11,
+      "Journal of Wine Economics": 20,
+      "Macroeconomic Dynamics": 21,
+      "Prague Economic Papers": 20,
+      "Quantitative Economics": 22,
+      "Review of Economic Analysis": 21,
+      "Sustainable Development": 12,
+      "The European Journal of Health Economics": 14,
+      "The Journal of Economic History": 22,
+      "Theoretical Economics": 22,
+      "World Trade Review": 13
+    },
+    "pages": 13630,
+    "metadata_years": [
+      2013,
+      2026
+    ],
+    "columns": {
+      "one": 469,
+      "two": 48,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "distributions": {
+      "body_pt": {
+        "n": 517,
+        "median": 10.0,
+        "q1": 9.8,
+        "q3": 10.2
+      },
+      "line_pitch_pt": {
+        "n": 517,
+        "median": 12.0,
+        "q1": 11.7,
+        "q3": 13.4
+      },
+      "table_label_pt": {
+        "n": 420,
+        "median": 8.0,
+        "q1": 7.7,
+        "q3": 9.0
+      },
+      "figure_label_pt": {
+        "n": 399,
+        "median": 8.0,
+        "q1": 7.7,
+        "q3": 9.0
+      },
+      "page_width_mm": {
+        "n": 517,
+        "median": 174.0,
+        "q1": 152.5,
+        "q3": 210.0
+      },
+      "page_height_mm": {
+        "n": 517,
+        "median": 247.0,
+        "q1": 228.6,
+        "q3": 276.0
+      },
+      "pages": {
+        "n": 517,
+        "median": 25.0,
+        "q1": 18.0,
+        "q3": 33.0
+      },
+      "tables": {
+        "n": 517,
+        "median": 3.0,
+        "q1": 1.0,
+        "q3": 6.0
+      },
+      "figures": {
+        "n": 517,
+        "median": 2.0,
+        "q1": 1.0,
+        "q3": 5.0
+      }
+    },
+    "font_tags_top5": {
+      "AdvOT1ef757c0": 119,
+      "TimesNewRomanPSMT": 67,
+      "MinionPro-Regular": 66,
+      "Utopia-Regular": 44,
+      "STIX-Regular": 43
+    },
+    "font_tag_n": 517,
+    "papers_with_candidate": {
+      "table": 420,
+      "figure": 399,
+      "three_rule": 226,
+      "regression": 155,
+      "event": 16,
+      "mechanism": 8,
+      "se": 234,
+      "tstat": 63,
+      "ci": 127,
+      "note": 245
+    },
+    "table_candidates": 2059,
+    "figure_candidates": 1751
+  },
+  "related": {
+    "papers": 83,
+    "journals": 7,
+    "papers_by_journal": {
+      "Business Strategy and the Environment": 13,
+      "Corporate Social Responsibility and Environmental Management": 10,
+      "Journal of Business Economics": 15,
+      "Journal of Business Ethics": 10,
+      "Management Review Quarterly": 11,
+      "Review of Managerial Science": 11,
+      "Small Business Economics": 13
+    },
+    "pages": 2248,
+    "metadata_years": [
+      2020,
+      2026
+    ],
+    "columns": {
+      "one": 37,
+      "two": 46,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "distributions": {
+      "body_pt": {
+        "n": 83,
+        "median": 10.0,
+        "q1": 9.0,
+        "q3": 10.0
+      },
+      "line_pitch_pt": {
+        "n": 81,
+        "median": 12.0,
+        "q1": 12.0,
+        "q3": 12.5
+      },
+      "table_label_pt": {
+        "n": 72,
+        "median": 8.0,
+        "q1": 8.0,
+        "q3": 8.5
+      },
+      "figure_label_pt": {
+        "n": 72,
+        "median": 8.0,
+        "q1": 8.0,
+        "q3": 8.5
+      },
+      "page_width_mm": {
+        "n": 83,
+        "median": 193.0,
+        "q1": 155.0,
+        "q3": 210.0
+      },
+      "page_height_mm": {
+        "n": 83,
+        "median": 260.0,
+        "q1": 235.0,
+        "q3": 276.0
+      },
+      "pages": {
+        "n": 83,
+        "median": 26.0,
+        "q1": 19.0,
+        "q3": 33.0
+      },
+      "tables": {
+        "n": 83,
+        "median": 4.0,
+        "q1": 2.0,
+        "q3": 6.0
+      },
+      "figures": {
+        "n": 83,
+        "median": 2.0,
+        "q1": 1.0,
+        "q3": 3.0
+      }
+    },
+    "font_tags_top5": {
+      "STIX-Regular": 46,
+      "AdvTTa9c1b374": 15,
+      "STIXTwoText": 8,
+      "TimesNewRomanPSMT": 7,
+      "Times-Roman": 4
+    },
+    "font_tag_n": 83,
+    "papers_with_candidate": {
+      "table": 72,
+      "figure": 72,
+      "three_rule": 50,
+      "regression": 26,
+      "event": 0,
+      "mechanism": 11,
+      "se": 31,
+      "tstat": 5,
+      "ci": 16,
+      "note": 27
+    },
+    "table_candidates": 372,
+    "figure_candidates": 235
+  }
+}
