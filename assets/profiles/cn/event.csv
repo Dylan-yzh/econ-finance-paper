@@ -1,0 +1,7 @@
+period,estimate,lo,hi,kind
+-3,2.00,-5.84,9.84,estimate
+-2,-1.00,-6.88,4.88,estimate
+-1,0,,,base
+0,-5.00,-12.84,2.84,estimate
+1,-8.00,-17.80,1.80,estimate
+2,-10.00,-19.80,-0.20,estimate

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160mm" height="48.683mm" viewBox="0 0 453.543 138" role="img">
+  <title>模拟发债企业样本筛选</title>
+  <rect x="0" y="0" width="453.543" height="138" fill="white" />
+  <g id="paths">
+    <polyline points="191.726,31 191.726,31 152.181,48 152.181,51" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="152.181,55 150.081,50.2 154.281,50.2" fill="#111" />
+    <polyline points="261.817,31 261.817,31 375.953,48 375.953,51" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="375.953,55 373.853,50.2 378.053,50.2" fill="#111" />
+    <polyline points="117.136,83 117.136,83 77.591,100 77.591,103" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="77.591,107 75.491,102.2 79.691,102.2" fill="#111" />
+    <polyline points="187.226,83 187.226,83 226.772,100 226.772,103" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="226.772,107 224.672,102.2 228.872,102.2" fill="#111" />
+  </g>
+  <g id="node-1">
+    <rect x="156.681" y="3" width="140.181" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="226.772" y="20.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">初始样本 240 家</text>
+  </g>
+  <g id="node-2">
+    <rect x="82.091" y="55" width="140.181" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="152.181" y="72.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">各年均有可用报价 204 家</text>
+  </g>
+  <g id="node-3">
+    <rect x="7.5" y="107" width="140.181" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="77.591" y="124.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">最终样本 180 家</text>
+  </g>
+  <g id="node-4">
+    <rect x="156.681" y="107" width="140.181" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="226.772" y="124.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">基准收益率缺失 24 家</text>
+  </g>
+  <g id="node-5">
+    <rect x="305.862" y="55" width="140.181" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="375.953" y="72.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">报价不全 36 家</text>
+  </g>
+</svg>

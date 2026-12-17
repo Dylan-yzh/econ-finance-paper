@@ -1,0 +1,32 @@
+{
+  "title": "模拟示例：融资研究问题拆解",
+  "direction": "LR",
+  "arrow": false,
+  "root": {
+    "label": "融资成本",
+    "children": [
+      {
+        "label": "债务融资",
+        "children": [
+          {
+            "label": "贷款利率"
+          },
+          {
+            "label": "信用利差"
+          }
+        ]
+      },
+      {
+        "label": "权益融资",
+        "children": [
+          {
+            "label": "隐含权益资本成本"
+          },
+          {
+            "label": "Risk premium"
+          }
+        ]
+      }
+    ]
+  }
+}

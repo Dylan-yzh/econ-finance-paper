@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160mm" height="34.572mm" viewBox="0 0 453.543 98" role="img">
+  <title>Two hypotheses about disclosure and bond spreads</title>
+  <rect x="0" y="0" width="453.543" height="98" fill="white" />
+  <g id="paths">
+    <polyline points="96.136,40 96.136,40 114.136,24.5 117.136,24.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="121.136,24.5 116.336,22.4 116.336,26.6" fill="#111" />
+    <polyline points="96.136,58 96.136,58 114.136,73.5 117.136,73.5" fill="none" stroke="#111" stroke-width="0.74" stroke-dasharray="3 2.3" />
+    <polygon points="121.136,73.5 116.336,71.4 116.336,75.6" fill="#111" />
+    <polyline points="214.272,24.5 235.272,24.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="239.272,24.5 234.472,22.4 234.472,26.6" fill="#111" />
+    <polyline points="214.272,73.5 235.272,73.5" fill="none" stroke="#111" stroke-width="0.74" stroke-dasharray="3 2.3" />
+    <polygon points="239.272,73.5 234.472,71.4 234.472,75.6" fill="#111" />
+    <polyline points="332.407,24.5 332.407,24.5 350.407,40 353.407,40" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="357.407,40 352.607,37.9 352.607,42.1" fill="#111" />
+    <polyline points="332.407,73.5 332.407,73.5 350.407,58 353.407,58" fill="none" stroke="#111" stroke-width="0.74" stroke-dasharray="3 2.3" />
+    <polygon points="357.407,58 352.607,55.9 352.607,60.1" fill="#111" />
+  </g>
+  <g id="node-1">
+    <rect x="3" y="31" width="93.136" height="36" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="49.568" y="45.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">New disclosure</text>
+    <text x="49.568" y="58.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">rule</text>
+  </g>
+  <g id="node-2">
+    <rect x="121.136" y="6.5" width="93.136" height="36" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="167.704" y="21.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">More public</text>
+    <text x="167.704" y="34.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">information</text>
+  </g>
+  <g id="node-3">
+    <rect x="239.272" y="6.5" width="93.136" height="36" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="285.84" y="21.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">More precise</text>
+    <text x="285.84" y="34.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">risk estimates</text>
+  </g>
+  <g id="node-4">
+    <rect x="121.136" y="55.5" width="93.136" height="36" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="167.704" y="70.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Higher</text>
+    <text x="167.704" y="83.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">filing costs</text>
+  </g>
+  <g id="node-5">
+    <rect x="239.272" y="55.5" width="93.136" height="36" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="285.84" y="70.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Less cash for</text>
+    <text x="285.84" y="83.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">debt service</text>
+  </g>
+  <g id="node-6">
+    <rect x="357.407" y="31" width="93.136" height="36" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="403.975" y="45.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">Corporate</text>
+    <text x="403.975" y="58.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">bond spread</text>
+  </g>
+</svg>

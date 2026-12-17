@@ -1,0 +1,30 @@
+{
+  "title": "Two hypotheses about disclosure and bond spreads",
+  "direction": "LR",
+  "root": {
+    "label": "New disclosure\nrule",
+    "children": [
+      {
+        "label": "More public\ninformation",
+        "children": [
+          {
+            "label": "More precise\nrisk estimates"
+          }
+        ]
+      },
+      {
+        "label": "Higher\nfiling costs",
+        "children": [
+          {
+            "label": "Less cash for\ndebt service",
+            "style": "dashed"
+          }
+        ],
+        "style": "dashed"
+      }
+    ]
+  },
+  "outcome": {
+    "label": "Corporate\nbond spread"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "模拟示例：信息披露与融资成本的可能路径",
+  "direction": "LR",
+  "root": {
+    "label": "披露要求变化",
+    "children": [
+      {
+        "label": "信息不对称",
+        "children": [
+          {
+            "label": "风险溢价"
+          }
+        ]
+      },
+      {
+        "label": "合规支出",
+        "style": "dashed",
+        "children": [
+          {
+            "label": "现金流压力",
+            "style": "dashed"
+          }
+        ]
+      }
+    ]
+  },
+  "outcome": {
+    "label": "融资成本"
+  }
+}

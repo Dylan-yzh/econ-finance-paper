@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160mm" height="28.928mm" viewBox="0 0 453.543 82" role="img">
+  <title>披露与公司债利差的两条假设路径</title>
+  <rect x="0" y="0" width="453.543" height="82" fill="white" />
+  <g id="paths">
+    <polyline points="96.136,34 96.136,34 114.136,20.5 117.136,20.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="121.136,20.5 116.336,18.4 116.336,22.6" fill="#111" />
+    <polyline points="96.136,48 96.136,48 114.136,61.5 117.136,61.5" fill="none" stroke="#111" stroke-width="0.74" stroke-dasharray="3 2.3" />
+    <polygon points="121.136,61.5 116.336,59.4 116.336,63.6" fill="#111" />
+    <polyline points="214.272,20.5 235.272,20.5" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="239.272,20.5 234.472,18.4 234.472,22.6" fill="#111" />
+    <polyline points="214.272,61.5 235.272,61.5" fill="none" stroke="#111" stroke-width="0.74" stroke-dasharray="3 2.3" />
+    <polygon points="239.272,61.5 234.472,59.4 234.472,63.6" fill="#111" />
+    <polyline points="332.407,20.5 332.407,20.5 350.407,34 353.407,34" fill="none" stroke="#111" stroke-width="0.74" />
+    <polygon points="357.407,34 352.607,31.9 352.607,36.1" fill="#111" />
+    <polyline points="332.407,61.5 332.407,61.5 350.407,48 353.407,48" fill="none" stroke="#111" stroke-width="0.74" stroke-dasharray="3 2.3" />
+    <polygon points="357.407,48 352.607,45.9 352.607,50.1" fill="#111" />
+  </g>
+  <g id="node-1">
+    <rect x="3" y="27" width="93.136" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="49.568" y="44.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">新增披露要求</text>
+  </g>
+  <g id="node-2">
+    <rect x="121.136" y="6.5" width="93.136" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="167.704" y="23.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">信息更透明</text>
+  </g>
+  <g id="node-3">
+    <rect x="239.272" y="6.5" width="93.136" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="285.84" y="23.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">风险估计更精确</text>
+  </g>
+  <g id="node-4">
+    <rect x="121.136" y="47.5" width="93.136" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="167.704" y="64.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">合规支出增加</text>
+  </g>
+  <g id="node-5">
+    <rect x="239.272" y="47.5" width="93.136" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="285.84" y="64.75" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">偿债余地缩小</text>
+  </g>
+  <g id="node-6">
+    <rect x="357.407" y="27" width="93.136" height="28" stroke="#111" stroke-width="0.74" fill="white" />
+    <text x="403.975" y="44.25" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9.5" text-anchor="middle" fill="#111">公司债利差</text>
+  </g>
+</svg>

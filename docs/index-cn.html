@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>国内期刊版式索引</title>
+<style>
+:root{color-scheme:light;--ink:#192329;--muted:#465866;--teal:#124e4e;--rule:#bdc7c9;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fefefd;color:var(--ink);font:16px/1.6 var(--serif)}
+main{width:min(1136px,92%);margin:32px auto 64px}header{border-top:3px solid var(--ink);padding:12px 0 17px;border-bottom:1px solid var(--ink)}
+.meta{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font:600 clamp(27px,4.4vw,42px)/1.2 var(--serif);margin:12px 0 10px;letter-spacing:-.02em}
+:lang(zh-CN) h1{letter-spacing:.04em}p{margin:0}
+.lede{max-width:98ch;color:var(--muted);font:15px/1.62 var(--sans)}
+.fields{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(210px,1fr) minmax(177px,.58fr) auto;gap:14px;align-items:end;margin:19px 0}
+label{display:grid;gap:6px;min-width:0;font:600 14px var(--sans)}
+input,select,button{width:100%;min-width:0;padding:7px 10px;height:42px;border:1px solid #819095;background:#fff;color:inherit;font:15px var(--sans);border-radius:2px;text-overflow:ellipsis}
+button{cursor:pointer;background:var(--teal);color:white;border-color:var(--teal);padding:7px 20px}
+button:hover{background:#143d40}input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #92733d;outline-offset:2px}
+.counts{display:flex;gap:7px 25px;align-items:baseline;flex-wrap:wrap;min-height:35px;font:14px/1.5 var(--sans);color:var(--muted);padding:0 0 8px}
+.counts b{color:var(--ink);font:600 18px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.hint{font-size:13px;margin-left:auto}
+table{width:100%;table-layout:fixed;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+col:first-child{width:32%}col:nth-child(2){width:37%}col:nth-child(3){width:31%}
+th,td{vertical-align:top;text-align:left;padding:15px 24px 15px 0;overflow-wrap:anywhere}
+th:last-child,td:last-child{padding-right:0}
+thead th{font:600 15px/1.4 var(--sans);padding-block:10px;border-bottom:1px solid var(--ink)}
+tbody th{font-weight:400}tbody tr+tr{border-top:1px solid var(--rule)}
+tbody tr:hover{background:#f6f9f7}
+.pub{font:600 14px/1.4 var(--sans);margin-bottom:4px}
+.kind{font:13px/1.5 var(--sans);color:var(--muted);margin-bottom:5px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#7a4a17}.loc{font:13px/1.52 var(--sans);margin-top:5px;color:var(--muted)}
+.enote{color:#284450}#empty{padding:32px 0;text-align:center;font:16px var(--sans)}
+footer{font:13px/1.7 var(--sans);margin-top:16px;color:var(--muted)}
+@media screen and (max-width:880px){
+.fields{grid-template-columns:1fr 1fr}.hint{margin:0;width:100%}}
+@media screen and (max-width:740px){
+main{margin:16px auto 34px;width:91%}.fields{gap:12px}
+.fields label:first-child,.fields label:nth-child(2){grid-column:1/-1}
+table,tbody,tr,td,th{display:block;width:100%}thead,colgroup{display:none}
+tbody tr{padding:14px 0}td,th{padding:3px 0}td::before{content:attr(data-label);display:block;font:600 13px/1.5 var(--sans);margin-top:5px}
+.counts{column-gap:15px}.fields{grid-template-columns:minmax(0,1fr) auto}}
+@media print{
+@page{margin:15mm}body{font-size:10.5pt;background:white}main{width:100%;margin:0}.fields,.hint{display:none}
+h1{font-size:21pt}.lede,.counts,.kind,.loc,footer{font-size:9pt}.counts{padding:7px 0}.pub,thead th{font-size:10pt}
+thead{display:table-header-group}th,td{padding:7pt 10pt 7pt 0}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="meta">经济与金融论文 / 投稿与排版</div>
+<h1>国内期刊版式索引</h1>
+<p class="lede">作者指南适用于所列版本和稿件阶段，刊印实例反映单篇论文的具体做法。部分指南为历史版本，投稿前请核对目标期刊现行要求。</p>
+</header>
+<form id="filters" class="fields" role="search" autocomplete="off">
+<label for="q">关键词<input id="q" type="search" placeholder="事件研究、回归表、机制图等"></label>
+<label for="journal">期刊<select id="journal"><option value="">全部期刊</option></select></label>
+<label for="kind">资料类型<select id="kind"><option value="">全部类型</option></select></label>
+<button type="reset">清空筛选</button></form>
+<div class="counts" id="counts" role="status" aria-live="polite"></div>
+<table aria-label="国内期刊版式索引">
+<colgroup><col><col><col></colgroup>
+<thead><tr><th scope="col">出处与页码</th><th scope="col">指南要求或版面观察</th><th scope="col">排版建议</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="empty" hidden>没有匹配项，请精简关键词或清空筛选。</p>
+<footer>本页支持离线检索。点击标题可在新标签页打开原文，需联网，部分网站可能要求登录或订阅。未标注年份表示索引未记录该信息。末列为编辑建议。</footer>
+<noscript>请启用 JavaScript 以查看条目并使用筛选功能。</noscript>
+</main>
+<script id="source" type="application/json">[{"journal":"经济研究","kind":"作者指南","title":"《经济研究》关于稿件写作的几点说明与建议","year":"2024","locator":"中文内容第2项及英文内容","observation":"交代政策文件、数据库与图片的出处。英文梗概应覆盖问题、依据、数据、结论与贡献。","use":"核对图表来源和中英文口径。","url":"https://www.cssn.cn/dkzgxp/zgxp_xpq/xpq_zx/202405/t20240516_5751619.shtml"},{"journal":"管理世界","kind":"作者指南","title":"投稿须知","year":"","locator":"第（一）部分第5条","observation":"采编门户所列体例包括首页作者信息、文末编号的注释与引文核对。","use":"旧版门户的匿名要求须在投稿时复核。","url":"https://glsj.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?c=1&t=v"},{"journal":"世界经济","kind":"作者指南","title":"征稿启事","year":"","locator":"第2页第二至四节","observation":"摘要说明问题、数据、方法、结论与启示。注释置当页，文末书目中文先于外文。","use":"分别检查脚注与作者排序。","url":"https://sjjj.magtech.com.cn/fileup/1002-9621/COVER/20250522083531_coverfile_cn.pdf#page=2"},{"journal":"金融研究","kind":"作者指南","title":"《金融研究》投稿体例","year":"2019","locator":"第（三）至（五）项","observation":"图表分别编号，图外不加框或阴影，要求黑白可读。图题下置居中，注与来源左排。表题在上。","use":"2019年版的图内字号与标记规定只按指定版本使用。","url":"https://www.jryj.org.cn/CN/column/item74.shtml"},{"journal":"财经研究","kind":"作者指南","title":"投稿须知","year":"","locator":"第3、4、6、7条","observation":"主标题一般不超过20字。脚注每页重编，文末书目编号且标明类型。","use":"核对题长、脚注和文献类型。","url":"https://qks.shufe.edu.cn/mv_upload/S/201701/uf170122000035sNu.pdf"},{"journal":"财经研究","kind":"刊印实例","title":"生态转移支付的碳减排效应研究","year":"2024","locator":"第38页图1及式（1）","observation":"政策分支至结构优化和技术创新两条渠道再汇合。图题居下，随后交代模型。","use":"机制图标出行为与结果。","url":"https://qks.sufe.edu.cn/J/PDFFull/A0XBe2RrdW-U9mG-1IDa-cjkW-XpW8oB9yH39q.pdf#page=5"},{"journal":"财经研究","kind":"刊印实例","title":"生态转移支付的碳减排效应研究","year":"2024","locator":"第40页表2与图2","observation":"右栏上表下图，括号内为年份和城市交互层次的稳健标准误。","use":"辨别交互层次与双向聚类。","url":"https://qks.sufe.edu.cn/J/PDFFull/A0XBe2RrdW-U9mG-1IDa-cjkW-XpW8oB9yH39q.pdf#page=7"},{"journal":"财经研究","kind":"刊印实例","title":"公平竞争审查制度与企业ESG表现","year":"2025","locator":"第146页表4和图1、2","observation":"括号为稳健标准误计算的t值。安慰剂图分列随机处理系数和t值分布。","use":"区分括号含义和量纲。","url":"https://qks.shufe.edu.cn/J/PDFFull/A0kqWnEjTv-spYl-ZVIQ-ErET-sO7I0YQYUrcn.pdf#page=8"},{"journal":"外国经济与管理","kind":"刊印实例","title":"中国企业的碳中和战略：理论与实践","year":"2022","locator":"第12页图2与图3","observation":"同心圆组织CROCS层级，节点和回路区分管理环节与反馈。","use":"区分分类层次与理论传导。","url":"https://qks.sufe.edu.cn/J/PDFFull/a162ccf9-1aca-4605-8218-b1c3e151f209.pdf#page=10"},{"journal":"经济科学","kind":"刊印实例","title":"社会保险征收体制改革与企业劳动收入份额","year":"2022","locator":"第168页图1","observation":"图题在上，双图按控制变量区分，政策前一年为参照，纵轴范围不同。","use":"跨图比较须标出量程。","url":"https://ccj.pku.edu.cn/Article/DownLoad?id=343385387&type=ArticleFile#page=9"},{"journal":"经济科学","kind":"刊印实例","title":"重点产业政策刺激制造业企业投资房地产了吗？","year":"2021","locator":"第61页表1和图1","observation":"描述统计按变量列观察数，公式居中，图题在上，图下注明用Stata绘制。","use":"勿仅凭外观猜测软件。","url":"https://ccj.pku.edu.cn/Article/DownLoad?id=259552995&type=ArticleFile#page=5"},{"journal":"经济科学","kind":"刊印实例","title":"重点产业政策刺激制造业企业投资房地产了吗？","year":"2021","locator":"第62页表2","observation":"共同因变量跨列，双重差分与匹配估计并列，分列样本数与固定效应。","use":"同底表的规格核实各自N。","url":"https://ccj.pku.edu.cn/Article/DownLoad?id=259552995&type=ArticleFile#page=6"},{"journal":"经济学（季刊）","kind":"刊印实例","title":"出口退税与虚假贸易","year":"2019","locator":"第668页表2与图1","observation":"处理组与控制组均值以实虚线区分，竖线标政策年，表下列来源。","use":"原始均值轨迹与动态系数图分开。","url":"https://ccj.pku.edu.cn/Article/DownLoad?id=235014487&type=ArticleFile#page=8"},{"journal":"资源科学","kind":"作者指南","title":"投稿指南","year":"","locator":"第4条","observation":"三线表、中文内容，图题表题中英文对照。","use":"适用于该刊，勿外推。","url":"https://www.resci.cn/CN/column/item762.shtml"},{"journal":"资源科学","kind":"刊印实例","title":"碳排放权交易对企业产能利用率的影响","year":"2023","locator":"第1579页图1","observation":"分列成本与收益路径，在线段旁标行为。","use":"机制有分支又汇合时单独规划节点。","url":"https://www.resci.cn/CN/PDF/10.18402/resci.2023.08.07#page=3"},{"journal":"资源科学","kind":"刊印实例","title":"碳排放权交易对企业产能利用率的影响","year":"2023","locator":"第1582页表3和图2","observation":"行业政策回归和单栏动态点线图相邻，表中括号为t值。","use":"图中保留零线和政策线。","url":"https://www.resci.cn/CN/PDF/10.18402/resci.2023.08.07#page=6"},{"journal":"北京理工大学学报（社会科学版）","kind":"作者指南","title":"征稿简则","year":"2026","locator":"第3页第5项","observation":"图要清晰并避免表格内容与图文重复。","use":"表给数字，图给动态，文给解释。","url":"https://journal.bit.edu.cn/fileBJLGDXXBSHKXB/journal/article/bjlgdxxbshkxb/2026/3/c9e0aee9-e962-4568-8fe8-0a6e2e20b8c1.pdf#page=3"},{"journal":"北京理工大学学报（社会科学版）","kind":"刊印实例","title":"“低碳城市”试点政策能否促进绿色技术进步？","year":"2022","locator":"第156页表1与图1","observation":"单栏四列回归表，图1有两幅黑白事件图。","use":"对比两项结果时共用图注。","url":"https://journal.bit.edu.cn/sk/cn/article/pdf/preview/10.15918/j.jbitss1009-3370.2022.1672.pdf#page=7"}]</script>
+<script>
+"use strict";
+const labels={"guide":"作者指南","open":"在新标签页打开原文","count":[["条记录","条记录"],["种期刊","种期刊"],["条指南","条指南"],["条实例","条实例"],["篇论文","篇论文"]],"hint":"多个关键词用空格分隔。","obs":"指南要求或版面观察","use":"排版建议"};
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('source').textContent);
+function el(tag,text,css){
+ const n=document.createElement(tag);
+ if(text!==undefined)n.textContent=text;
+ if(css)n.className=css;
+ return n;
+}
+for(const name of ['journal','kind']){
+ for(const value of new Set(data.map(d=>d[name]))){
+  const opt=el('option',value);opt.value=value;byId(name).append(opt);
+ }
+}
+function norm(s){
+ return s.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−-]/g,' ').replace(/[‘’']/g,'').replace(/\s+/g,' ').trim();
+}
+const terms=data.map(r=>norm([r.journal,r.kind,r.title,r.year,r.locator,r.observation,r.use].join(" ")));
+function filterData(q,j,k){
+ const words=norm(q).split(' ').filter(Boolean);
+ return data.filter((r,i)=>(!j||r.journal===j)&&(!k||r.kind===k)&&words.every(w=>terms[i].includes(w)));
+}
+function draw(){
+ const rows=filterData(byId('q').value,byId('journal').value,byId('kind').value);
+ const body=byId('rows');body.replaceChildren();
+ for(const r of rows){
+  const tr=el('tr'),pub=el('th');pub.scope='row';
+  const a=el('a',r.title);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.title=labels.open;
+  pub.append(el('div',r.journal,'pub'),el('div',[r.kind,r.year].filter(Boolean).join(' · '),'kind'),a,el('div',r.locator,'loc'));
+  const ob=el('td',r.observation),use=el('td',r.use,'enote');
+  ob.dataset.label=labels.obs;use.dataset.label=labels.use;
+  tr.append(pub,ob,use);body.append(tr);
+ }
+ const guides=rows.filter(r=>r.kind===labels.guide),examples=rows.filter(r=>r.kind!==labels.guide);
+ const numbers=[rows.length,new Set(rows.map(r=>r.journal)).size,guides.length,examples.length,new Set(examples.map(r=>r.title)).size];
+ const stats=byId('counts');stats.replaceChildren();
+ numbers.forEach((num,i)=>{
+  const span=el('span');span.append(el('b',String(num)),' '+labels.count[i][num===1?0:1]);stats.append(span);
+ });
+ stats.append(el('span',labels.hint,'hint'));
+ byId('empty').hidden=rows.length!==0;
+}
+byId('filters').addEventListener('submit',ev=>ev.preventDefault());
+byId('filters').addEventListener('reset',()=>setTimeout(draw,0));
+byId('q').addEventListener('input',draw);
+for(const a of ['kind','journal'])byId(a).addEventListener('change',draw);
+draw();
+</script></body>
+</html>

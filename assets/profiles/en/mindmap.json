@@ -1,0 +1,43 @@
+{
+  "title": "Research questions about disclosure and spreads",
+  "direction": "LR",
+  "arrow": false,
+  "root": {
+    "label": "Disclosure and\nbond spreads",
+    "children": [
+      {
+        "label": "Sample and units",
+        "children": [
+          {
+            "label": "Affected and control\nissuers"
+          },
+          {
+            "label": "Matched spreads (bp)"
+          }
+        ]
+      },
+      {
+        "label": "Predictions",
+        "children": [
+          {
+            "label": "Information gains\nand lower spreads"
+          },
+          {
+            "label": "Filing costs and\nhigher spreads"
+          }
+        ]
+      },
+      {
+        "label": "Identification",
+        "children": [
+          {
+            "label": "Prior trends"
+          },
+          {
+            "label": "Issuer clustering"
+          }
+        ]
+      }
+    ]
+  }
+}

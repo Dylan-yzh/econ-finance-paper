@@ -1,0 +1,30 @@
+{
+  "title": "披露与公司债利差的两条假设路径",
+  "direction": "LR",
+  "root": {
+    "label": "新增披露要求",
+    "children": [
+      {
+        "label": "信息更透明",
+        "children": [
+          {
+            "label": "风险估计更精确"
+          }
+        ]
+      },
+      {
+        "label": "合规支出增加",
+        "children": [
+          {
+            "label": "偿债余地缩小",
+            "style": "dashed"
+          }
+        ],
+        "style": "dashed"
+      }
+    ]
+  },
+  "outcome": {
+    "label": "公司债利差"
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>International journal style index</title>
+<style>
+:root{color-scheme:light;--ink:#192329;--muted:#465866;--teal:#124e4e;--rule:#bdc7c9;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fefefd;color:var(--ink);font:16px/1.6 var(--serif)}
+main{width:min(1136px,92%);margin:32px auto 64px}header{border-top:3px solid var(--ink);padding:12px 0 17px;border-bottom:1px solid var(--ink)}
+.meta{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font:600 clamp(27px,4.4vw,42px)/1.2 var(--serif);margin:12px 0 10px;letter-spacing:-.02em}
+:lang(zh-CN) h1{letter-spacing:.04em}p{margin:0}
+.lede{max-width:98ch;color:var(--muted);font:15px/1.62 var(--sans)}
+.fields{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(210px,1fr) minmax(177px,.58fr) auto;gap:14px;align-items:end;margin:19px 0}
+label{display:grid;gap:6px;min-width:0;font:600 14px var(--sans)}
+input,select,button{width:100%;min-width:0;padding:7px 10px;height:42px;border:1px solid #819095;background:#fff;color:inherit;font:15px var(--sans);border-radius:2px;text-overflow:ellipsis}
+button{cursor:pointer;background:var(--teal);color:white;border-color:var(--teal);padding:7px 20px}
+button:hover{background:#143d40}input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #92733d;outline-offset:2px}
+.counts{display:flex;gap:7px 25px;align-items:baseline;flex-wrap:wrap;min-height:35px;font:14px/1.5 var(--sans);color:var(--muted);padding:0 0 8px}
+.counts b{color:var(--ink);font:600 18px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.hint{font-size:13px;margin-left:auto}
+table{width:100%;table-layout:fixed;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+col:first-child{width:32%}col:nth-child(2){width:37%}col:nth-child(3){width:31%}
+th,td{vertical-align:top;text-align:left;padding:15px 24px 15px 0;overflow-wrap:anywhere}
+th:last-child,td:last-child{padding-right:0}
+thead th{font:600 15px/1.4 var(--sans);padding-block:10px;border-bottom:1px solid var(--ink)}
+tbody th{font-weight:400}tbody tr+tr{border-top:1px solid var(--rule)}
+tbody tr:hover{background:#f6f9f7}
+.pub{font:600 14px/1.4 var(--sans);margin-bottom:4px}
+.kind{font:13px/1.5 var(--sans);color:var(--muted);margin-bottom:5px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#7a4a17}.loc{font:13px/1.52 var(--sans);margin-top:5px;color:var(--muted)}
+.enote{color:#284450}#empty{padding:32px 0;text-align:center;font:16px var(--sans)}
+footer{font:13px/1.7 var(--sans);margin-top:16px;color:var(--muted)}
+@media screen and (max-width:880px){
+.fields{grid-template-columns:1fr 1fr}.hint{margin:0;width:100%}}
+@media screen and (max-width:740px){
+main{margin:16px auto 34px;width:91%}.fields{gap:12px}
+.fields label:first-child,.fields label:nth-child(2){grid-column:1/-1}
+table,tbody,tr,td,th{display:block;width:100%}thead,colgroup{display:none}
+tbody tr{padding:14px 0}td,th{padding:3px 0}td::before{content:attr(data-label);display:block;font:600 13px/1.5 var(--sans);margin-top:5px}
+.counts{column-gap:15px}.fields{grid-template-columns:minmax(0,1fr) auto}}
+@media print{
+@page{margin:15mm}body{font-size:10.5pt;background:white}main{width:100%;margin:0}.fields,.hint{display:none}
+h1{font-size:21pt}.lede,.counts,.kind,.loc,footer{font-size:9pt}.counts{padding:7px 0}.pub,thead th{font-size:10pt}
+thead{display:table-header-group}th,td{padding:7pt 10pt 7pt 0}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="meta">Economics and finance   /   Manuscript preparation</div>
+<h1>International journal style index</h1>
+<p class="lede">Author guidelines apply to the edition and publication stage cited. A published example shows how one article presents its findings. Check the journal’s current instructions before submitting.</p>
+</header>
+<form id="filters" class="fields" role="search" autocomplete="off">
+<label for="q">Search<input id="q" type="search" placeholder="Event study, portfolios, standard errors…"></label>
+<label for="journal">Journal<select id="journal"><option value="">All journals</option></select></label>
+<label for="kind">Source type<select id="kind"><option value="">All sources</option></select></label>
+<button type="reset">Reset</button></form>
+<div class="counts" id="counts" role="status" aria-live="polite"></div>
+<table aria-label="International journal style index">
+<colgroup><col><col><col></colgroup>
+<thead><tr><th scope="col">Source and location</th><th scope="col">Guidance or observation</th><th scope="col">Editorial suggestion</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="empty" hidden>No matches. Try a shorter search or reset the filters.</p>
+<footer>The index works offline. Select a title to open the original source in a new tab. Internet access is required, and some publishers restrict access. A blank date means the index has no year on record. The final column offers editorial suggestions.</footer>
+<noscript>Enable JavaScript to view the entries and use the filters.</noscript>
+</main>
+<script id="source" type="application/json">[{"journal":"Energy Economics","kind":"Published example","title":"The effect of tax incentives on energy intensity","year":"2022","locator":"p. 5, Tables 1–4","observation":"The descriptive statistics span both columns. Narrower regression tables fit in one column, with standard errors below the coefficients.","use":"Choose a single-column or full-width layout according to the width of each table.","url":"https://gjxy.cfau.edu.cn/docs/2025-05/09376ed1c36f4fcf8db2952d141fc1f4.pdf#page=5"},{"journal":"Energy Economics","kind":"Published example","title":"The effect of tax incentives on energy intensity","year":"2022","locator":"p. 7, Figure 1","observation":"The plot uses open circles and dashed error bars. The horizontal line marks zero, and the vertical line marks a point in event time.","use":"Distinguish the reference period from the policy date.","url":"https://gjxy.cfau.edu.cn/docs/2025-05/09376ed1c36f4fcf8db2952d141fc1f4.pdf#page=7"},{"journal":"Energy Policy","kind":"Author guidelines","title":"Guide for authors","year":"","locator":"Tables / Captions","observation":"Supply editable tables with notes below. Avoid vertical rules and shading. Place captions outside figures and explain the symbols.","use":"Retain vector graphics and editable tables wherever possible.","url":"https://www.sciencedirect.com/journal/energy-policy/publish/guide-for-authors"},{"journal":"Energy Policy","kind":"Published example","title":"Policy interactions and electricity generation sector CO2 emissions","year":"2025","locator":"p. 11, Figure 7 and Table 5","observation":"Separate panels trace the dynamics of four policies. The table lists variables across the column headings.","use":"Consider using common axis scales when the units are the same.","url":"https://diposit.ub.edu/server/api/core/bitstreams/cf38c79b-11d4-47d9-bbbb-a0cce69a50b4/content#page=11"},{"journal":"Energy Policy","kind":"Published example","title":"How information stimulates homeowners’ cooperation in residential building energy retrofits in China","year":"2021","locator":"Published p. 5, Figure 1","observation":"Line styles and hypothesis numbers distinguish direct paths from mediation and moderation paths.","use":"Explain each line style in the figure caption.","url":"https://pure.tudelft.nl/ws/files/96288714/1_s2.0_S0301421521003748_main.pdf#page=6"},{"journal":"The Energy Journal","kind":"Author guidelines","title":"Submission Guidelines","year":"","locator":"Section 4","observation":"Submit a single-column, double-spaced manuscript in 12-point type. Number figures and tables in separate sequences and provide high-resolution figure files separately.","use":"Check the submission layout separately from the printed layout.","url":"https://journals.sagepub.com/author-instructions/enj"},{"journal":"The Journal of Finance","kind":"Author guidelines","title":"Submission Guidelines and Policies","year":"2024","locator":"Section 1(e) and (g), March 2024 edition","observation":"Figures and tables may appear in the text or at the end. The 60-page limit includes in-paper appendices, references, figures and tables. Use 12-point type for the text with at least 1.5 line spacing.","use":"Verify the page limit, placement of figures and tables, and font size for the submission stage. Printed type sizes may differ.","url":"https://afajof.org/wp-content/uploads/JF_Submission_Guidelines.pdf"},{"journal":"The Journal of Finance","kind":"Author guidelines","title":"The Journal of Finance Style Guidelines","year":"2017","locator":"Tables and Figures, February 2017 edition","observation":"This edition numbers tables with Roman numerals and figures with Arabic numerals. Table captions define variables and may refer readers to a definitions table or appendix for construction details. Label every figure axis.","use":"Flag this edition as historical and check the current requirements for the relevant stage. Numbering conventions vary by journal.","url":"https://www.afajof.org/wp-content/uploads/files/policies-and-guidelines/JF_Style_-_February_2017.pdf"},{"journal":"The Review of Financial Studies","kind":"Author guidelines","title":"Instructions to Authors","year":"","locator":"Manuscript preparation for articles already accepted for publication","observation":"After acceptance, place each table on its own page. Number tables consecutively with Arabic numerals, omit vertical rules and place unnumbered explanatory notes below. Use Arabic numerals for figures and put explanations in the captions.","use":"Check post-acceptance requirements separately from initial submission rules. If a table exceeds one page, remove repetition or split it.","url":"https://academic.oup.com/rfs/pages/Instructions_To_Authors"},{"journal":"Review of Finance","kind":"Author guidelines","title":"General Instructions","year":"","locator":"Submission requirements and Colour Figures","observation":"Submit an anonymized PDF. The 60-page limit includes figures, tables, references and in-paper appendices. A separate online appendix is permitted, but the article must stand on its own. Figures may appear in color online and in black and white in print.","use":"Check headers, figures and tables for identifying information. Use line styles and markers to distinguish series in grayscale.","url":"https://academic.oup.com/rof/pages/General_Instructions"},{"journal":"Journal of Financial and Quantitative Analysis","kind":"Author guidelines","title":"Preparing your materials","year":"","locator":"Accessibility requirements and Labelling","observation":"Cite figures and tables in the text, number them consecutively with Arabic numerals and provide captions. Label and number diagrams, maps, flowcharts and code excerpts as well. Accessible descriptions are required for publication.","use":"Include theoretical mechanism diagrams in the list of figures. Check in-text references and alternative text.","url":"https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/information/author-instructions/preparing-your-materials"},{"journal":"Journal of Financial Economics","kind":"Published example","title":"Uncovering expected returns: Information in analyst coverage proxies","year":"2017","locator":"Vol. 124, Table 4, Panels A–B","observation":"Separate panels cover abnormal and raw analyst coverage. Each shows ten portfolios from low to high and a high-minus-low spread, with rows for equal and value weighting. Portfolios are formed in month m and returns measured the following month. Parentheses contain monthly time-series t-statistics.","use":"Report the sorting signal, return measurement period, weights, spread direction and meaning of parenthetical figures in each portfolio table.","url":"https://eso.scripts.mit.edu/docs/Uncovering-expected-returns.pdf"},{"journal":"The Review of Financial Studies","kind":"Published example","title":"Π-CAPM: The Classical CAPM with Probability Weighting and Skewed Assets","year":"2025","locator":"Vol. 38, No. 12, Tables 4 and 5","observation":"Table 4 uses the same double-sort grid for empirical and predicted α, volatility and skewness. Its first three panels report annualized percentages and the last reports monthly levels. Table 5 groups the Fama–MacBeth regressions into three columns per sorting order, with individual stocks in the final column. Parentheses contain t-statistics.","use":"Identify the sorting order and test assets in grouped column headings. Units may vary across panels. Distinguish t-statistics from standard errors.","url":"https://academic.oup.com/rfs/advance-article-pdf/doi/10.1093/rfs/hhaf045/63752943/hhaf045.pdf"},{"journal":"Journal of Financial and Quantitative Analysis","kind":"Published example","title":"Regulatory Sanctions and Reputational Damage in Financial Markets","year":"2017","locator":"p. 1437, Table 2 and p. 1438, Figure 1","observation":"Table 2 reports event windows, cumulative abnormal returns, t-statistics, Wilcoxon z-statistics and observation counts in separate columns. Figure 1 plots percentage paths for two groups from 10 days before to 10 days after the event. Its caption specifies the market-model estimation window and the exclusion of confounding announcements.","use":"Design cumulative abnormal return (CAR) plots separately from difference-in-differences (DID) event studies. Distinguish the estimation window, plotted range and test windows. Document exclusions for each figure.","url":"https://www.cambridge.org/core/services/aop-cambridge-core/content/view/462D1A709D61F3B94605A64E626A3DEE/S0022109017000461a.pdf/regulatory_sanctions_and_reputational_damage_in_financial_markets.pdf#page=9"},{"journal":"Journal of Financial Economics","kind":"Published example","title":"Corporate responses to stock price fragility","year":"2024","locator":"Vol. 153, Article 103795, Table 3","observation":"Six cash-holdings regressions have headings identifying the full sample and restrictions such as excluding multinationals or crisis periods. Each column reports industry-by-quarter and firm fixed effects, adjusted R² and observations. Notes specify firm-level clustering and excluded years.","use":"Distinguish sample exclusions from variable substitutions in column labels and give the actual N for each specification.","url":"https://gattonweb.uky.edu/faculty/hankins/papers/JFE_2024.pdf#page=8"},{"journal":"Journal of Financial Economics","kind":"Published example","title":"Firm leverage and employment dynamics","year":"2021","locator":"Vol. 142, Tables 2 and 3","observation":"Table 3 places six employment growth windows in the column headings. As the unit shifts from firms to establishments, regression weights change. Table 2 clusters by state and year, and Table 3 by firm and year. Parentheses contain standard errors.","use":"When comparing levels of aggregation, verify the observation unit, regression weights, fixed effects and clustering dimensions for each table. Tailor each note accordingly.","url":"https://people.stern.nyu.edu/hmueller/papers/FLRBC.pdf#page=7"},{"journal":"The Review of Financial Studies","kind":"Published example","title":"Why Did Bank Stocks Crash during COVID-19?","year":"2024","locator":"Vol. 37, No. 9, Table 4, Panel E","observation":"The first four columns pool quarters and the last three report individual quarters. Each column identifies controls, quarter fixed effects, clustering, R² and observations. Only the pooled columns indicate bank-level clustering.","use":"When panels and single-period cross sections share a table, specify inference for each column and confine panel clustering notes to the relevant specifications.","url":"https://academic.oup.com/rfs/advance-article-pdf/doi/10.1093/rfs/hhae028/58459070/hhae028.pdf"},{"journal":"Review of Finance","kind":"Published example","title":"Do Stock-Financed Acquisitions Destroy Value? New Methods and Evidence","year":"2016","locator":"p. 176, Figure 1","observation":"The figure reports annual counts of seasoned equity offerings, stock-financed acquisitions and cash-financed acquisitions from 1985 to 2009. The caption describes the sample criteria and databases separately for offerings and acquisitions.","use":"Define each series and its data source in multisource event plots. Distinguish transaction counts from transaction values.","url":"https://academic.oup.com/rof/article-pdf/20/1/161/26318155/rfv009.pdf#page=16"}]</script>
+<script>
+"use strict";
+const labels={"guide":"Author guidelines","open":"Open source in a new tab","count":[["entry","entries"],["journal","journals"],["guideline entry","guideline entries"],["example","examples"],["article","articles"]],"hint":"Use spaces to combine search terms.","obs":"Guidance or observation","use":"Editorial suggestion"};
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('source').textContent);
+function el(tag,text,css){
+ const n=document.createElement(tag);
+ if(text!==undefined)n.textContent=text;
+ if(css)n.className=css;
+ return n;
+}
+for(const name of ['journal','kind']){
+ for(const value of new Set(data.map(d=>d[name]))){
+  const opt=el('option',value);opt.value=value;byId(name).append(opt);
+ }
+}
+function norm(s){
+ return s.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−-]/g,' ').replace(/[‘’']/g,'').replace(/\s+/g,' ').trim();
+}
+const terms=data.map(r=>norm([r.journal,r.kind,r.title,r.year,r.locator,r.observation,r.use].join(" ")));
+function filterData(q,j,k){
+ const words=norm(q).split(' ').filter(Boolean);
+ return data.filter((r,i)=>(!j||r.journal===j)&&(!k||r.kind===k)&&words.every(w=>terms[i].includes(w)));
+}
+function draw(){
+ const rows=filterData(byId('q').value,byId('journal').value,byId('kind').value);
+ const body=byId('rows');body.replaceChildren();
+ for(const r of rows){
+  const tr=el('tr'),pub=el('th');pub.scope='row';
+  const a=el('a',r.title);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.title=labels.open;
+  pub.append(el('div',r.journal,'pub'),el('div',[r.kind,r.year].filter(Boolean).join(' · '),'kind'),a,el('div',r.locator,'loc'));
+  const ob=el('td',r.observation),use=el('td',r.use,'enote');
+  ob.dataset.label=labels.obs;use.dataset.label=labels.use;
+  tr.append(pub,ob,use);body.append(tr);
+ }
+ const guides=rows.filter(r=>r.kind===labels.guide),examples=rows.filter(r=>r.kind!==labels.guide);
+ const numbers=[rows.length,new Set(rows.map(r=>r.journal)).size,guides.length,examples.length,new Set(examples.map(r=>r.title)).size];
+ const stats=byId('counts');stats.replaceChildren();
+ numbers.forEach((num,i)=>{
+  const span=el('span');span.append(el('b',String(num)),' '+labels.count[i][num===1?0:1]);stats.append(span);
+ });
+ stats.append(el('span',labels.hint,'hint'));
+ byId('empty').hidden=rows.length!==0;
+}
+byId('filters').addEventListener('submit',ev=>ev.preventDefault());
+byId('filters').addEventListener('reset',()=>setTimeout(draw,0));
+byId('q').addEventListener('input',draw);
+for(const a of ['kind','journal'])byId(a).addEventListener('change',draw);
+draw();
+</script></body>
+</html>

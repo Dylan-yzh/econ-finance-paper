@@ -1,0 +1,23 @@
+{
+  "title": "Construction of the simulated issuer panel",
+  "direction": "TB",
+  "root": {
+    "label": "240 initial issuers",
+    "children": [
+      {
+        "label": "204 with quotes in all years",
+        "children": [
+          {
+            "label": "180 in the panel"
+          },
+          {
+            "label": "24 lack a benchmark"
+          }
+        ]
+      },
+      {
+        "label": "36 lack quotes"
+      }
+    ]
+  }
+}

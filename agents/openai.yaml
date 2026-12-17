@@ -1,0 +1,4 @@
+interface:
+  display_name: "经济金融论文排版 · 中文与英文"
+  short_description: "制作与审校经济金融论文的回归表、事件图、机制图和可编辑正文"
+  default_prompt: "请用 $econ-finance-paper 将这篇论文按国内中文或国际英文期刊风格另存为新版本，核对数据、回归表、图注及参考文献。"

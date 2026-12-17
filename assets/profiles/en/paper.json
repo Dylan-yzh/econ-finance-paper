@@ -1,0 +1,203 @@
+{
+  "title": "Disclosure Rules and Corporate Bond Spreads (Simulated)",
+  "header": "Corporate finance manuscript    /    Simulated data",
+  "style": {
+    "body": 12,
+    "leading": 19,
+    "table": 10,
+    "latin": "Times New Roman",
+    "cjk": "Times New Roman",
+    "heading_font": "Times New Roman"
+  },
+  "blocks": [
+    {
+      "type": "title",
+      "text": "Disclosure Rules and Corporate Bond Spreads"
+    },
+    {
+      "type": "sub",
+      "text": "Illustrative manuscript with synthetic data and a hypothetical rule"
+    },
+    {
+      "type": "lead",
+      "text": "We illustrate how to interpret changes in corporate bond spreads around a hypothetical disclosure rule. In a simulated panel of 180 issuers from 2020 to 2025, spreads fall by 8 basis points for affected issuers relative to peers in the same industry. The 95% confidence interval ranges from a decline of 16.82 basis points to an increase of 0.82. The comparison leaves the relative importance of information gains and filing costs unresolved.",
+      "label": "Abstract"
+    },
+    {
+      "type": "lead",
+      "text": "Disclosure, bond spreads, difference-in-differences",
+      "label": "Keywords"
+    },
+    {
+      "type": "h1",
+      "text": "1. Why disclosure could change borrowing costs"
+    },
+    {
+      "type": "p",
+      "text": "Bondholders assess whether an issuer can meet its obligations. Suppose that in January 2023 a group of issuers begins publishing cash flow details previously available only to management. More precise estimates of default risk could reduce the premium that investors demand."
+    },
+    {
+      "type": "p",
+      "text": "Preparing and auditing the disclosures could also leave less cash for debt service. That channel would tend to widen spreads. Figure 1 separates these competing predictions."
+    },
+    {
+      "type": "figure",
+      "path": "mechanism.png",
+      "caption": "Figure 1. How disclosure could affect corporate bond spreads",
+      "note": "Notes. Solid arrows trace the information channel. Dashed arrows trace filing costs. Both paths are hypotheses.",
+      "alt": "Greater precision could narrow spreads, while filing costs could widen them.",
+      "width": 16
+    },
+    {
+      "type": "h1",
+      "text": "2. Comparison groups and measurement"
+    },
+    {
+      "type": "p",
+      "text": "The rule covers 60 issuers from 2023 onward. Another 120 retain their earlier obligations. Both groups appear in every industry. We compare the change in spreads across the three years before and the three years after adoption, giving each issuer-year equal weight."
+    },
+    {
+      "type": "p",
+      "text": "For each bond, we subtract the year-end government yield in the same currency and at the same remaining maturity. We average the spreads across an issuer’s outstanding bonds. One percentage point equals 100 basis points (bp)."
+    },
+    {
+      "type": "page"
+    },
+    {
+      "type": "h1",
+      "text": "3. Sample construction and average changes in spreads"
+    },
+    {
+      "type": "figure",
+      "path": "flow.png",
+      "caption": "Figure 2. Selection of bond issuers in the simulated panel",
+      "note": "Notes. Exclusions are sequential. Each of the 180 retained issuers contributes six annual observations.",
+      "alt": "Of 240 issuers, 36 lack complete quotes. Another 24 lack matching benchmark yields.",
+      "width": 14.2
+    },
+    {
+      "type": "p",
+      "text": "In equation (1), D identifies issuers covered by the rule and P marks 2023 onward. Issuer effects absorb persistent differences. Industry-by-year effects absorb shocks common to issuers in the same industry."
+    },
+    {
+      "type": "eq",
+      "text": "S_{it} = α_{i} + λ_{jt} + β (D_{i} × P_{t}) + ε_{it}     (1)"
+    },
+    {
+      "type": "p",
+      "text": "S denotes the spread for issuer i in industry j and year t. Column (1) uses common year effects. Column (2) follows equation (1)."
+    },
+    {
+      "type": "table",
+      "caption": "Table I. Changes in corporate bond spreads around adoption (simulated)",
+      "header": [
+        "Variable or statistic",
+        "(1) Year effects",
+        "(2) Within industry"
+      ],
+      "rows": [
+        [
+          "Covered × Post",
+          "−9.50",
+          "−8.00"
+        ],
+        [
+          "",
+          "(4.20)",
+          "(4.50)"
+        ],
+        [
+          "95% confidence interval",
+          "[−17.73, −1.27]",
+          "[−16.82, 0.82]"
+        ],
+        [
+          "Issuer effects",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Time controls",
+          "Year",
+          "Industry × year"
+        ],
+        [
+          "Issuers",
+          "180",
+          "180"
+        ],
+        [
+          "Issuer-years",
+          "1,080",
+          "1,080"
+        ]
+      ],
+      "widths": [
+        41,
+        29,
+        30
+      ],
+      "align": "LCC",
+      "rules_after": [
+        3
+      ],
+      "keep_rows": [
+        1,
+        2
+      ],
+      "row_height": 15,
+      "size": 10,
+      "note": "Notes. The outcome is the year-end spread in basis points. Parentheses contain standard errors clustered by issuer (180 clusters). Intervals use the normal approximation. All values are illustrative."
+    },
+    {
+      "type": "p",
+      "text": "Allowing industries to follow different paths reduces the estimated decline by 1.50 bp. The interval in column (2) includes zero. Assessing the difference between the estimates would require inference on that difference."
+    },
+    {
+      "type": "page"
+    },
+    {
+      "type": "h1",
+      "text": "4. Annual estimates and limits of interpretation"
+    },
+    {
+      "type": "p",
+      "text": "We replace the interaction in equation (1) with interactions between coverage and year indicators, omitting 2022. Each solid point in Figure 3 measures the change in the spread gap between groups relative to 2022."
+    },
+    {
+      "type": "figure",
+      "path": "event.png",
+      "caption": "Figure 3. Annual changes in the spread gap relative to 2022 (simulated)",
+      "note": "Notes. Year 0 is 2023. The open circle marks the normalized reference year. Bars show pointwise 95% confidence intervals with issuer clustering. The sample matches column (2) of Table I.",
+      "alt": "Pre-adoption estimates are 2 and −1 bp. From adoption onward, estimates are −5, −8 and −10 bp.",
+      "width": 15.7
+    },
+    {
+      "type": "p",
+      "text": "The estimates are −5, −8 and −10 bp from 2023 to 2025. The final pointwise interval ends at −0.20 bp. That one comparison cannot establish a sustained decline. The intervals provide no simultaneous coverage guarantee for the full path."
+    },
+    {
+      "type": "p",
+      "text": "Both pre-adoption intervals include zero. The evidence leaves room for differential trends (Roth, 2022). Because errors can persist within issuers, an empirical application could also check clustered inference using an appropriate bootstrap (Cameron et al., 2008)."
+    },
+    {
+      "type": "p",
+      "text": "Separating the two channels in Figure 1 would require evidence on forecast errors and incremental filing expenses. Simulated spreads alone identify neither mechanism."
+    },
+    {
+      "type": "h1",
+      "text": "References"
+    },
+    {
+      "type": "ref",
+      "text": "Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. Review of Economics and Statistics, 90(3), 414–427.",
+      "url": "https://doi.org/10.1162/rest.90.3.414"
+    },
+    {
+      "type": "ref",
+      "text": "Roth, J. (2022). Pretest with caution: Event-study estimates after testing for parallel trends. American Economic Review: Insights, 4(3), 305–322.",
+      "url": "https://doi.org/10.1257/aeri.20210236"
+    }
+  ],
+  "profile": "en"
+}
