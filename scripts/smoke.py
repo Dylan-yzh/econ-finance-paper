@@ -115,21 +115,34 @@ async def test(work: Path):
                     require(actual == n and v["items"][0]["pdf_page"]>0,"Visual index mismatch")
                 v = await call("visual_evidence", profile=code, shape="interval", limit=1)
                 require(v["records"] == (78 if code=="cn" else 218),"Shape mismatch")
-                for kind in ("forest","bars","line","panels","pathways","outline","table",*special):
+                kinds = ("forest","bars","line","panels","pathways","outline","table",*special)
+                if code == "cn":
+                    kinds += ("map-city",)
+                    require((work/folder/"china-codes.json").is_file(), "Missing China index")
+                for kind in kinds:
                     src = folder + "/" + kind + ".json"
                     dst = "outputs/" + code + "-" + kind + (".docx" if kind=="table" else ".svg")
                     if kind in ("pathways","outline"):
                         result = await call("draw_diagram",source=src,output=dst)
                     else:
                         cmd = "build_panel_table" if kind=="table" else "draw_exhibit"
-                        if kind in special:
-                            cmd = "draw_" + kind
+                        if kind in special or kind == "map-city":
+                            cmd = "draw_map" if kind == "map-city" else "draw_" + kind
                             await call(cmd, profile=code, source=folder+"/line.json", output=dst, reject=True)
                         result = await call(cmd,profile=code,source=src,output=dst)
                         await call(cmd,profile=code,source=src,output=dst,reject=True)
                     raw = (work/dst).read_bytes()
                     require(hashlib.sha256(raw).hexdigest()==result["sha256"],"Wrong exhibit hash")
-                    if kind in special:
+                    if code == "cn" and kind in ("map", "map-city"):
+                        import base64
+                        root_svg = ElementTree.fromstring(raw)
+                        base = root_svg.find(".//{*}image")
+                        original_sheet = (ASSETS / "china" / "GS-2021-5448.jpg").read_bytes()
+                        require(base64.b64decode(base.get("href").split(",", 1)[1]) == original_sheet,
+                                "Official sheet mismatch")
+                        layer = root_svg.find(".//{*}g[@id='observations']")
+                        require(len(layer) == (33 if kind == "map" else 292), "Wrong China layer")
+                    elif kind in special:
                         expected_svg = (ASSETS / "exhibits" / code / (kind + ".svg")).read_text("utf-8")
                         require(raw.decode("utf-8") == expected_svg, "Specialist output differs from preview")
                     if kind=="table":

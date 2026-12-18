@@ -51,15 +51,64 @@ def numbers(spec):
     return [row["values"] for p in spec.get("panels", [spec]) for row in p["series"]]
 
 
+def china_checks():
+    import base64
+    import hashlib
+    import math
+    from bisect import bisect_right
+    atlas = HERE.parent / "china"
+    index = json.loads((atlas / "anchors.json").read_text("utf-8"))
+    src = (atlas / "GS-2021-5448.jpg").read_bytes()
+    require(hashlib.sha256(src).hexdigest() ==
+            "bddee5487ab15591f9f3b4c83dd35bc6fde077390dcb9b6ca8aeec7807c1ef74",
+            "Wrong official base")
+    require({"710000", "810000", "820000", "460000"} <= index["province"].keys(),
+            "Incomplete province coverage")
+    require(index["city"]["460300"] == ["三沙市", 9115, 5491], "Check Sansha in the inset")
+    for stem, level, count in [("map", "province", 34), ("map-city", "city", 293)]:
+        spec = json.loads((HERE / "cn" / (stem + ".json")).read_text("utf-8"))
+        coords = index[level]
+        require(len(coords) == count == len(set(tuple(a[1:]) for a in coords.values())), "Duplicate seats")
+        require(spec["values"].keys() == coords.keys(), "Code list differs")
+        for values in (spec["values"], dict.fromkeys(coords, 0)):
+            tree = ET.fromstring(render(dict(spec, values=values), "cn"))
+            sheet = group(tree, "official-sheet")
+            img = sheet.find("{*}image")
+            url = img.get("href")
+            require(url.startswith("data:image/jpeg;base64,") and
+                    base64.b64decode(url.split(",", 1)[1], validate=True) == src, "Base bytes changed")
+            require(img.get("preserveAspectRatio") == "xMidYMid meet" and
+                    abs(float(img.get("width"))/float(img.get("height"))-10336/7257) < .0001 and
+                    img.get("width") == tree.get("viewBox").split()[2] and
+                    float(img.get("y"))+float(img.get("height")) < float(tree.get("viewBox").split()[3]),
+                    "Clipped or distorted map")
+            layer = group(tree, "observations")
+            require(layer.get("data-level") == level, "Wrong level")
+            require({g.get("data-id") for g in layer} == {k for k, v in values.items() if v is not None},
+                    "Missing or unexpected marks")
+            circles = []
+            for g in layer:
+                code = g.get("data-id")
+                require(int(g.get("data-bin")) == bisect_right(spec["breaks"], values[code]), "Wrong bin")
+                circle = g.find("{*}circle")
+                x, y, r = [float(circle.get(k)) for k in ("cx", "cy", "r")]
+                require([x, y] == coords[code][1:] and 0 < x-r < x+r < 10336 and
+                        0 < y-r < y+r < 7257, "Misplaced symbol")
+                require(all(math.hypot(x-a, y-b) > r+d for a, b, d in circles), "Overlapping circles")
+                circles.append((x, y, r))
+        rejected(dict(spec, values={"110000" if level == "city" else "130100": 1}), "cn")
+        rejected(dict(spec, geography={}), "cn")
+        rejected(dict(spec, level="district"), "cn")
+        rejected(dict(spec, values={}), "cn")
+        rejected(dict(spec, breaks=[1, 1]), "cn")
+        rejected(dict(spec, basemap="unknown"), "cn")
+
+
 def specialist_checks():
-    geo, svg = load("cn", "map")
-    en, other = load("en", "map")
-    require(all(geo[k] == en[k] for k in ("projection", "geography", "breaks", "values")),
-            "Map editions disagree")
+    china_checks()
+    geo, svg = load("en", "map")
     fills = {g.get("data-id"): g.get("fill") for g in group(svg, "regions")}
     require(len(fills) == 48 and fills["KS"] == "url(#missing)", "Expected one missing state")
-    require([p.get("d") for p in svg.iterfind(".//{*}path")] ==
-            [p.get("d") for p in other.iterfind(".//{*}path")], "Boundaries differ")
     rejected(dict(geo, values={"unmatched": 1}))
     rejected(dict(geo, breaks=[0, 0]))
     rejected(dict(geo, projection="guess"))
@@ -167,7 +216,7 @@ def main():
     for rect in group(svg, "panel-1-series-1").findall("{*}rect"):
         bottom = float(rect.get("y")) + float(rect.get("height"))
         require(abs(bottom - float(axis.get("y1"))) < .005, "Bar detached from baseline")
-    print("PASS: 14 bilingual SVGs, map bins and holes, OLS, matrices, intervals, shared data, gaps, baselines and invalid inputs.")
+    print("PASS: 13 SVG previews and two China layers (34 provinces, 293 cities), map bins and holes, OLS, matrices, intervals, shared data, gaps, baselines and invalid inputs.")
 
 
 if __name__ == "__main__":

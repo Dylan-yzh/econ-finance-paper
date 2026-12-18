@@ -454,7 +454,99 @@ def geometry(data, projection):
     return regions, min(xs), max(xs), min(ys), max(ys)
 
 
+CHINA_BASE = "bddee5487ab15591f9f3b4c83dd35bc6fde077390dcb9b6ca8aeec7807c1ef74"
+CHINA_INDEX = "165b6847dec094cb8c47d3a011f187bacb5939f65b6e25d78398771708cbf8ea"
+
+
+def china_layer(s, w, profile, color):
+    """Paste the complete, digest-pinned official sheet under a local symbol layer."""
+    import base64
+    import hashlib
+    from bisect import bisect_right
+
+    fields(s, (COMMON - {"xlabel"}) | {"basemap", "level", "unit", "breaks", "values"})
+    level = s.get("level")
+    require(level in ("province", "city"), "Use province or city")
+    province = level == "province"
+    cn = profile == "cn"
+    folder = Path(__file__).resolve().parents[1] / "assets" / "china"
+    data = (folder / "anchors.json").read_bytes().replace(b"\r\n", b"\n")
+    require(hashlib.sha256(data).hexdigest() == CHINA_INDEX, "Unexpected China map index")
+    locations = json.loads(data)[level]
+    raw = s.get("values")
+    require(isinstance(raw, dict) and raw.keys() <= locations.keys(),
+            "Use six-digit strings from the selected China level in anchors.json")
+    values = {k: number(v, "observation") for k, v in raw.items() if v is not None}
+    require(values, "Supply observed regional values")
+    breaks = [number(v, "break") for v in array(s.get("breaks"), "breaks", 1, 4)]
+    require(all(a < b for a, b in zip(breaks, breaks[1:])), "Sort distinct breaks")
+    distinct([tick(v) for v in breaks], "break labels")
+    unit = label(s.get("unit"), "unit")
+    title = label(s.get("title"), "title")
+    require(measure(title, 12) <= w-10, "Shorten the map title")
+    keys = ["< " + tick(breaks[0])]
+    keys.extend(f"[{tick(a)}, {tick(b)})" for a, b in zip(breaks, breaks[1:]))
+    keys.append("≥ " + tick(breaks[-1]))
+    colors = (["#ffffff", "#c8c8c8", "#929292", "#565656", "#151515"] if color == INK
+              else ["#fff7ca", "#ffbb54", "#e46c36", "#8e2d59", "#34164e"])
+    fills = [colors[round(i*4/len(breaks))] for i in range(len(keys))]
+    widths = [measure(name, 8.5)+21 for name in keys]
+    legend_width = sum(widths)+measure(unit, 9)+14
+    require(legend_width < w-6, "Reduce classes or shorten units")
+    base = (folder / "GS-2021-5448.jpg").read_bytes()
+    require(hashlib.sha256(base).hexdigest() == CHINA_BASE, "Official basemap checksum mismatch")
+    hmap = w*7257/10336
+    h = hmap+84
+    svg = canvas(s, w, h, profile)
+    text(svg, w/2, 14, title, size=12, bold=True)
+    text(svg, w/2, 27, "内部专题草图 · 公开使用前须另行送审" if cn else
+         "Working layer · Separate map review required before publication", size=8)
+    sheet = node(svg, "g", id="official-sheet")
+    node(sheet, "image", x=0, y=34, width=w, height=hmap, preserveAspectRatio="xMidYMid meet",
+         href="data:image/jpeg;base64," + base64.b64encode(base).decode("ascii"))
+    # Positions are measured on this sheet, including Sansha in its inset.
+    # Do not geocode, redraw, clip, stretch or simplify the geographic image.
+    layer = node(svg, "g", id="observations", data_level=level, style="mix-blend-mode:multiply",
+                 transform=f"translate(0 34) scale({w/10336:.12g})")
+    for code, (name, x, y) in locations.items():
+        if code not in values:
+            continue
+        value = values[code]
+        i = bisect_right(breaks, value)
+        separation = min(math.hypot(x-a, y-b) for _, a, b in locations.values() if (x, y) != (a, b))
+        # Restrict symbols near frontier lines and in the South China Sea inset.
+        maximum = 72 if province else 37
+        if code in ("210600", "231100", "450600", "460300", "440300", "440400",
+                    "810000", "820000"):
+            maximum = 8 if code in ("210600", "231100") else 18
+        r = min(maximum, separation*.44)
+        mark = node(layer, "g", data_id=code, data_bin=i)
+        node(mark, "title").text = f"{name} · {code} · {tick(value)}"
+        node(mark, "circle", cx=x, cy=y, r=r, fill=fills[i], fill_opacity=.82,
+             stroke="#241931", stroke_width=min(r*.15, 4))
+    x = (w-legend_width)/2
+    legend = node(svg, "g", id="legend")
+    text(legend, x, h-35, unit, "start", bold=True)
+    x += measure(unit)+14
+    for name, fill, width in zip(keys, fills, widths):
+        node(legend, "circle", cx=x+4, cy=h-38, r=3.5, fill=fill, stroke=INK, stroke_width=.5)
+        text(legend, x+12, h-35, name, "start", size=8.5)
+        x += width
+    total = f"{len(values)}/{len(locations)}"
+    if cn:
+        line = ("省级行政区" if province else "地级市") + f" · {total} 有值 · 标记位于行政中心，缺失不绘点"
+        source = "底图 GS(2021)5448号 · 自然资源部监制 · 审图号仅适用于原图"
+    else:
+        line = ("Provincial units" if province else "Prefecture-level cities") + f" · {total} observed · Missing omitted"
+        source = "Base only · GS(2021)5448 · Ministry of Natural Resources, China"
+    text(svg, w/2, h-20, line, size=8)
+    text(svg, w/2, h-7, source, size=8)
+    return svg
+
+
 def choropleth(s, w, profile, color):
+    if s.get("basemap") == "china":
+        return china_layer(s, w, profile, color)
     from bisect import bisect_right
     fields(s, (COMMON - {"xlabel"}) | {"geography", "projection", "values", "breaks", "unit"})
     regions, xmin, xmax, ymin, ymax = geometry(s.get("geography"), s.get("projection"))
@@ -657,7 +749,7 @@ def heatmap(s, w, profile, color):
 
 
 def render(spec: dict, profile: str) -> str:
-    """Return an editable stand-alone SVG without accessing the file system."""
+    """Return an editable stand-alone SVG using only the data supplied and fixed bundled assets."""
     require(profile in ("cn", "en"), "Use cn or en")
     require(isinstance(spec, dict), "Supply an exhibit object")
     renderers = {"forest": forest, "line": comparison, "bars": comparison,
@@ -666,7 +758,7 @@ def render(spec: dict, profile: str) -> str:
             "Use forest, line, bars, map, scatter or heatmap")
     width = number(spec.get("width_mm", 160), "width_mm")
     require(100 <= width <= 210, "width_mm must be between 100 and 210")
-    palette = spec.get("palette", "mono")
+    palette = spec.get("palette", "duo" if spec.get("basemap") == "china" else "mono")
     require(palette in ("mono", "duo"), "Use a mono or duo palette")
     draw = renderers[spec["kind"]]
     svg = draw(spec, width * 72 / 25.4, profile, INK if palette == "mono" else ACCENT)

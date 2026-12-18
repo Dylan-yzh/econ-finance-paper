@@ -30,7 +30,7 @@ For a submission follow the current author guide. For a published-style comparis
 2. 比较不同规格或群体，用 `draw_exhibit` 的 forest，在相同单位下保留真实区间端点。组间差异须单独检验。趋势用 line，离散类别用 bars，可用同轴多面板。动态估计用 `draw_event`，按证据决定是否 connect。缺失不补零，基期不画误差棒。画累计收益前先确认基准和复利口径。见[中英文模板](assets/exhibits/README.md)。
 3. 回归表先查原始统计量、聚类层级、样本和固定效应，不能从括号或语言猜标准误或 t 值。多组表用 `build_panel_table` 输出[独立可编辑 Word 表](assets/panel-tables/README.md)，按刊决定是否有竖线及表注位置。正文中要比较的精确值仍应保留在表内。
 4. 机制图以可解释的理论路径为主，必要时用直角分支与汇合，注明尚未检验的渠道。构思图去箭头，筛选图核查各分支人数与单位。思维导图不作为已发表机制证据。
-5. 地区差异用 `draw_map`，核对区划版本、投影、ID、分母、分档及缺失。点对关系用 `draw_scatter`，默认不拟合。只在明确要求时启用描述性全样本 OLS，换入真实数据时先移除示例中的 `fit`。相关矩阵或正负数值网格用 `draw_heatmap`，核对行列顺序、单位、色标与缺失。见[三种图的输入与自测](assets/exhibits/README.md)。
+5. 中国地图先查[官方原图与用图说明](assets/china/README.md)。省级用 map.json，地级市用 map-city.json，以六位代码定位行政中心。保留国界和南海诸岛附图，专题草图公开前另行送审，不将点位称为市域面。地区差异用 `draw_map`，核对区划版本、投影、ID、分母、分档及缺失。点对关系用 `draw_scatter`，默认不拟合。只在明确要求时启用描述性全样本 OLS，换入真实数据时先移除示例中的 `fit`。相关矩阵或正负数值网格用 `draw_heatmap`，核对行列顺序、单位、色标与缺失。见[三种图的输入与自测](assets/exhibits/README.md)。
 6. Use `draw_map` for spatial rates, `draw_scatter` for paired observations and `draw_heatmap` for supplied matrices. Verify the projection and ID join, omit the sample's optional fit unless requested, and fix comparable heatmaps to one scale. Missing data must stay distinct from zero.
 7. Review the target journal before borrowing a form. Use the published page for evidence and a template for execution. Preserve missing values, distinguish pointwise intervals from simultaneous coverage and separate planning maps from tested paths.
 

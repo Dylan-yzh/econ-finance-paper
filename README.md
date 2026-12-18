@@ -97,18 +97,18 @@ These examples use simulated data and hypothetical pathways. Forest plots preser
 
 ### Maps, scatter plots and heatmaps
 
-Both editions use the same simulated data. Hatching marks missing rates among the 48 contiguous US states. Scatter markers distinguish industries, with an optional pooled fit. The heatmap prints each correlation.
+The Chinese templates use the complete official China sheet, including national borders and the South China Sea inset. [34 provincial units](assets/exhibits/cn/map.json) and [293 prefecture-level cities](assets/exhibits/cn/map-city.json) are represented at administrative seats. The preview shows the original sheet, GS(2021)5448. Local data overlays require separate review before publication. The English template retains the US choropleth. Numerical examples are simulated.
 
 <table>
-  <tr><th width="50%">Choropleth · <a href="assets/exhibits/en/map.json">JSON</a></th><th width="50%">分级设色地图 · <a href="assets/exhibits/cn/map.json">JSON</a></th></tr>
-  <tr><td><a href="assets/exhibits/en/map.svg"><img src="assets/exhibits/en/map.svg" width="100%" alt="Choropleth"></a></td><td><a href="assets/exhibits/cn/map.svg"><img src="assets/exhibits/cn/map.svg" width="100%" alt="分级设色地图"></a></td></tr>
+  <tr><th width="50%">Choropleth · <a href="assets/exhibits/en/map.json">JSON</a></th><th width="50%">中国地图 · <a href="assets/exhibits/cn/map.json">省级</a> · <a href="assets/exhibits/cn/map-city.json">地级市</a></th></tr>
+  <tr><td><a href="assets/exhibits/en/map.svg"><img src="assets/exhibits/en/map.svg" width="100%" alt="Choropleth"></a></td><td><a href="assets/china/GS-2021-5448.jpg"><img src="assets/china/GS-2021-5448.jpg" width="100%" alt="中国地图 · GS(2021)5448号 · 自然资源部监制"></a></td></tr>
   <tr><th width="50%">Grouped scatter · <a href="assets/exhibits/en/scatter.json">JSON</a></th><th width="50%">分组散点图 · <a href="assets/exhibits/cn/scatter.json">JSON</a></th></tr>
   <tr><td><a href="assets/exhibits/en/scatter.svg"><img src="assets/exhibits/en/scatter.svg" width="100%" alt="Grouped scatter"></a></td><td><a href="assets/exhibits/cn/scatter.svg"><img src="assets/exhibits/cn/scatter.svg" width="100%" alt="分组散点图"></a></td></tr>
   <tr><th width="50%">Correlation heatmap · <a href="assets/exhibits/en/heatmap.json">JSON</a></th><th width="50%">相关矩阵热图 · <a href="assets/exhibits/cn/heatmap.json">JSON</a></th></tr>
   <tr><td><a href="assets/exhibits/en/heatmap.svg"><img src="assets/exhibits/en/heatmap.svg" width="100%" alt="Correlation heatmap"></a></td><td><a href="assets/exhibits/cn/heatmap.svg"><img src="assets/exhibits/cn/heatmap.svg" width="100%" alt="相关矩阵热图"></a></td></tr>
 </table>
 
-[Inputs, commands and boundary source](assets/exhibits/README.md) · [Public domain boundaries from Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
+[Inputs, commands and boundary source](assets/exhibits/README.md) · [China sheet, terms and instructions](assets/china/README.md) · [US boundaries from Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
 
 ## Layouts in 1,000 published papers
 
@@ -194,6 +194,7 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `visual_evidence` | `{"profile":"en","feature":"figure","shape":"interval","limit":3}` |
 | `draw_exhibit` | `{"profile":"en","source":"Example-EN/forest.json","output":"estimates.svg"}` |
 | `draw_map` | `{"profile":"en","source":"Example-EN/map.json","output":"map.svg"}` |
+| `draw_map` | `{"profile":"cn","source":"Example-CN/map-city.json","output":"cities.svg"}` |
 | `draw_scatter` | `{"profile":"en","source":"Example-EN/scatter.json","output":"scatter.svg"}` |
 | `draw_heatmap` | `{"profile":"en","source":"Example-EN/heatmap.json","output":"heatmap.svg"}` |
 | `build_panel_table` | `{"profile":"en","source":"Example-EN/table.json","output":"grouped.docx"}` |

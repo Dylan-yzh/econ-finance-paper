@@ -41,7 +41,8 @@
 | find_layout_examples | `{"profile":"cn","journal":"财经研究","feature":"event","limit":3}` | 原文链接、可得 DOI、物理页码、文件摘要 |
 | visual_evidence | `{"profile":"cn","feature":"mechanism","limit":2}` | 图表候选统计、形态标签或定向原页核查，分母见下文 |
 | draw_exhibit | `{"profile":"en","source":"International/forest.json","output":"estimates.svg"}` | 横向点区间、折线、分组柱、多面板 SVG |
-| draw_map | `{"profile":"cn","source":"国内示例/map.json","output":"分布.svg"}` | 按 ID 匹配内嵌地区边界，缺失用斜纹 |
+| draw_map | `{"profile":"cn","source":"国内示例/map.json","output":"分布.svg"}` | 中国省级行政区中心点，34 个地区 |
+| draw_map | `{"profile":"cn","source":"国内示例/map-city.json","output":"城市.svg"}` | 中国地级市中心点，293 个城市。见[官方底图与使用说明](../assets/china/README.md) |
 | draw_scatter | `{"profile":"en","source":"International/scatter.json","output":"points.svg"}` | 分组散点，示例显式开启全样本拟合 |
 | draw_heatmap | `{"profile":"cn","source":"国内示例/heatmap.json","output":"相关.svg"}` | 相关矩阵或正负数值网格 |
 | build_panel_table | `{"profile":"cn","source":"国内示例/table.json","output":"分组.docx"}` | 含跨列表头和多组结果的独立原生 Word 表 |
@@ -71,7 +72,7 @@ python -I -B -X utf8 scripts/smoke.py
 
 ## 图表专项 / Visual evidence
 
-Both creation tools copy seven [chart inputs](../assets/exhibits/README.md) into the workspace. Use `draw_exhibit` for forest, line, bars and panels. Use `draw_map`, `draw_scatter` and `draw_heatmap` for the matching JSON files (1 MiB each at most). They reject mismatched kinds. For heatmap examples in the literature, search `visual_evidence` with shape `matrix`. The chart examples use simulated observations. Remove the scatter example's `fit` field for points alone. The geographic map uses `map.json`. Planning maps use `outline.json` with `draw_diagram`, which also accepts `pathways.json`. Use `build_panel_table` for `table.json`. Use new output names. The grouped table is a separate editable DOCX. `draw_event` accepts `connect=true` for adjacent periods.
+The creation tools copy [chart inputs](../assets/exhibits/README.md) into the workspace. The English set has seven. The Chinese set has eight including map-city.json, plus the china-codes.json lookup. China drafts embed the complete official JPEG and require separate review before publication. Use `draw_exhibit` for forest, line, bars and panels. Use `draw_map`, `draw_scatter` and `draw_heatmap` for the matching JSON files (1 MiB each at most). They reject mismatched kinds. For heatmap examples in the literature, search `visual_evidence` with shape `matrix`. The chart examples use simulated observations. Remove the scatter example's `fit` field for points alone. The geographic map uses `map.json`. Planning maps use `outline.json` with `draw_diagram`, which also accepts `pathways.json`. Use `build_panel_table` for `table.json`. Use new output names. The grouped table is a separate editable DOCX. `draw_event` accepts `connect=true` for adjacent periods.
 
 `visual_evidence` 使用 `profile=cn/en`，可选完整刊名或预设简称、`group=all/economics/related`、`limit=1…15`、从 0 开始的 `offset`。仅查询本地记录。按刊查不到时不要借用其他刊物。
 

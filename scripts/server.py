@@ -154,6 +154,9 @@ def make_server(root: Path):
             originals = {name: template / name for name in fixed}
             for stem in ("forest", "line", "bars", "panels", "map", "scatter", "heatmap"):
                 originals[stem + ".json"] = assets / "exhibits" / code / (stem + ".json")
+            if code == "cn":
+                originals["map-city.json"] = assets / "exhibits" / "cn" / "map-city.json"
+                originals["china-codes.json"] = assets / "china" / "anchors.json"
             originals["table.json"] = assets / "panel-tables" / (code + ".json")
             originals["pathways.json"] = assets / "pathways" / (code + ".json")
             originals["outline.json"] = assets / "pathways" / ("map-" + code + ".json")
@@ -235,7 +238,7 @@ def make_server(root: Path):
 
     @tool
     def draw_map(profile: str, source: str, output: str) -> dict:
-        """Draw an offline choropleth from map JSON with inline Polygon/MultiPolygon features, values by ID and breaks. Use cn/en and a new SVG path."""
+        """Draw an offline map. Chinese map.json and map-city.json place data at provincial or city seats on the complete official sheet. These local drafts require separate review before publication. Generic choropleths use inline polygons. Use cn/en and a new SVG path."""
         return exhibit(profile, source, output, "exhibits.py", "map")
 
     @tool

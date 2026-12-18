@@ -2,9 +2,9 @@
 
 [中文图源](cn/) · [English sources](en/) · [事件研究与路径图 / Event studies and paths](../../references/chart-usage.md)
 
-These editable SVGs use **simulated data**. The Chinese and English editions share numeric inputs. Choose the form by the comparison readers need to make. The renderer draws supplied values and intervals without accumulating returns or testing differences. A scatter plot can optionally fit a single descriptive line.
+These editable SVGs use **simulated data**. The editions share numeric inputs except for the regional maps. Choose the form by the comparison readers need to make. The renderer draws supplied values and intervals without accumulating returns or testing differences. A scatter plot can optionally fit a single descriptive line.
 
-所有示例均为模拟数据。先核对估计对象、区间、单位和参照期，再选择模板。两种语言的示例共用相同数值，标签单独编写。这里的样式是编辑选择，具体投稿以目标期刊的要求为准。
+所有示例均为模拟数据。先核对估计对象、区间、单位和参照期，再选择模板。除地图外，两种语言的示例共用相同数值，标签单独编写。这里的样式是编辑选择，具体投稿以目标期刊的要求为准。
 
 | 何时选用 / Question | 中文源文件与预览 | English source and preview |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ These editable SVGs use **simulated data**. The Chinese and English editions sha
 | 观察时间路径 / Trace cumulative abnormal returns | [JSON](cn/line.json) · [多序列折线图](cn/line.svg) | [JSON](en/line.json) · [Line chart](en/line.svg) |
 | 比较行业或其他类别 / Compare categories at a common zero | [JSON](cn/bars.json) · [分组柱状图](cn/bars.svg) | [JSON](en/bars.json) · [Grouped bars](en/bars.svg) |
 | 同尺度下比较两类对象 / Compare series on shared scales | [JSON](cn/panels.json) · [双面板折线图](cn/panels.svg) | [JSON](en/panels.json) · [Two panels](en/panels.svg) |
-| 地区间比率 / Compare spatial rates | [JSON](cn/map.json) · [分级设色地图](cn/map.svg) | [JSON](en/map.json) · [Choropleth](en/map.svg) |
+| 地区间比率 / Compare spatial rates | [省级](cn/map.json) · [地级市](cn/map-city.json) · [官方原图与说明](../china/README.md) | [JSON](en/map.json) · [Choropleth](en/map.svg) |
 | 配对观测 / Inspect paired observations | [JSON](cn/scatter.json) · [分组散点](cn/scatter.svg) | [JSON](en/scatter.json) · [Scatter](en/scatter.svg) |
 | 相关矩阵 / Read signed associations | [JSON](cn/heatmap.json) · [热图](cn/heatmap.svg) | [JSON](en/heatmap.json) · [Heatmap](en/heatmap.svg) |
 
@@ -23,13 +23,14 @@ From the repository root with Python 3.10+ and its standard library, choose a fr
 ```sh
 python -I -B -X utf8 scripts/exhibits.py cn assets/exhibits/cn/forest.json -o example-cn.svg
 python -I -B -X utf8 scripts/exhibits.py en assets/exhibits/en/panels.json -o example-en.svg
-python -I -B -X utf8 scripts/exhibits.py cn assets/exhibits/cn/map.json -o regions.svg
+python -I -B -X utf8 scripts/exhibits.py cn assets/exhibits/cn/map.json -o province.svg
+python -I -B -X utf8 scripts/exhibits.py cn assets/exhibits/cn/map-city.json -o city.svg
 python -I -B -X utf8 scripts/exhibits.py en assets/exhibits/en/scatter.json -o points.svg
 python -I -B -X utf8 scripts/exhibits.py cn assets/exhibits/cn/heatmap.json -o matrix.svg
 python -I -B -X utf8 assets/exhibits/verify.py
 ```
 
-The final command checks all fourteen previews in memory. It also verifies interval endpoints, gaps, sign changes, positive bar baselines and rejected inputs. No files are overwritten.
+The final command checks thirteen previews and two China layers in memory. It also verifies interval endpoints, gaps, sign changes, positive bar baselines and rejected inputs. No files are overwritten.
 
 ## 输入约定 / Input
 
@@ -41,7 +42,11 @@ The final command checks all fourteen previews in memory. It also verifies inter
 
 ## 地图、散点和热图 / Specialist renderers
 
-### 分级设色地图 / Choropleth
+### 中国省级与地级市 / China
+
+[官方原图、代码表、数据口径与送审说明](../china/README.md)。中文模板使用 GS(2021)5448号中国全图，保留国界和南海诸岛附图。行政中心点的颜色表示数值。底图原件不适用 MIT 许可，专题草图须另行送审。Use `basemap: china` with `level: province` or `city` for seat symbols. The original sheet stays intact.
+
+### 通用面数据与英文示例 / Polygon choropleth
 
 将自有边界放进 `geography`，地区字符串 ID 须唯一。用 `values` 按 ID 匹配指标。斜纹表示未提供或为 `null` 的地区。零值正常分档，分界点计入右侧一档。比较年份时保持行政区划和分界点一致。绘制前自行核实边界、投影、用途许可和适用的地图审核要求。
 
@@ -49,7 +54,7 @@ Use `kind: map` with an inline FeatureCollection of 1–500 Polygon or MultiPoly
 
 Choose `projection` explicitly. Use `albers48` for contiguous US longitude/latitude (spherical Albers, parallels 29.5° and 45.5°, central meridian 96°W). Use `equirectangular` for unprojected longitude/latitude in degrees, splitting at the antimeridian first. This option distorts area. For preprojected coordinates use `planar` with x east and y north in equal units, in the same inline geometry structure. The renderer does not infer a CRS.
 
-示例仅含美国本土相连的 48 州，堪萨斯州故意留空。区界取自 Natural Earth，投资率为模拟值。The demo keeps the 48 contiguous states, omits the District of Columbia and leaves Kansas unobserved. Boundaries come from [Natural Earth Admin 1, 1:50m, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson) under its [public domain terms](https://www.naturalearthdata.com/about/terms-of-use/). Only feature IDs and geometry are retained. The rates are simulated.
+英文示例仅含美国本土相连的 48 州，堪萨斯州故意留空。区界取自 Natural Earth，投资率为模拟值。The demo keeps the 48 contiguous states, omits the District of Columbia and leaves Kansas unobserved. Boundaries come from [Natural Earth Admin 1, 1:50m, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson) under its [public domain terms](https://www.naturalearthdata.com/about/terms-of-use/). Only feature IDs and geometry are retained. The rates are simulated.
 
 ### 分组散点 / Scatter
 

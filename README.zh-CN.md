@@ -97,18 +97,18 @@
 
 ### 地图、散点图和热图
 
-两套示例共用模拟数据。地图按美国本土相连 48 州展示投资率，斜纹表示缺失。散点图用两种点形区分行业，虚线是可选的全样本拟合。热图在每格标出相关系数。
+中文地图使用外交部发布、自然资源部监制的中国全图，保留国界和南海诸岛附图。按六位代码生成 [34 个省级行政区](assets/exhibits/cn/map.json)或 [293 个地级市](assets/exhibits/cn/map-city.json)的行政中心点图。图中展示的是未修改的官方原图，审图号 GS(2021)5448号。模拟数据叠加图仅供本地核对，公开前须另行送审。英文模板保留美国州级分级设色示例。
 
 <table>
-  <tr><th width="50%">分级设色地图 · <a href="assets/exhibits/cn/map.json">JSON</a></th><th width="50%">Choropleth · <a href="assets/exhibits/en/map.json">JSON</a></th></tr>
-  <tr><td><a href="assets/exhibits/cn/map.svg"><img src="assets/exhibits/cn/map.svg" width="100%" alt="分级设色地图"></a></td><td><a href="assets/exhibits/en/map.svg"><img src="assets/exhibits/en/map.svg" width="100%" alt="Choropleth"></a></td></tr>
+  <tr><th width="50%">中国地图 · <a href="assets/exhibits/cn/map.json">省级</a> · <a href="assets/exhibits/cn/map-city.json">地级市</a></th><th width="50%">Choropleth · <a href="assets/exhibits/en/map.json">JSON</a></th></tr>
+  <tr><td><a href="assets/china/GS-2021-5448.jpg"><img src="assets/china/GS-2021-5448.jpg" width="100%" alt="中国地图 · GS(2021)5448号 · 自然资源部监制"></a></td><td><a href="assets/exhibits/en/map.svg"><img src="assets/exhibits/en/map.svg" width="100%" alt="Choropleth"></a></td></tr>
   <tr><th width="50%">分组散点图 · <a href="assets/exhibits/cn/scatter.json">JSON</a></th><th width="50%">Grouped scatter · <a href="assets/exhibits/en/scatter.json">JSON</a></th></tr>
   <tr><td><a href="assets/exhibits/cn/scatter.svg"><img src="assets/exhibits/cn/scatter.svg" width="100%" alt="分组散点图"></a></td><td><a href="assets/exhibits/en/scatter.svg"><img src="assets/exhibits/en/scatter.svg" width="100%" alt="Grouped scatter"></a></td></tr>
   <tr><th width="50%">相关矩阵热图 · <a href="assets/exhibits/cn/heatmap.json">JSON</a></th><th width="50%">Correlation heatmap · <a href="assets/exhibits/en/heatmap.json">JSON</a></th></tr>
   <tr><td><a href="assets/exhibits/cn/heatmap.svg"><img src="assets/exhibits/cn/heatmap.svg" width="100%" alt="相关矩阵热图"></a></td><td><a href="assets/exhibits/en/heatmap.svg"><img src="assets/exhibits/en/heatmap.svg" width="100%" alt="Correlation heatmap"></a></td></tr>
 </table>
 
-[输入格式、运行命令与区界来源](assets/exhibits/README.md) · [Natural Earth 公共领域区界](https://www.naturalearthdata.com/about/terms-of-use/)
+[输入格式、运行命令与区界来源](assets/exhibits/README.md) · [中国地图原件、使用条件及命令](assets/china/README.md) · [美国区界 Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
 
 ## 1,000 篇已发表论文的版式统计
 
