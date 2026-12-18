@@ -95,6 +95,21 @@ These examples use simulated data and hypothetical pathways. Forest plots preser
 
 [Grouped Word tables](assets/panel-tables/README.md) · [Research outline](assets/pathways/map-en.svg) · [Connected event study](assets/pathways/event-en.svg)
 
+### Maps, scatter plots and heatmaps
+
+Both editions use the same simulated data. Hatching marks missing rates among the 48 contiguous US states. Scatter markers distinguish industries, with an optional pooled fit. The heatmap prints each correlation.
+
+<table>
+  <tr><th width="50%">Choropleth · <a href="assets/exhibits/en/map.json">JSON</a></th><th width="50%">分级设色地图 · <a href="assets/exhibits/cn/map.json">JSON</a></th></tr>
+  <tr><td><a href="assets/exhibits/en/map.svg"><img src="assets/exhibits/en/map.svg" width="100%" alt="Choropleth"></a></td><td><a href="assets/exhibits/cn/map.svg"><img src="assets/exhibits/cn/map.svg" width="100%" alt="分级设色地图"></a></td></tr>
+  <tr><th width="50%">Grouped scatter · <a href="assets/exhibits/en/scatter.json">JSON</a></th><th width="50%">分组散点图 · <a href="assets/exhibits/cn/scatter.json">JSON</a></th></tr>
+  <tr><td><a href="assets/exhibits/en/scatter.svg"><img src="assets/exhibits/en/scatter.svg" width="100%" alt="Grouped scatter"></a></td><td><a href="assets/exhibits/cn/scatter.svg"><img src="assets/exhibits/cn/scatter.svg" width="100%" alt="分组散点图"></a></td></tr>
+  <tr><th width="50%">Correlation heatmap · <a href="assets/exhibits/en/heatmap.json">JSON</a></th><th width="50%">相关矩阵热图 · <a href="assets/exhibits/cn/heatmap.json">JSON</a></th></tr>
+  <tr><td><a href="assets/exhibits/en/heatmap.svg"><img src="assets/exhibits/en/heatmap.svg" width="100%" alt="Correlation heatmap"></a></td><td><a href="assets/exhibits/cn/heatmap.svg"><img src="assets/exhibits/cn/heatmap.svg" width="100%" alt="相关矩阵热图"></a></td></tr>
+</table>
+
+[Inputs, commands and boundary source](assets/exhibits/README.md) · [Public domain boundaries from Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
+
 ## Layouts in 1,000 published papers
 
 [English results](references/layout/report-en.md) · [中文统计](references/layout/report-cn.md) · [Page checks](references/layout/audit.md) · [Reproduce](research/README.md)
@@ -178,6 +193,9 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `find_layout_examples` | `{"profile":"cn","journal":"财经研究","feature":"event","limit":3}` |
 | `visual_evidence` | `{"profile":"en","feature":"figure","shape":"interval","limit":3}` |
 | `draw_exhibit` | `{"profile":"en","source":"Example-EN/forest.json","output":"estimates.svg"}` |
+| `draw_map` | `{"profile":"en","source":"Example-EN/map.json","output":"map.svg"}` |
+| `draw_scatter` | `{"profile":"en","source":"Example-EN/scatter.json","output":"scatter.svg"}` |
+| `draw_heatmap` | `{"profile":"en","source":"Example-EN/heatmap.json","output":"heatmap.svg"}` |
 | `build_panel_table` | `{"profile":"en","source":"Example-EN/table.json","output":"grouped.docx"}` |
 | `find_evidence` | `{"profile":"en","query":"Energy Policy","limit":3}` |
 | `draw_event` | `{"source":"Example-EN/event.csv","output":"event.svg","xlabel":"Year","ylabel":"Spread change (bp)"}` |
@@ -185,7 +203,7 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `build_paper` | `{"source":"Example-EN/paper.json","output":"draft.docx"}` |
 | `check_paper` | `{"source":"draft.docx","spec":"Example-EN/paper.json"}` |
 
-Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all twelve tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
+Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all fifteen tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
 
 ## License and sources
 

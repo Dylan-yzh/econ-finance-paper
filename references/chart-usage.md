@@ -35,4 +35,6 @@ python scripts/exhibits.py en assets/exhibits/en/forest.json -o estimates.svg
 python scripts/panel_table.py cn assets/panel-tables/cn.json -o grouped.docx
 ```
 
-样本库还能检索地图、散点与热图。当前没有为这些形态提供专用渲染器。These search categories do not imply renderer support.
+分级设色地图用 `draw_map`，分组散点图用 `draw_scatter`，热图用 `draw_heatmap`。参见[中英文图源、运行命令与边界数据来源](../assets/exhibits/README.md)。地图按 ID 核对地区，散点图在确认需要时才加拟合线，热图保留负号与缺失。跨图比较须固定分档或色标范围。
+
+For the bilingual [map, scatter and heatmap examples](../assets/exhibits/README.md), supply your own region IDs, paired observations or matrix. The literature index calls the heatmap family `matrix`. Use `heatmap` in the rendering JSON. The map generator draws geographic regions. Use the planning template above for a mind map.

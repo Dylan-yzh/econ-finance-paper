@@ -1,0 +1,91 @@
+{
+  "kind": "heatmap",
+  "title": "Financial correlation matrix",
+  "note": "Simulated data. Coefficients rounded to two decimals.",
+  "palette": "duo",
+  "unit": "Pearson correlations of firm characteristics (simulated)",
+  "mode": "correlation",
+  "rows": [
+    "Lev.",
+    "Cash",
+    "Inv.",
+    "Growth",
+    "ROA",
+    "Q",
+    "Size"
+  ],
+  "columns": [
+    "Lev.",
+    "Cash",
+    "Inv.",
+    "Growth",
+    "ROA",
+    "Q",
+    "Size"
+  ],
+  "values": [
+    [
+      1.0,
+      -0.71,
+      0.48,
+      0.11,
+      -0.4,
+      0.06,
+      -0.09
+    ],
+    [
+      -0.71,
+      1.0,
+      0.04,
+      -0.02,
+      0.33,
+      0.02,
+      0.31
+    ],
+    [
+      0.48,
+      0.04,
+      1.0,
+      0.58,
+      0.14,
+      0.1,
+      0.16
+    ],
+    [
+      0.11,
+      -0.02,
+      0.58,
+      1.0,
+      0.22,
+      0.57,
+      0.02
+    ],
+    [
+      -0.4,
+      0.33,
+      0.14,
+      0.22,
+      1.0,
+      -0.06,
+      0.04
+    ],
+    [
+      0.06,
+      0.02,
+      0.1,
+      0.57,
+      -0.06,
+      1.0,
+      -0.37
+    ],
+    [
+      -0.09,
+      0.31,
+      0.16,
+      0.02,
+      0.04,
+      -0.37,
+      1.0
+    ]
+  ]
+}

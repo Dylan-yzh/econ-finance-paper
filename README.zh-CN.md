@@ -95,6 +95,21 @@
 
 [图表源文件](assets/exhibits/README.md) · [Word 分组回归表](assets/panel-tables/README.md) · [研究思维导图](assets/pathways/map-cn.svg)
 
+### 地图、散点图和热图
+
+两套示例共用模拟数据。地图按美国本土相连 48 州展示投资率，斜纹表示缺失。散点图用两种点形区分行业，虚线是可选的全样本拟合。热图在每格标出相关系数。
+
+<table>
+  <tr><th width="50%">分级设色地图 · <a href="assets/exhibits/cn/map.json">JSON</a></th><th width="50%">Choropleth · <a href="assets/exhibits/en/map.json">JSON</a></th></tr>
+  <tr><td><a href="assets/exhibits/cn/map.svg"><img src="assets/exhibits/cn/map.svg" width="100%" alt="分级设色地图"></a></td><td><a href="assets/exhibits/en/map.svg"><img src="assets/exhibits/en/map.svg" width="100%" alt="Choropleth"></a></td></tr>
+  <tr><th width="50%">分组散点图 · <a href="assets/exhibits/cn/scatter.json">JSON</a></th><th width="50%">Grouped scatter · <a href="assets/exhibits/en/scatter.json">JSON</a></th></tr>
+  <tr><td><a href="assets/exhibits/cn/scatter.svg"><img src="assets/exhibits/cn/scatter.svg" width="100%" alt="分组散点图"></a></td><td><a href="assets/exhibits/en/scatter.svg"><img src="assets/exhibits/en/scatter.svg" width="100%" alt="Grouped scatter"></a></td></tr>
+  <tr><th width="50%">相关矩阵热图 · <a href="assets/exhibits/cn/heatmap.json">JSON</a></th><th width="50%">Correlation heatmap · <a href="assets/exhibits/en/heatmap.json">JSON</a></th></tr>
+  <tr><td><a href="assets/exhibits/cn/heatmap.svg"><img src="assets/exhibits/cn/heatmap.svg" width="100%" alt="相关矩阵热图"></a></td><td><a href="assets/exhibits/en/heatmap.svg"><img src="assets/exhibits/en/heatmap.svg" width="100%" alt="Correlation heatmap"></a></td></tr>
+</table>
+
+[输入格式、运行命令与区界来源](assets/exhibits/README.md) · [Natural Earth 公共领域区界](https://www.naturalearthdata.com/about/terms-of-use/)
+
 ## 1,000 篇已发表论文的版式统计
 
 [中文逐刊报告](references/layout/report-cn.md) · [英文逐刊报告](references/layout/report-en.md) · [页码抽查](references/layout/audit.md) · [复算说明](research/README.md)
@@ -142,7 +157,7 @@ python -I -B -X utf8 scripts/smoke.py
 1. 将 [中文示例目录](assets/profiles/cn/) 或 [英文示例目录](assets/profiles/en/) 整体复制到独立项目中。按目标期刊要求确定盲审、版心、引文和图表格式。
 2. 在 `paper.json` 填入正文、表格和注释。表格单元格使用显示字符串，保留负号、尾零、区间和单位。详见 [Word 输入与核对](references/word.md)。
 3. 将实际系数、区间和参照期填入事件图 CSV，修改机制图、样本筛选图、思维导图的 JSON。按 [制图说明](references/chart-usage.md) 输出 SVG，重新导出正文要用的 PNG 后再生成 Word。改动 CSV 不会自动更新表格或嵌图。
-4. 用 `check` 比对表格单元格、内嵌图片、图表标题及注释。程序不估计回归，也不判断识别策略、引文和译文是否准确。不同电脑字体会影响分页，投稿前请逐页检查。
+4. 用 `check` 比对表格单元格、内嵌图片、图表标题及注释。Word 核对程序不估计回归，也不判断识别策略、引文和译文是否准确。不同电脑字体会影响分页，投稿前请逐页检查。
 
 ## 投稿指南与原页笔记
 
@@ -158,7 +173,7 @@ python -I -B -X utf8 scripts/smoke.py
 ## Skill 和 MCP
 
 - 支持 Skill 的客户端可将完整仓库放在技能目录，保留文件夹名称 `econ-finance-paper`，入口为 [SKILL.md](SKILL.md)。只用命令行时无需注册服务。
-- [本机 MCP 配置和十二项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
+- [本机 MCP 配置和十五项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
 - 服务通过标准输入输出运行，只处理本地文件。客户端可能将请求和结果交给模型提供方。敏感数据应遵守原始授权和所在机构的共享要求。
 
 ## 版权与来源

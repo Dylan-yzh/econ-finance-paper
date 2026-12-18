@@ -1,6 +1,6 @@
 # 经济金融论文排版的本地 MCP 接口
 
-适合多个编辑器共用同一套排版规则，或反复从不同结果表生成稿件。单次处理可以直接运行 Skill 的脚本。两种入口共用相同的制图、Word 和核对程序，不会估计回归，也不会自动下载或上传论文。
+适合多个编辑器共用同一套排版规则，或反复从不同结果表生成稿件。单次处理可以直接运行 Skill 的脚本。两种入口共用相同的制图、Word 和核对程序，不会自动下载或上传论文。散点图仅在输入明确指定 `fit=ols` 时计算一条描述性拟合线。
 
 ## 启动
 
@@ -41,6 +41,9 @@
 | find_layout_examples | `{"profile":"cn","journal":"财经研究","feature":"event","limit":3}` | 原文链接、可得 DOI、物理页码、文件摘要 |
 | visual_evidence | `{"profile":"cn","feature":"mechanism","limit":2}` | 图表候选统计、形态标签或定向原页核查，分母见下文 |
 | draw_exhibit | `{"profile":"en","source":"International/forest.json","output":"estimates.svg"}` | 横向点区间、折线、分组柱、多面板 SVG |
+| draw_map | `{"profile":"cn","source":"国内示例/map.json","output":"分布.svg"}` | 按 ID 匹配内嵌地区边界，缺失用斜纹 |
+| draw_scatter | `{"profile":"en","source":"International/scatter.json","output":"points.svg"}` | 分组散点，示例显式开启全样本拟合 |
+| draw_heatmap | `{"profile":"cn","source":"国内示例/heatmap.json","output":"相关.svg"}` | 相关矩阵或正负数值网格 |
 | build_panel_table | `{"profile":"cn","source":"国内示例/table.json","output":"分组.docx"}` | 含跨列表头和多组结果的独立原生 Word 表 |
 | find_evidence | `{"query":"Energy Policy","limit":5,"offset":0}` | 本地期刊索引内的匹配总数与条目，区分作者要求和单篇实例 |
 | draw_event | `{"source":"event.csv","output":"动态.svg","columns":2}` | 事件图路径、字节数和 SHA-256 |
@@ -54,7 +57,7 @@ find_evidence 可选 profile 参数，cn 查国内，en 查国际并以英文返
 
 服务只接受 stdio，按固定工具执行，无远程监听端口。输入须为已有普通文件，不接受绝对路径、上级跳转、软链接、重解析点和硬链接。CSV 和 JSON 单个文件最多 8 MiB，图片 32 MiB，DOCX 64 MiB。每次辅助程序最长运行 90 秒。请在受信任的独立工作目录运行，不与会在处理期间替换目录或文件的进程共享。此接口没有操作系统级隔离能力。
 
-在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖十二项工具、图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
+在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖十五项工具、图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
 
 ```text
 python -I -B -X utf8 scripts/smoke.py
@@ -68,7 +71,7 @@ python -I -B -X utf8 scripts/smoke.py
 
 ## 图表专项 / Visual evidence
 
-The creation tools now also copy `forest.json`, `line.json`, `bars.json`, `panels.json`, `table.json`, `pathways.json` and `outline.json`. Each uses synthetic examples. Use `draw_exhibit` for the first four, `build_panel_table` for the fifth and `draw_diagram` for the last two. Use a new output name. The grouped table is a separate editable DOCX. `draw_event` accepts `connect=true` for adjacent periods.
+Both creation tools copy seven [chart inputs](../assets/exhibits/README.md) into the workspace. Use `draw_exhibit` for forest, line, bars and panels. Use `draw_map`, `draw_scatter` and `draw_heatmap` for the matching JSON files (1 MiB each at most). They reject mismatched kinds. For heatmap examples in the literature, search `visual_evidence` with shape `matrix`. The chart examples use simulated observations. Remove the scatter example's `fit` field for points alone. The geographic map uses `map.json`. Planning maps use `outline.json` with `draw_diagram`, which also accepts `pathways.json`. Use `build_panel_table` for `table.json`. Use new output names. The grouped table is a separate editable DOCX. `draw_event` accepts `connect=true` for adjacent periods.
 
 `visual_evidence` 使用 `profile=cn/en`，可选完整刊名或预设简称、`group=all/economics/related`、`limit=1…15`、从 0 开始的 `offset`。仅查询本地记录。按刊查不到时不要借用其他刊物。
 

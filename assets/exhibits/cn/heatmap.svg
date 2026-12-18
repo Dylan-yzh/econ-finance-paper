@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" lang="zh-CN" width="160mm" height="110.045mm" viewBox="0 0 453.543 311.937">
+  <title>财务指标相关矩阵</title>
+  <desc>模拟数据，相关系数保留两位小数。</desc>
+  <rect x="0" y="0" width="453.543" height="311.937" fill="white" />
+  <defs>
+    <pattern id="missing" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#f4f4f4" />
+      <line x1="0" y1="5" x2="5" y2="0" stroke="#aaaaaa" stroke-width="0.7" />
+    </pattern>
+    <linearGradient id="scale" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#175072" />
+      <stop offset="50%" stop-color="#f9f9f9" />
+      <stop offset="100%" stop-color="#a1431a" />
+    </linearGradient>
+  </defs>
+  <text x="226.772" y="14" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616" font-weight="bold">财务指标的皮尔逊相关系数（模拟数据）</text>
+  <text x="76.27" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">杠杆率</text>
+  <text x="125.211" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">现金比率</text>
+  <text x="174.151" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">投资率</text>
+  <text x="223.092" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">营收增长</text>
+  <text x="272.032" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">资产收益</text>
+  <text x="320.973" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">估值比</text>
+  <text x="369.913" y="35" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">规模</text>
+  <g id="matrix">
+    <rect x="51.8" y="42" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="76.27" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+    <rect x="100.74" y="42" width="48.94" height="36.705" fill="#bb785b" stroke="white" stroke-width="1" />
+    <text x="125.211" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.71</text>
+    <rect x="149.681" y="42" width="48.94" height="36.705" fill="#8da8b8" stroke="white" stroke-width="1" />
+    <text x="174.151" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.48</text>
+    <rect x="198.621" y="42" width="48.94" height="36.705" fill="#e0e6ea" stroke="white" stroke-width="1" />
+    <text x="223.092" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.11</text>
+    <rect x="247.562" y="42" width="48.94" height="36.705" fill="#d6b0a0" stroke="white" stroke-width="1" />
+    <text x="272.032" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.40</text>
+    <rect x="296.502" y="42" width="48.94" height="36.705" fill="#ebeff1" stroke="white" stroke-width="1" />
+    <text x="320.973" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.06</text>
+    <rect x="345.443" y="42" width="48.94" height="36.705" fill="#f1e9e5" stroke="white" stroke-width="1" />
+    <text x="369.913" y="63.353" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.09</text>
+    <rect x="51.8" y="78.705" width="48.94" height="36.705" fill="#bb785b" stroke="white" stroke-width="1" />
+    <text x="76.27" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.71</text>
+    <rect x="100.74" y="78.705" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="125.211" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+    <rect x="149.681" y="78.705" width="48.94" height="36.705" fill="#f0f2f4" stroke="white" stroke-width="1" />
+    <text x="174.151" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.04</text>
+    <rect x="198.621" y="78.705" width="48.94" height="36.705" fill="#f7f5f5" stroke="white" stroke-width="1" />
+    <text x="223.092" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.02</text>
+    <rect x="247.562" y="78.705" width="48.94" height="36.705" fill="#aec1cc" stroke="white" stroke-width="1" />
+    <text x="272.032" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.33</text>
+    <rect x="296.502" y="78.705" width="48.94" height="36.705" fill="#f4f6f6" stroke="white" stroke-width="1" />
+    <text x="320.973" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.02</text>
+    <rect x="345.443" y="78.705" width="48.94" height="36.705" fill="#b3c5cf" stroke="white" stroke-width="1" />
+    <text x="369.913" y="100.058" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.31</text>
+    <rect x="51.8" y="115.411" width="48.94" height="36.705" fill="#8da8b8" stroke="white" stroke-width="1" />
+    <text x="76.27" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.48</text>
+    <rect x="100.74" y="115.411" width="48.94" height="36.705" fill="#f0f2f4" stroke="white" stroke-width="1" />
+    <text x="125.211" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.04</text>
+    <rect x="149.681" y="115.411" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="174.151" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+    <rect x="198.621" y="115.411" width="48.94" height="36.705" fill="#7697ab" stroke="white" stroke-width="1" />
+    <text x="223.092" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.58</text>
+    <rect x="247.562" y="115.411" width="48.94" height="36.705" fill="#d9e1e6" stroke="white" stroke-width="1" />
+    <text x="272.032" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.14</text>
+    <rect x="296.502" y="115.411" width="48.94" height="36.705" fill="#e2e8ec" stroke="white" stroke-width="1" />
+    <text x="320.973" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.10</text>
+    <rect x="345.443" y="115.411" width="48.94" height="36.705" fill="#d5dee3" stroke="white" stroke-width="1" />
+    <text x="369.913" y="136.763" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.16</text>
+    <rect x="51.8" y="152.116" width="48.94" height="36.705" fill="#e0e6ea" stroke="white" stroke-width="1" />
+    <text x="76.27" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.11</text>
+    <rect x="100.74" y="152.116" width="48.94" height="36.705" fill="#f7f5f5" stroke="white" stroke-width="1" />
+    <text x="125.211" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.02</text>
+    <rect x="149.681" y="152.116" width="48.94" height="36.705" fill="#7697ab" stroke="white" stroke-width="1" />
+    <text x="174.151" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.58</text>
+    <rect x="198.621" y="152.116" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="223.092" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+    <rect x="247.562" y="152.116" width="48.94" height="36.705" fill="#c7d4db" stroke="white" stroke-width="1" />
+    <text x="272.032" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.22</text>
+    <rect x="296.502" y="152.116" width="48.94" height="36.705" fill="#7899ac" stroke="white" stroke-width="1" />
+    <text x="320.973" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.57</text>
+    <rect x="345.443" y="152.116" width="48.94" height="36.705" fill="#f4f6f6" stroke="white" stroke-width="1" />
+    <text x="369.913" y="173.469" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.02</text>
+    <rect x="51.8" y="188.821" width="48.94" height="36.705" fill="#d6b0a0" stroke="white" stroke-width="1" />
+    <text x="76.27" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.40</text>
+    <rect x="100.74" y="188.821" width="48.94" height="36.705" fill="#aec1cc" stroke="white" stroke-width="1" />
+    <text x="125.211" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.33</text>
+    <rect x="149.681" y="188.821" width="48.94" height="36.705" fill="#d9e1e6" stroke="white" stroke-width="1" />
+    <text x="174.151" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.14</text>
+    <rect x="198.621" y="188.821" width="48.94" height="36.705" fill="#c7d4db" stroke="white" stroke-width="1" />
+    <text x="223.092" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.22</text>
+    <rect x="247.562" y="188.821" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="272.032" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+    <rect x="296.502" y="188.821" width="48.94" height="36.705" fill="#f4eeec" stroke="white" stroke-width="1" />
+    <text x="320.973" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.06</text>
+    <rect x="345.443" y="188.821" width="48.94" height="36.705" fill="#f0f2f4" stroke="white" stroke-width="1" />
+    <text x="369.913" y="210.174" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.04</text>
+    <rect x="51.8" y="225.527" width="48.94" height="36.705" fill="#ebeff1" stroke="white" stroke-width="1" />
+    <text x="76.27" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.06</text>
+    <rect x="100.74" y="225.527" width="48.94" height="36.705" fill="#f4f6f6" stroke="white" stroke-width="1" />
+    <text x="125.211" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.02</text>
+    <rect x="149.681" y="225.527" width="48.94" height="36.705" fill="#e2e8ec" stroke="white" stroke-width="1" />
+    <text x="174.151" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.10</text>
+    <rect x="198.621" y="225.527" width="48.94" height="36.705" fill="#7899ac" stroke="white" stroke-width="1" />
+    <text x="223.092" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.57</text>
+    <rect x="247.562" y="225.527" width="48.94" height="36.705" fill="#f4eeec" stroke="white" stroke-width="1" />
+    <text x="272.032" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.06</text>
+    <rect x="296.502" y="225.527" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="320.973" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+    <rect x="345.443" y="225.527" width="48.94" height="36.705" fill="#d8b6a6" stroke="white" stroke-width="1" />
+    <text x="369.913" y="246.879" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.37</text>
+    <rect x="51.8" y="262.232" width="48.94" height="36.705" fill="#f1e9e5" stroke="white" stroke-width="1" />
+    <text x="76.27" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.09</text>
+    <rect x="100.74" y="262.232" width="48.94" height="36.705" fill="#b3c5cf" stroke="white" stroke-width="1" />
+    <text x="125.211" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.31</text>
+    <rect x="149.681" y="262.232" width="48.94" height="36.705" fill="#d5dee3" stroke="white" stroke-width="1" />
+    <text x="174.151" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.16</text>
+    <rect x="198.621" y="262.232" width="48.94" height="36.705" fill="#f4f6f6" stroke="white" stroke-width="1" />
+    <text x="223.092" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.02</text>
+    <rect x="247.562" y="262.232" width="48.94" height="36.705" fill="#f0f2f4" stroke="white" stroke-width="1" />
+    <text x="272.032" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">0.04</text>
+    <rect x="296.502" y="262.232" width="48.94" height="36.705" fill="#d8b6a6" stroke="white" stroke-width="1" />
+    <text x="320.973" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#000000">−0.37</text>
+    <rect x="345.443" y="262.232" width="48.94" height="36.705" fill="#175072" stroke="white" stroke-width="1" />
+    <text x="369.913" y="283.585" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#ffffff">1.00</text>
+  </g>
+  <text x="44.8" y="63.353" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">杠杆率</text>
+  <text x="44.8" y="100.058" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">现金比率</text>
+  <text x="44.8" y="136.763" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">投资率</text>
+  <text x="44.8" y="173.469" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">营收增长</text>
+  <text x="44.8" y="210.174" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">资产收益</text>
+  <text x="44.8" y="246.879" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">估值比</text>
+  <text x="44.8" y="283.585" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">规模</text>
+  <g id="legend">
+    <rect x="409.383" y="42" width="9" height="256.937" fill="url(#scale)" />
+    <text x="422.383" y="45" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">1</text>
+    <text x="422.383" y="109.234" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0.5</text>
+    <text x="422.383" y="173.469" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <text x="422.383" y="237.703" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−0.5</text>
+    <text x="422.383" y="301.937" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−1</text>
+  </g>
+</svg>

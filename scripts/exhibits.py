@@ -394,16 +394,281 @@ def comparison(s, w, profile, color):
     return svg
 
 
+def swatches(svg):
+    pattern = node(node(svg, "defs"), "pattern", id="missing", width=5, height=5,
+                   patternUnits="userSpaceOnUse")
+    node(pattern, "rect", width=5, height=5, fill="#f4f4f4")
+    rule(pattern, 0, 5, 5, 0, "#aaaaaa", .7)
+    return "url(#missing)"
+
+
+def geometry(data, projection):
+    """Validate inline 2-D geometry and project to a Cartesian plane, y up."""
+    require(isinstance(data, dict) and data.get("type") == "FeatureCollection",
+            "Supply an inline FeatureCollection")
+    require(projection in ("planar", "albers48", "equirectangular"), "Specify a projection")
+    regions, xs, ys = {}, [], []
+    rad = math.radians
+    p1, p2 = map(rad, (29.5, 45.5))
+    n = (math.sin(p1) + math.sin(p2)) / 2
+    c = math.cos(p1)**2 + 2 * n * math.sin(p1)
+
+    def project(point):
+        x, y = (number(v, "coordinate") for v in array(point, "position", 2, 2))
+        if projection == "albers48":
+            require(-126 <= x <= -65 and 23 <= y <= 51, "Expected contiguous US lon/lat")
+            rho = math.sqrt(c - 2 * n * math.sin(rad(y))) / n
+            theta = n * rad(x + 96)
+            x, y = rho * math.sin(theta), -rho * math.cos(theta)
+        elif projection == "equirectangular":
+            require(abs(x) <= 180 and abs(y) <= 90, "Expected longitude, latitude")
+        xs.append(x)
+        ys.append(y)
+        require(len(xs) <= 50000, "Simplify boundaries to at most 50000 positions")
+        return x, y
+
+    for f in array(data.get("features"), "features", 1, 500):
+        require(isinstance(f, dict) and f.get("type") == "Feature", "Expected a Feature")
+        key = label(f.get("id"), "feature id", 60)
+        require(key == f["id"] and key not in regions, "Duplicate or noncanonical feature id")
+        obj = f.get("geometry")
+        require(isinstance(obj, dict) and obj.get("type") in ("Polygon", "MultiPolygon"),
+                "Use Polygon or MultiPolygon")
+        coords = obj.get("coordinates")
+        polys = [coords] if obj["type"] == "Polygon" else coords
+        regions[key] = []
+        for poly in array(polys, "polygons", 1, 2000):
+            rings = []
+            for ring in array(poly, "rings", 1, 1000):
+                pts = [project(v) for v in array(ring, "ring", 4, 50000)]
+                require(pts[0] == pts[-1], "Close all polygon rings")
+                if projection == "equirectangular":
+                    require(all(abs(a[0]-b[0]) <= 180 for a, b in zip(pts, pts[1:])),
+                            "Split polygons at the antimeridian")
+                x0, y0 = pts[0]
+                area = math.fsum((a-x0)*(d-y0) - (b-y0)*(c1-x0)
+                                 for (a, b), (c1, d) in zip(pts, pts[1:]))
+                require(area != 0, "Degenerate polygon ring")
+                rings.append(pts[:-1])
+            regions[key].append(rings)
+    return regions, min(xs), max(xs), min(ys), max(ys)
+
+
+def choropleth(s, w, profile, color):
+    from bisect import bisect_right
+    fields(s, (COMMON - {"xlabel"}) | {"geography", "projection", "values", "breaks", "unit"})
+    regions, xmin, xmax, ymin, ymax = geometry(s.get("geography"), s.get("projection"))
+    unit = label(s.get("unit"), "unit")
+    require(measure(unit, 10) <= w - 16, "Shorten unit")
+    cuts = [number(v, "break") for v in array(s.get("breaks"), "breaks", 1, 5)]
+    require(all(a < b for a, b in zip(cuts, cuts[1:])), "Use strictly increasing breaks")
+    distinct([tick(v) for v in cuts], "break labels")
+    values = s.get("values")
+    require(isinstance(values, dict) and values.keys() <= regions.keys(), "Unknown map id")
+    values = {k: number(v, "regional value") for k, v in values.items() if v is not None}
+    require(values, "No observed regional values")
+    palette = (["#f2f2f2", "#d0d0d0", "#aaaaaa", "#818181", "#585858", "#242424"]
+               if color == INK else
+               ["#edf5f8", "#c4e1e6", "#87c2cc", "#4998ae", "#236581", "#103952"])
+    fills = [palette[round(i*5/len(cuts))] for i in range(len(cuts)+1)]
+    keys = ["< " + tick(cuts[0])] + [f"[{tick(a)}, {tick(b)})" for a, b in zip(cuts, cuts[1:])]
+    keys.append("≥ " + tick(cuts[-1]))
+    ratio = min((w-16)/(xmax-xmin), .63*w/(ymax-ymin))
+    h = (ymax-ymin)*ratio + 56
+    svg = canvas(s, w, h, profile)
+    if len(values) < len(regions):
+        keys.append("缺失" if profile == "cn" else "No data")
+        fills.append(swatches(svg))
+    text(svg, w/2, 13, unit, size=10, bold=True)
+    layer = node(svg, "g", id="regions", fill_rule="evenodd", stroke="#566675",
+                 stroke_width=.32, stroke_linejoin="round")
+    for key, polygons in regions.items():
+        value = values.get(key)
+        fill = fills[-1] if value is None else fills[bisect_right(cuts, value)]
+        region = node(layer, "g", data_id=key, fill=fill)
+        node(region, "title").text = key + " · " + (keys[-1] if value is None else tick(value))
+        for rings in polygons:
+            path = []
+            for ring in rings:
+                points = [coord(w/2 + (x-(xmax+xmin)/2)*ratio) + "," +
+                          coord(22 + (ymax-y)*ratio) for x, y in ring]
+                path.append("M" + " ".join(points) + "Z")
+            node(region, "path", d="".join(path))
+    widths = [measure(key) + 30 for key in keys]
+    require(sum(widths) <= w, "Reduce breaks or shorten labels")
+    x = (w - sum(widths))/2 + 6
+    legend = node(svg, "g", id="legend")
+    for name, fill, width in zip(keys, fills, widths):
+        node(legend, "rect", x=x, y=h-17, width=14, height=9, fill=fill,
+             stroke="#566675", stroke_width=.4)
+        text(legend, x+18, h-9.5, name, "start")
+        x += width
+    return svg
+
+
+def scatter(s, w, profile, color):
+    fields(s, COMMON | {"ylabel", "series", "fit"})
+    xlabel, ylabel = (label(s.get(k), k) for k in ("xlabel", "ylabel"))
+    fit = s.get("fit", "none")
+    require(fit in ("none", "ols"), "Choose none or ols")
+    names, series = [], []
+    for row in array(s.get("series"), "series", 1, 3):
+        fields(row, {"label", "points"})
+        names.append(label(row.get("label"), "series"))
+        series.append([tuple(number(v, "point") for v in array(pair, "point", 2, 2))
+                       for pair in array(row.get("points"), "points", 1, 2000)])
+    distinct(names, "series")
+    xs, ys = zip(*(pt for group in series for pt in group))
+    line = []
+    if fit == "ols":
+        require(min(xs) < max(xs) and len(xs) >= 3, "OLS requires varying x and at least 3 points")
+        mx, my = math.fsum(xs)/len(xs), math.fsum(ys)/len(ys)
+        beta = math.fsum((x-mx)*(y-my) for x, y in zip(xs, ys))/math.fsum((x-mx)**2 for x in xs)
+        line = [(x, my + beta*(x-mx)) for x in (min(xs), max(xs))]
+        names.append("全样本线性拟合" if profile == "cn" else "Pooled OLS")
+    tx, lx = scale(xs, False)
+    ty, ly = scale([*ys, *(y for _, y in line)], False)
+    h = .64*w + 38
+    left, right, top, bottom = 32 + max(map(measure, ly)), w-9-max(map(measure, lx))/2, 12, h-60
+    require((right-left)/(len(tx)-1) >= max(map(measure, lx))+5 and
+            measure(xlabel, 10) <= right-left and measure(ylabel, 10) <= bottom-top,
+            "Shorten axis labels or rescale the data")
+    widths = [measure(name) + 32 for name in names]
+    require(sum(widths) <= w-4, "Shorten legend labels")
+    svg = canvas(s, w, h, profile)
+
+    def px(x):
+        return left + 5 + (x-tx[0])/(tx[-1]-tx[0])*(right-left-10)
+
+    def py(y):
+        return bottom - 5 - (y-ty[0])/(ty[-1]-ty[0])*(bottom-top-10)
+
+    for y, name in zip(ty, ly):
+        rule(svg, left, py(y), right, py(y), "#d1d5d7", .45)
+        text(svg, left-6, py(y)+3, name, "end")
+    for x, name in zip(tx, lx):
+        rule(svg, px(x), bottom, px(x), bottom+3)
+        text(svg, px(x), bottom+14, name)
+    rule(svg, left, top, left, bottom)
+    rule(svg, left, bottom, right, bottom)
+    text(svg, 12, (bottom+top)/2, ylabel, size=10, rotate=True)
+    text(svg, (left+right)/2, bottom+31, xlabel, size=10)
+
+    def symbol(g, i, x, y):
+        if i == 0:
+            node(g, "circle", cx=x, cy=y, r=2.7, fill=color, fill_opacity=.76)
+        elif i == 1:
+            node(g, "path", d=f"M{coord(x)},{coord(y-3.6)}l3.6,3.6 -3.6,3.6 -3.6,-3.6Z",
+                 fill="none", stroke=INK if color == INK else "#a44a20", stroke_width=1)
+        else:
+            rule(g, x-3, y, x+3, y, weight=1.1)
+            rule(g, x, y-3, x, y+3, weight=1.1)
+
+    for i, points in enumerate(series):
+        layer = node(svg, "g", id=f"series-{i+1}")
+        for x, y in points:
+            symbol(layer, i, px(x), py(y))
+    if line:
+        (x1, y1), (x2, y2) = line
+        rule(node(svg, "g", id="fit"), px(x1), py(y1), px(x2), py(y2), weight=1.15, dash="6 2")
+    legend = node(svg, "g", id="legend")
+    x = (w - sum(widths))/2 + 5
+    for i, (name, width) in enumerate(zip(names, widths)):
+        if i < len(series):
+            symbol(legend, i, x+8, h-11)
+        else:
+            rule(legend, x, h-11, x+17, h-11, weight=1.15, dash="6 2")
+        text(legend, x+21, h-8, name, "start")
+        x += width
+    return svg
+
+
+def heatmap(s, w, profile, color):
+    fields(s, (COMMON - {"xlabel"}) | {"rows", "columns", "values", "mode", "limit", "digits", "unit"})
+    mode = s.get("mode", "correlation")
+    require(mode in ("correlation", "signed"), "Choose correlation or signed")
+    unit = label(s.get("unit"), "unit")
+    rows, cols = ([label(v, k) for v in array(s.get(k), k, 1, 12)] for k in ("rows", "columns"))
+    distinct(rows, "rows")
+    distinct(cols, "columns")
+    limit = number(s.get("limit", 1), "limit")
+    require(limit > 0 and (mode == "correlation" or "limit" in s), "Set a positive scale limit")
+    digits = s.get("digits", 2)
+    require(type(digits) == int and 0 <= digits <= 4, "Use 0 to 4 decimals")
+    data = [[None if v is None else number(v, "cell")
+             for v in array(row, "cells", len(cols), len(cols))]
+            for row in array(s.get("values"), "rows", len(rows), len(rows))]
+    observed = [v for row in data for v in row if v is not None]
+    require(observed and max(map(abs, observed)) <= limit, "Check scale limit and observed cells")
+    if mode == "correlation":
+        require(limit == 1 and rows == cols and all(data[i][i] == 1 for i in range(len(rows))),
+                "Correlation requires matching labels, unit diagonal and unit limit")
+        require(all(list(col) == row for col, row in zip(zip(*data), data)), "Asymmetric correlation")
+
+    def fmt(v):
+        if v is None:
+            return "—"
+        value = f"{v or 0:.{digits}f}"
+        require(not v or float(value) != 0, "Increase precision or rescale near-zero cells")
+        return value.replace("-", "−")
+
+    def shade(t):
+        end = ((38, 38, 38) if color == INK else
+               (161, 67, 26) if t < 0 else (23, 80, 114))
+        rgb = [round(249 + abs(t)*(x-249)) for x in end]
+        return "#" + "".join(f"{v:02x}" for v in rgb)
+
+    left = max(map(measure, rows)) + 14
+    right = max(measure(tick(limit * i / 2)) for i in range(-2, 3)) + 39
+    dx = (w-left-right)/len(cols)
+    dy = min(39, max(21, dx*.75))
+    h = 55 + dy*len(rows)
+    require(max([measure(fmt(v)) for v in observed] + list(map(measure, cols))) + 4 <= dx
+            and measure(unit, 10) <= w-14, "Shorten labels, split the matrix or use a wider figure")
+    svg = canvas(s, w, h, profile)
+    missing = swatches(svg)
+    text(svg, w/2, 14, unit, size=10, bold=True)
+    top = 42
+    for j, col in enumerate(cols):
+        text(svg, left+(j+.5)*dx, top-7, col)
+    grid = node(svg, "g", id="matrix")
+    for i, row in enumerate(data):
+        y = top + i*dy
+        text(svg, left-7, y+dy/2+3, rows[i], "end")
+        for j, v in enumerate(row):
+            x = left + j*dx
+            fill = missing if v is None else shade(v/limit)
+            node(grid, "rect", x=x, y=y, width=dx, height=dy, fill=fill, stroke="white", stroke_width=1)
+            text(grid, x+dx/2, y+dy/2+3, fmt(v))
+            if v is not None:
+                rgb = [int(fill[k:k+2], 16)/255 for k in (1, 3, 5)]
+                lum = sum(a*((b+.055)/1.055)**2.4 for a, b in zip((.2126, .7152, .0722), rgb))
+                grid[-1].set("fill", "#ffffff" if lum < .18 else "#000000")
+    legend = node(svg, "g", id="legend")
+    x, height = w-right+15, dy*len(rows)
+    ramp = node(svg.find("defs"), "linearGradient", id="scale", x1="0%", y1="0%", x2="0%", y2="100%")
+    for val in (1, 0, -1):
+        node(ramp, "stop", offset=f"{(1-val)*50}%", stop_color=shade(val))
+    node(legend, "rect", x=x, y=top, width=9, height=height, fill="url(#scale)")
+    steps = 4 if height >= 62 else 2 if height >= 30 else 1
+    for i in range(steps+1):
+        text(legend, x+13, top+height*i/steps+3, tick(limit*(1-2*i/steps)), "start")
+    return svg
+
+
 def render(spec: dict, profile: str) -> str:
     """Return an editable stand-alone SVG without accessing the file system."""
     require(profile in ("cn", "en"), "Use cn or en")
     require(isinstance(spec, dict), "Supply an exhibit object")
-    require(spec.get("kind") in ("forest", "line", "bars"), "Use forest, line or bars")
+    renderers = {"forest": forest, "line": comparison, "bars": comparison,
+                 "map": choropleth, "scatter": scatter, "heatmap": heatmap}
+    require(isinstance(spec.get("kind"), str) and spec["kind"] in renderers,
+            "Use forest, line, bars, map, scatter or heatmap")
     width = number(spec.get("width_mm", 160), "width_mm")
     require(100 <= width <= 210, "width_mm must be between 100 and 210")
     palette = spec.get("palette", "mono")
     require(palette in ("mono", "duo"), "Use a mono or duo palette")
-    draw = forest if spec["kind"] == "forest" else comparison
+    draw = renderers[spec["kind"]]
     svg = draw(spec, width * 72 / 25.4, profile, INK if palette == "mono" else ACCENT)
     ET.indent(svg)
     return ET.tostring(svg, encoding="utf-8", xml_declaration=True).decode("utf-8") + "\n"
@@ -414,6 +679,7 @@ def main():
     parser.add_argument("profile", choices=("cn", "en"))
     parser.add_argument("spec", type=Path)
     parser.add_argument("-o", "--output", type=Path, required=True)
+    parser.add_argument("--expect-kind", choices=("map", "scatter", "heatmap"))
     args = parser.parse_args()
 
     def unique(items):
@@ -423,6 +689,9 @@ def main():
     try:
         require(args.output.suffix.lower() == ".svg", "Choose a new .svg path")
         spec = json.loads(args.spec.read_text("utf-8-sig"), object_pairs_hook=unique)
+        if args.expect_kind:
+            require(isinstance(spec, dict) and spec.get("kind") == args.expect_kind,
+                    "Expected kind " + args.expect_kind)
         svg = render(spec, args.profile)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("xb") as out:

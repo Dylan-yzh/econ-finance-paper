@@ -51,7 +51,68 @@ def numbers(spec):
     return [row["values"] for p in spec.get("panels", [spec]) for row in p["series"]]
 
 
+def specialist_checks():
+    geo, svg = load("cn", "map")
+    en, other = load("en", "map")
+    require(all(geo[k] == en[k] for k in ("projection", "geography", "breaks", "values")),
+            "Map editions disagree")
+    fills = {g.get("data-id"): g.get("fill") for g in group(svg, "regions")}
+    require(len(fills) == 48 and fills["KS"] == "url(#missing)", "Expected one missing state")
+    require([p.get("d") for p in svg.iterfind(".//{*}path")] ==
+            [p.get("d") for p in other.iterfind(".//{*}path")], "Boundaries differ")
+    rejected(dict(geo, values={"unmatched": 1}))
+    rejected(dict(geo, breaks=[0, 0]))
+    rejected(dict(geo, projection="guess"))
+    ring = [[0, 0], [3, 0], [3, 3], [0, 3], [0, 0]]
+    hole = [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]
+    f = dict(type="Feature", id="x", geometry=dict(type="Polygon", coordinates=[ring, hole]))
+    small = dict(geo, projection="planar", geography=dict(type="FeatureCollection", features=[f]),
+                 breaks=[0, 2], values={"x": 0})
+    for val, pos in [(-1, 0), (0, 1), (1, 1), (2, 2)]:
+        test = ET.fromstring(render(dict(small, values={"x": val}), "en"))
+        region = group(test, "regions")[0]
+        require(region.get("fill") == group(test, "legend").findall("{*}rect")[pos].get("fill"),
+                "Wrong class at break")
+        require(region.find("{*}path").get("d").count("Z") == 2, "Dropped hole")
+    rejected(dict(small, geography=dict(small["geography"], features=[f, f])))
+    f["geometry"]["coordinates"] = [ring[:-1]]
+    rejected(small)
+    f["geometry"]["coordinates"] = [[[0, 0], [1, 1], [2, 2], [0, 0]]]
+    rejected(small)
+
+    points, svg = load("cn", "scatter")
+    en, _ = load("en", "scatter")
+    require([s["points"] for s in points["series"]] == [s["points"] for s in en["series"]],
+            "Scatter inputs differ")
+    require(len(group(svg, "series-1")) == len(group(svg, "series-2")) == 46, "Dropped points")
+    simple = dict(points, series=[dict(label="Test", points=[[0, 4], [1, 2], [2, 0]])])
+    check = ET.fromstring(render(simple, "en"))
+    line = group(check, "fit")[0]
+    for i, point in enumerate([group(check, "series-1")[0], group(check, "series-1")[-1]], 1):
+        for axis in ("x", "y"):
+            require(line.get(axis+str(i)) == point.get("c"+axis), "OLS endpoint mismatch")
+    simple.pop("fit")
+    require('id="fit"' not in render(simple, "en"), "Unrequested fit")
+    for pts in ([[1, 2], [1, 3], [1, 4]], [[1, 2], [2, 3], [3, None]], [[1, float("nan")]]):
+        rejected(dict(points, series=[dict(label="Test", points=pts)]))
+
+    heat, svg = load("cn", "heatmap")
+    en, _ = load("en", "heatmap")
+    require(en["values"] == heat["values"] and len(group(svg, "matrix")) == 98, "Matrix mismatch")
+    small = dict(heat, rows=["A", "B"], columns=["A", "B"])
+    for bad in ([[1, .1], [.2, 1]], [[1, 2], [2, 1]], [[1, 0], [0, 0]], [[1], [0, 1]]):
+        rejected(dict(small, values=bad))
+    rectangular = dict(small, columns=["X", "Y", "Z"], mode="signed", limit=3,
+                       values=[[None, 0, -3], [1, 2, 3]])
+    grid = group(ET.fromstring(render(rectangular, "en")), "matrix")
+    require(grid[0].get("fill") == "url(#missing)" and grid[1].text == "—" and grid[3].text == "0.00",
+            "Missing cell became zero")
+    require(grid[4].get("fill") != grid[-2].get("fill"), "Sign color lost")
+    rejected(dict(rectangular, limit=2))
+
+
 def main():
+    specialist_checks()
     for name in ("forest", "line", "bars", "panels"):
         first, _ = load("cn", name)
         second, _ = load("en", name)
@@ -106,7 +167,7 @@ def main():
     for rect in group(svg, "panel-1-series-1").findall("{*}rect"):
         bottom = float(rect.get("y")) + float(rect.get("height"))
         require(abs(bottom - float(axis.get("y1"))) < .005, "Bar detached from baseline")
-    print("PASS: 8 bilingual SVGs, intervals, shared data, gaps, baselines and invalid inputs.")
+    print("PASS: 14 bilingual SVGs, map bins and holes, OLS, matrices, intervals, shared data, gaps, baselines and invalid inputs.")
 
 
 if __name__ == "__main__":

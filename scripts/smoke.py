@@ -62,7 +62,9 @@ async def test(work: Path):
                 return obj if obj else json.loads(res.content[0].text)
 
             require({"journal_layout", "find_layout_examples"}.issubset(names), "Missing corpus tools")
+            special = ("map", "scatter", "heatmap")
             require({"visual_evidence", "draw_exhibit", "build_panel_table"}.issubset(names), "Missing visual tools")
+            require(all("draw_" + kind in names for kind in special), "Missing specialist tools")
             await call("visual_evidence", profile="all", reject=True)
             await call("visual_evidence", profile="cn", feature="table", shape="line", reject=True)
             await call("visual_evidence", profile="en", journal="Journal of Labor Economics", reject=True)
@@ -113,17 +115,23 @@ async def test(work: Path):
                     require(actual == n and v["items"][0]["pdf_page"]>0,"Visual index mismatch")
                 v = await call("visual_evidence", profile=code, shape="interval", limit=1)
                 require(v["records"] == (78 if code=="cn" else 218),"Shape mismatch")
-                for kind in ("forest","bars","line","panels","pathways","outline","table"):
+                for kind in ("forest","bars","line","panels","pathways","outline","table",*special):
                     src = folder + "/" + kind + ".json"
                     dst = "outputs/" + code + "-" + kind + (".docx" if kind=="table" else ".svg")
                     if kind in ("pathways","outline"):
                         result = await call("draw_diagram",source=src,output=dst)
                     else:
                         cmd = "build_panel_table" if kind=="table" else "draw_exhibit"
+                        if kind in special:
+                            cmd = "draw_" + kind
+                            await call(cmd, profile=code, source=folder+"/line.json", output=dst, reject=True)
                         result = await call(cmd,profile=code,source=src,output=dst)
                         await call(cmd,profile=code,source=src,output=dst,reject=True)
                     raw = (work/dst).read_bytes()
                     require(hashlib.sha256(raw).hexdigest()==result["sha256"],"Wrong exhibit hash")
+                    if kind in special:
+                        expected_svg = (ASSETS / "exhibits" / code / (kind + ".svg")).read_text("utf-8")
+                        require(raw.decode("utf-8") == expected_svg, "Specialist output differs from preview")
                     if kind=="table":
                         with ZipFile(work/dst) as z:
                             xml=z.read("word/document.xml")
@@ -138,10 +146,10 @@ async def test(work: Path):
                                 xy=[p.split(",") for p in edge.attrib["points"].split()]
                                 require(all(x==a or y==b for (x,y),(a,b) in zip(xy,xy[1:])),"Not orthogonal")
                 print(code, subset["count"], "records, template and exhibits verified")
-            for tool in ("draw_exhibit","build_panel_table"):
+            for tool in ("draw_exhibit","build_panel_table","draw_map","draw_scatter","draw_heatmap"):
                 await call(tool,profile="all",source="bad.json",output="new.svg",reject=True)
                 await call(tool,profile="cn",source="../bad.json",output="new.svg",reject=True)
-                await call(tool,profile="en",source="bad.json",output="rejected"+(".svg" if tool=="draw_exhibit" else ".docx"),reject=True)
+                await call(tool,profile="en",source="bad.json",output="rejected"+(".docx" if tool=="build_panel_table" else ".svg"),reject=True)
             missing = "period,estimate,lo,hi,kind\n-1,0,,,base\n0,1,-1,2,estimate\n1,,,,missing\n2,1,0,3,estimate\n4,1,0,3,estimate\n"
             (work/"gap.csv").write_text(missing,encoding="utf-8")
             await call("draw_event",source="gap.csv",output="gap.svg",connect=True)
@@ -180,7 +188,7 @@ async def test(work: Path):
             require((work / "existing.svg").read_bytes() == b"existing", "Original was modified")
             require(not (work / "bad.docx").exists(), "Invalid output was published")
             require((work / "paper.json").read_bytes() == original, "Spec was modified")
-            print("PASS: 12 tools, bilingual exhibits, native Word tables, source and path checks.")
+            print("PASS: 15 tools, bilingual exhibits (including map, scatter and heatmap), native Word tables, source and path checks.")
 
 
 if __name__ == "__main__":

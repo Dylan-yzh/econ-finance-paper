@@ -1,6 +1,6 @@
 ---
 name: econ-finance-paper
-description: 国内中文与国际英文经济、金融及能源环境实证论文排版。Format English and Chinese economics and finance manuscripts, tables, event studies and diagrams. 用于期刊或学术竞赛稿、三线回归表、双重差分事件图、金融组合与CAR表、机制图、样本流程和研究思维导图、Word成稿、数表一致性与匿名核对。支持按刊查询中英文版式分布、候选图表原文页码和出版样例。适合指定期刊或按中文应用经济学惯例重排，单纯行情查询和新估计不触发。
+description: 国内中文与国际英文经济、金融及能源环境实证论文排版。Format English and Chinese economics and finance manuscripts, tables, event studies, choropleths, scatter plots, heatmaps and diagrams. 用于期刊或学术竞赛稿、三线回归表、双重差分事件图、金融组合与CAR表、分级设色地图、散点图、热图、机制图、样本流程和研究思维导图、Word成稿、数表一致性与匿名核对。支持按刊查询中英文版式分布、候选图表原文页码和出版样例。适合指定期刊或按中文应用经济学惯例重排，单纯行情查询和新估计不触发。
 ---
 
 # 经济金融论文排版
@@ -29,8 +29,10 @@ For a submission follow the current author guide. For a published-style comparis
 1. 用 `visual_evidence` 分语言查目标刊。先看样本数，再看形态和原页。figure/table 是候选，mechanism/event/regression 是定向核查。对照 statistics.matched 与总记录数。截图只能表明形态，不能认定推断方法。无 MCP 时用 `python scripts/visual_evidence.py en figure --journal JFQA --shape interval`。见[中文](references/visual/report-cn.md)、[英文](references/visual/report-en.md)和[数据定义](references/visual/methods.md)。
 2. 比较不同规格或群体，用 `draw_exhibit` 的 forest，在相同单位下保留真实区间端点。组间差异须单独检验。趋势用 line，离散类别用 bars，可用同轴多面板。动态估计用 `draw_event`，按证据决定是否 connect。缺失不补零，基期不画误差棒。画累计收益前先确认基准和复利口径。见[中英文模板](assets/exhibits/README.md)。
 3. 回归表先查原始统计量、聚类层级、样本和固定效应，不能从括号或语言猜标准误或 t 值。多组表用 `build_panel_table` 输出[独立可编辑 Word 表](assets/panel-tables/README.md)，按刊决定是否有竖线及表注位置。正文中要比较的精确值仍应保留在表内。
-4. 机制图以可解释的理论路径为主，必要时用直角分支与汇合，注明尚未检验的渠道。构思图去箭头，筛选图核查各分支人数与单位。思维导图不作为已发表机制证据。没有专用渲染器的地图、散点等要说明限制。
-5. Review the target journal before borrowing a form. Use the published page for evidence and a template for execution. Preserve missing values, distinguish pointwise intervals from simultaneous coverage and separate planning maps from tested paths.
+4. 机制图以可解释的理论路径为主，必要时用直角分支与汇合，注明尚未检验的渠道。构思图去箭头，筛选图核查各分支人数与单位。思维导图不作为已发表机制证据。
+5. 地区差异用 `draw_map`，核对区划版本、投影、ID、分母、分档及缺失。点对关系用 `draw_scatter`，默认不拟合。只在明确要求时启用描述性全样本 OLS，换入真实数据时先移除示例中的 `fit`。相关矩阵或正负数值网格用 `draw_heatmap`，核对行列顺序、单位、色标与缺失。见[三种图的输入与自测](assets/exhibits/README.md)。
+6. Use `draw_map` for spatial rates, `draw_scatter` for paired observations and `draw_heatmap` for supplied matrices. Verify the projection and ID join, omit the sample's optional fit unless requested, and fix comparable heatmaps to one scale. Missing data must stay distinct from zero.
+7. Review the target journal before borrowing a form. Use the published page for evidence and a template for execution. Preserve missing values, distinguish pointwise intervals from simultaneous coverage and separate planning maps from tested paths.
 
 ## 决定风格
 

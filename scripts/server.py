@@ -152,7 +152,7 @@ def make_server(root: Path):
             staged = Path(tmp)
             assets = HERE.parent / "assets"
             originals = {name: template / name for name in fixed}
-            for stem in ("forest", "line", "bars", "panels"):
+            for stem in ("forest", "line", "bars", "panels", "map", "scatter", "heatmap"):
                 originals[stem + ".json"] = assets / "exhibits" / code / (stem + ".json")
             originals["table.json"] = assets / "panel-tables" / (code + ".json")
             originals["pathways.json"] = assets / "pathways" / (code + ".json")
@@ -219,18 +219,34 @@ def make_server(root: Path):
         """Look up cn/en figure and table measurements or targeted event, mechanism, regression, spot_table, spot_figure page checks. Use a full journal name. Optional figure shape: line, interval, bar, scatter, diagram, map, matrix, mixed, other, unclear. Candidate and review counts are not journal adoption rates."""
         return visuals["query"](profile, feature, journal, group, shape, limit, offset)
 
-    def exhibit(profile: str, source: str, output: str, helper: str) -> dict:
+    def exhibit(profile: str, source: str, output: str, helper: str, kind: str = "") -> dict:
         if profile not in ("cn", "en"):
             raise ValueError("Choose cn or en.")
         src = local(root, source, (".json",))
         if src.stat().st_size > 1024 * 1024:
             raise ValueError("Use a JSON file up to 1 MiB.")
-        return write_result(root, output, src, helper, profile)
+        options = ("--expect-kind", kind) if kind else ()
+        return write_result(root, output, src, helper, profile, options)
 
     @tool
     def draw_exhibit(profile: str, source: str, output: str) -> dict:
         """Draw a forest plot with supplied bounds, a line chart or grouped bars from a project JSON. Use cn/en and a new SVG path. Line and bar charts can share scales across panels."""
         return exhibit(profile, source, output, "exhibits.py")
+
+    @tool
+    def draw_map(profile: str, source: str, output: str) -> dict:
+        """Draw an offline choropleth from map JSON with inline Polygon/MultiPolygon features, values by ID and breaks. Use cn/en and a new SVG path."""
+        return exhibit(profile, source, output, "exhibits.py", "map")
+
+    @tool
+    def draw_scatter(profile: str, source: str, output: str) -> dict:
+        """Draw grouped numeric pairs from scatter JSON. Use cn/en and a new SVG path. Only request fit=ols in the source for an authorized descriptive pooled fit."""
+        return exhibit(profile, source, output, "exhibits.py", "scatter")
+
+    @tool
+    def draw_heatmap(profile: str, source: str, output: str) -> dict:
+        """Draw a supplied correlation matrix or signed rectangular grid from heatmap JSON. Use cn/en and a new SVG path."""
+        return exhibit(profile, source, output, "exhibits.py", "heatmap")
 
     @tool
     def build_panel_table(profile: str, source: str, output: str) -> dict:
