@@ -1,0 +1,77 @@
+{
+  "kind": "did_event",
+  "width_mm": 180,
+  "palette": "duo",
+  "title": "政策实施前后的企业投资率（模拟）",
+  "note": "模拟分期处理效应。以实施前一期为基期，竖线表示处理开始。各期区间为同时置信带的模拟端点。",
+  "xlabel": "相对政策实施期",
+  "ylabel": "投资率变化（百分点）",
+  "base": -1,
+  "connect": false,
+  "interval": "估计值与 95% 同时置信带",
+  "rows": [
+    {
+      "period": -5,
+      "estimate": -0.14,
+      "lo": -0.79,
+      "hi": 0.48
+    },
+    {
+      "period": -4,
+      "estimate": 0.12,
+      "lo": -0.39,
+      "hi": 0.68
+    },
+    {
+      "period": -3,
+      "estimate": -0.08,
+      "lo": -0.6,
+      "hi": 0.41
+    },
+    {
+      "period": -2,
+      "estimate": 0.1,
+      "lo": -0.33,
+      "hi": 0.61
+    },
+    {
+      "period": -1
+    },
+    {
+      "period": 0,
+      "estimate": 0.36,
+      "lo": -0.12,
+      "hi": 0.89
+    },
+    {
+      "period": 1,
+      "estimate": 0.84,
+      "lo": 0.22,
+      "hi": 1.49
+    },
+    {
+      "period": 2,
+      "estimate": 1.29,
+      "lo": 0.63,
+      "hi": 1.96
+    },
+    {
+      "period": 3,
+      "estimate": 1.62,
+      "lo": 0.84,
+      "hi": 2.31
+    },
+    {
+      "period": 4,
+      "estimate": 1.47,
+      "lo": 0.59,
+      "hi": 2.38
+    },
+    {
+      "period": 5,
+      "estimate": 1.26,
+      "lo": 0.18,
+      "hi": 2.42
+    }
+  ]
+}

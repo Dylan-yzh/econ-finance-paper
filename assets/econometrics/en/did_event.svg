@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" lang="en" width="180mm" height="110.7mm" viewBox="0 0 510.236 313.795">
+  <title>Investment rates around policy adoption (simulated)</title>
+  <desc>Simulated staggered adoption effects relative to period −1. The vertical line marks treatment onset. Supplied bounds illustrate a simultaneous confidence band.</desc>
+  <rect x="0" y="0" width="510.236" height="313.795" fill="white" />
+  <g id="axes">
+    <line x1="38.98" y1="247.795" x2="41.98" y2="247.795" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="250.795" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−1</text>
+    <line x1="41.98" y1="247.795" x2="499.236" y2="247.795" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="38.98" y1="189.596" x2="41.98" y2="189.596" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="192.596" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <line x1="41.98" y1="189.596" x2="499.236" y2="189.596" stroke="#565656" stroke-width="0.75" />
+    <line x1="38.98" y1="131.398" x2="41.98" y2="131.398" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="134.398" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">1</text>
+    <line x1="41.98" y1="131.398" x2="499.236" y2="131.398" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="38.98" y1="73.199" x2="41.98" y2="73.199" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="76.199" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">2</text>
+    <line x1="41.98" y1="73.199" x2="499.236" y2="73.199" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="38.98" y1="15" x2="41.98" y2="15" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="18" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">3</text>
+    <line x1="41.98" y1="15" x2="499.236" y2="15" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="41.98" y1="10" x2="41.98" y2="252.795" stroke="#161616" stroke-width="0.65" />
+    <line x1="41.98" y1="252.795" x2="499.236" y2="252.795" stroke="#161616" stroke-width="0.65" />
+    <text x="11" y="131.398" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616" transform="rotate(-90 11 131.398)">Investment rate change (pp)</text>
+    <text x="270.608" y="283.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616">Periods relative to adoption</text>
+  </g>
+  <g id="x-ticks">
+    <line x1="62.764" y1="252.795" x2="62.764" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="62.764" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−5</text>
+    <line x1="104.333" y1="252.795" x2="104.333" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="104.333" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−4</text>
+    <line x1="145.902" y1="252.795" x2="145.902" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="145.902" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−3</text>
+    <line x1="187.471" y1="252.795" x2="187.471" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="187.471" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−2</text>
+    <line x1="229.039" y1="252.795" x2="229.039" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="229.039" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−1</text>
+    <line x1="270.608" y1="252.795" x2="270.608" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="270.608" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <line x1="312.177" y1="252.795" x2="312.177" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="312.177" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">1</text>
+    <line x1="353.746" y1="252.795" x2="353.746" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="353.746" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">2</text>
+    <line x1="395.314" y1="252.795" x2="395.314" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="395.314" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">3</text>
+    <line x1="436.883" y1="252.795" x2="436.883" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="436.883" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">4</text>
+    <line x1="478.452" y1="252.795" x2="478.452" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="478.452" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">5</text>
+  </g>
+  <g id="intervention">
+    <line x1="249.824" y1="10" x2="249.824" y2="252.795" stroke="#555555" stroke-width="0.85" stroke-dasharray="3 2" />
+  </g>
+  <g id="effects">
+    <g data-period="-5">
+      <line x1="62.764" y1="235.574" x2="62.764" y2="161.661" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="59.564" y1="235.574" x2="65.964" y2="235.574" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="59.564" y1="161.661" x2="65.964" y2="161.661" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="62.764" cy="197.744" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="-4">
+      <line x1="104.333" y1="212.294" x2="104.333" y2="150.021" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="101.133" y1="212.294" x2="107.533" y2="212.294" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="101.133" y1="150.021" x2="107.533" y2="150.021" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="104.333" cy="182.613" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="-3">
+      <line x1="145.902" y1="224.516" x2="145.902" y2="165.735" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="142.702" y1="224.516" x2="149.102" y2="224.516" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="142.702" y1="165.735" x2="149.102" y2="165.735" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="145.902" cy="194.252" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="-2">
+      <line x1="187.471" y1="208.802" x2="187.471" y2="154.095" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="184.271" y1="208.802" x2="190.671" y2="208.802" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="184.271" y1="154.095" x2="190.671" y2="154.095" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="187.471" cy="183.777" r="2.85" fill="#1b5c7d" />
+    </g>
+    <circle id="base" data-period="-1" cx="229.039" cy="189.596" r="3.2" fill="white" stroke="#161616" stroke-width="1.1" />
+    <g data-period="0">
+      <line x1="270.608" y1="196.58" x2="270.608" y2="137.8" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="267.408" y1="196.58" x2="273.808" y2="196.58" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="267.408" y1="137.8" x2="273.808" y2="137.8" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="270.608" cy="168.645" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="1">
+      <line x1="312.177" y1="176.793" x2="312.177" y2="102.88" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="308.977" y1="176.793" x2="315.377" y2="176.793" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="308.977" y1="102.88" x2="315.377" y2="102.88" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="312.177" cy="140.709" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="2">
+      <line x1="353.746" y1="152.931" x2="353.746" y2="75.527" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="350.546" y1="152.931" x2="356.946" y2="152.931" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="350.546" y1="75.527" x2="356.946" y2="75.527" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="353.746" cy="114.52" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="3">
+      <line x1="395.314" y1="140.709" x2="395.314" y2="55.157" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="392.114" y1="140.709" x2="398.514" y2="140.709" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="392.114" y1="55.157" x2="398.514" y2="55.157" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="395.314" cy="95.314" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="4">
+      <line x1="436.883" y1="155.259" x2="436.883" y2="51.083" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="433.683" y1="155.259" x2="440.083" y2="155.259" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="433.683" y1="51.083" x2="440.083" y2="51.083" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="436.883" cy="104.044" r="2.85" fill="#1b5c7d" />
+    </g>
+    <g data-period="5">
+      <line x1="478.452" y1="179.121" x2="478.452" y2="48.755" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="475.252" y1="179.121" x2="481.652" y2="179.121" stroke="#1b5c7d" stroke-width="1" />
+      <line x1="475.252" y1="48.755" x2="481.652" y2="48.755" stroke="#1b5c7d" stroke-width="1" />
+      <circle cx="478.452" cy="116.266" r="2.85" fill="#1b5c7d" />
+    </g>
+  </g>
+  <g id="legend">
+    <line x1="51.228" y1="306.795" x2="51.228" y2="296.795" stroke="#1b5c7d" stroke-width="1" />
+    <line x1="47.728" y1="306.795" x2="54.728" y2="306.795" stroke="#1b5c7d" stroke-width="1" />
+    <line x1="47.728" y1="296.795" x2="54.728" y2="296.795" stroke="#1b5c7d" stroke-width="1" />
+    <circle cx="51.228" cy="301.795" r="2.4" fill="#1b5c7d" />
+    <text x="65.228" y="304.795" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Estimate and 95% simultaneous band</text>
+    <circle cx="271.518" cy="301.795" r="2.9" fill="white" stroke="#161616" stroke-width="1" />
+    <text x="285.518" y="304.795" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Reference −1</text>
+    <line x1="370.578" y1="295.795" x2="370.578" y2="307.795" stroke="#555555" stroke-width="0.85" stroke-dasharray="3 2" />
+    <text x="384.578" y="304.795" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Treatment onset</text>
+  </g>
+</svg>

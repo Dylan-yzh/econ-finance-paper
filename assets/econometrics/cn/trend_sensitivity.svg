@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" lang="zh-CN" width="180mm" height="110.7mm" viewBox="0 0 510.236 313.795">
+  <title>投资率效应对平行趋势偏离的敏感性（模拟）</title>
+  <desc>相对量级限制下的模拟区间。估计对象为政策实施后前三期平均效应。原始区间与参数为零时的稳健区间分别给出。</desc>
+  <rect x="0" y="0" width="510.236" height="313.795" fill="white" />
+  <g id="axes">
+    <line x1="38.98" y1="247.795" x2="41.98" y2="247.795" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="250.795" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−1</text>
+    <line x1="41.98" y1="247.795" x2="499.236" y2="247.795" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="38.98" y1="189.596" x2="41.98" y2="189.596" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="192.596" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <line x1="41.98" y1="189.596" x2="499.236" y2="189.596" stroke="#565656" stroke-width="0.75" />
+    <line x1="38.98" y1="131.398" x2="41.98" y2="131.398" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="134.398" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">1</text>
+    <line x1="41.98" y1="131.398" x2="499.236" y2="131.398" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="38.98" y1="73.199" x2="41.98" y2="73.199" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="76.199" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">2</text>
+    <line x1="41.98" y1="73.199" x2="499.236" y2="73.199" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="38.98" y1="15" x2="41.98" y2="15" stroke="#161616" stroke-width="0.65" />
+    <text x="35.98" y="18" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">3</text>
+    <line x1="41.98" y1="15" x2="499.236" y2="15" stroke="#d9dcde" stroke-width="0.4" />
+    <line x1="41.98" y1="10" x2="41.98" y2="252.795" stroke="#161616" stroke-width="0.65" />
+    <line x1="41.98" y1="252.795" x2="499.236" y2="252.795" stroke="#161616" stroke-width="0.65" />
+    <text x="11" y="131.398" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616" transform="rotate(-90 11 131.398)">投资率变化（百分点）</text>
+    <text x="270.608" y="283.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616">相对偏离幅度上限</text>
+  </g>
+  <g id="x-ticks">
+    <line x1="74.641" y1="252.795" x2="74.641" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="74.641" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">原始</text>
+    <line x1="139.963" y1="252.795" x2="139.963" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="139.963" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <line x1="205.286" y1="252.795" x2="205.286" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="205.286" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0.5</text>
+    <line x1="270.608" y1="252.795" x2="270.608" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="270.608" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">1</text>
+    <line x1="335.93" y1="252.795" x2="335.93" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="335.93" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">1.5</text>
+    <line x1="401.253" y1="252.795" x2="401.253" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="401.253" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">2</text>
+    <line x1="466.575" y1="252.795" x2="466.575" y2="255.795" stroke="#161616" stroke-width="0.65" />
+    <text x="466.575" y="266.795" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">2.5</text>
+  </g>
+  <line x1="107.302" y1="10" x2="107.302" y2="252.795" stroke="#8a8a8a" stroke-width="0.65" stroke-dasharray="3 2" />
+  <g id="original">
+    <line x1="74.641" y1="161.661" x2="74.641" y2="91.822" stroke="#161616" stroke-width="1.15" />
+    <line x1="69.641" y1="161.661" x2="79.641" y2="161.661" stroke="#161616" stroke-width="1.15" />
+    <line x1="69.641" y1="91.822" x2="79.641" y2="91.822" stroke="#161616" stroke-width="1.15" />
+  </g>
+  <g id="robust" data-restriction="relative">
+    <g data-m="0.0">
+      <line x1="139.963" y1="164.571" x2="139.963" y2="88.331" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="134.963" y1="164.571" x2="144.963" y2="164.571" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="134.963" y1="88.331" x2="144.963" y2="88.331" stroke="#1b5c7d" stroke-width="1.5" />
+    </g>
+    <g data-m="0.5">
+      <line x1="205.286" y1="172.719" x2="205.286" y2="79.601" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="200.286" y1="172.719" x2="210.286" y2="172.719" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="200.286" y1="79.601" x2="210.286" y2="79.601" stroke="#1b5c7d" stroke-width="1.5" />
+    </g>
+    <g data-m="1.0">
+      <line x1="270.608" y1="183.777" x2="270.608" y2="69.707" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="265.608" y1="183.777" x2="275.608" y2="183.777" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="265.608" y1="69.707" x2="275.608" y2="69.707" stroke="#1b5c7d" stroke-width="1.5" />
+    </g>
+    <g data-m="1.5">
+      <line x1="335.93" y1="198.326" x2="335.93" y2="55.157" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="330.93" y1="198.326" x2="340.93" y2="198.326" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="330.93" y1="55.157" x2="340.93" y2="55.157" stroke="#1b5c7d" stroke-width="1.5" />
+    </g>
+    <g data-m="2.0">
+      <line x1="401.253" y1="212.876" x2="401.253" y2="40.607" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="396.253" y1="212.876" x2="406.253" y2="212.876" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="396.253" y1="40.607" x2="406.253" y2="40.607" stroke="#1b5c7d" stroke-width="1.5" />
+    </g>
+    <g data-m="2.5">
+      <line x1="466.575" y1="227.426" x2="466.575" y2="27.222" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="461.575" y1="227.426" x2="471.575" y2="227.426" stroke="#1b5c7d" stroke-width="1.5" />
+      <line x1="461.575" y1="27.222" x2="471.575" y2="27.222" stroke="#1b5c7d" stroke-width="1.5" />
+    </g>
+  </g>
+  <g id="legend">
+    <line x1="174.963" y1="306.795" x2="174.963" y2="296.795" stroke="#161616" stroke-width="1" />
+    <line x1="171.463" y1="306.795" x2="178.463" y2="306.795" stroke="#161616" stroke-width="1" />
+    <line x1="171.463" y1="296.795" x2="178.463" y2="296.795" stroke="#161616" stroke-width="1" />
+    <text x="188.963" y="304.795" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">原始区间</text>
+    <line x1="245.763" y1="306.795" x2="245.763" y2="296.795" stroke="#1b5c7d" stroke-width="1.4" />
+    <line x1="242.263" y1="306.795" x2="249.263" y2="306.795" stroke="#1b5c7d" stroke-width="1.4" />
+    <line x1="242.263" y1="296.795" x2="249.263" y2="296.795" stroke="#1b5c7d" stroke-width="1.4" />
+    <text x="259.763" y="304.795" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">稳健 95% 置信区间</text>
+  </g>
+</svg>

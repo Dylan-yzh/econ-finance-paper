@@ -48,6 +48,13 @@
 | draw_heatmap | `{"profile":"cn","source":"国内示例/heatmap.json","output":"相关.svg"}` | 相关矩阵或正负数值网格 |
 | build_panel_table | `{"profile":"cn","source":"国内示例/table.json","output":"分组.docx"}` | 含跨列表头和多组结果的独立原生 Word 表 |
 | find_evidence | `{"query":"Energy Policy","limit":5,"offset":0}` | 本地期刊索引内的匹配总数与条目，区分作者要求和单篇实例 |
+| draw_did_event | `{"profile":"cn","source":"国内示例/did_event.json","output":"did_event.svg"}` | 多期 DID 事件研究 |
+| draw_trend_sensitivity | `{"profile":"cn","source":"国内示例/trend_sensitivity.json","output":"trend_sensitivity.svg"}` | 平行趋势敏感性 |
+| draw_placebo_density | `{"profile":"cn","source":"国内示例/placebo_density.json","output":"placebo_density.svg"}` | 安慰剂核密度 |
+| draw_synthetic_path | `{"profile":"cn","source":"国内示例/synthetic_path.json","output":"synthetic_path.svg"}` | 合成控制拟合路径 |
+| draw_robustness_forest | `{"profile":"cn","source":"国内示例/robustness_forest.json","output":"robustness_forest.svg"}` | 稳健性系数森林图 |
+| draw_marginal_effects | `{"profile":"cn","source":"国内示例/marginal_effects.json","output":"marginal_effects.svg"}` | 异质性与边际效应 |
+| draw_specification_curve | `{"profile":"cn","source":"国内示例/specification_curve.json","output":"specification_curve.svg"}` | 规格曲线 |
 | draw_event | `{"source":"event.csv","output":"动态.svg","columns":2}` | 事件图路径、字节数和 SHA-256 |
 | draw_diagram | `{"source":"mechanism.json","output":"机制.svg"}` | 可编辑 SVG，样本流程图和思维导图分别传 flow.json 和 mindmap.json |
 | build_paper | `{"source":"paper.json","output":"文稿.docx"}` | 带原生表格的 Word 稿路径、字节数和 SHA-256 |
@@ -55,11 +62,17 @@
 
 find_evidence 可选 profile 参数，cn 查国内，en 查国际并以英文返回，all 查全库。新建示例只接收未占用的一级目录名，内容均为模拟数据。索引按字段内子串匹配，忽略大小写，每次 1 至 30 条。事件图还支持 base、xlabel、ylabel 和 categorical。图形输入格式见 [chart-usage.md](chart-usage.md)。输出 SVG 是独立的矢量源图。文稿引用的图片使用 PNG 或 JPEG。核对失败时请查阅工具返回的错误，包括 mismatches。通过核对不能代替 Word 或 PDF 的逐页目检，也不能证明实际数据、统计方法或引文准确。
 
+## 计量图 / Econometrics
+
+`create_cn_paper` 和 `create_en_paper` 各复制八份[计量图 JSON](../assets/econometrics/README.md)。七个新工具均接收 `profile`、`source` 和 `output`。输入上限 1 MiB。分组异质性将 `heterogeneity.json` 交给 `draw_marginal_effects`。原有 `draw_event` 继续支持 CSV。禁止用示例区间代填真实论文的标准误或置信带。
+
+The seven econometric tools validate the expected chart kind, return a file path, byte count and SHA-256, and reject existing targets. Each project starter includes eight additional JSON files. Use `draw_marginal_effects` for both continuous and grouped results. The templates are separate exhibits and are not inserted automatically in the Word sample.
+
 ## 运行边界与自测
 
 服务只接受 stdio，按固定工具执行，无远程监听端口。输入须为已有普通文件，不接受绝对路径、上级跳转、软链接、重解析点和硬链接。CSV 和 JSON 单个文件最多 8 MiB，图片 32 MiB，DOCX 64 MiB。每次辅助程序最长运行 90 秒。请在受信任的独立工作目录运行，不与会在处理期间替换目录或文件的进程共享。此接口没有操作系统级隔离能力。
 
-在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖十六项工具。设定 ECON_TEST_MAPS 后可验证省市面图生成，未设置时该工具仅验证拒绝路径。其余测试涵盖图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
+在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖二十三项工具。设定 ECON_TEST_MAPS 后可验证省市面图生成，未设置时该工具仅验证拒绝路径。其余测试涵盖图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
 
 ```text
 python -I -B -X utf8 scripts/smoke.py

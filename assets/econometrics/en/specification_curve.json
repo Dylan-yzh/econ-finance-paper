@@ -1,0 +1,474 @@
+{
+  "kind": "specification_curve",
+  "title": "Specification curve for bond spreads",
+  "note": "Simulated data. All 36 specifications shown with unadjusted pointwise intervals.",
+  "ylabel": "Change in spread (bp)",
+  "interval": "95% pointwise intervals",
+  "dimensions": [
+    {
+      "label": "Window",
+      "levels": [
+        "Short",
+        "Medium",
+        "Long"
+      ]
+    },
+    {
+      "label": "Sample",
+      "levels": [
+        "Full",
+        "Balanced",
+        "Overlap"
+      ]
+    },
+    {
+      "label": "Controls",
+      "levels": [
+        "Basic",
+        "Extended"
+      ]
+    },
+    {
+      "label": "Weights",
+      "levels": [
+        "Equal",
+        "Size"
+      ]
+    }
+  ],
+  "order": "estimate",
+  "rows": [
+    {
+      "id": "M01",
+      "estimate": -4.85,
+      "lo": -8.41,
+      "hi": -1.29,
+      "choices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M02",
+      "estimate": -7.14,
+      "lo": -10.66,
+      "hi": -3.62,
+      "choices": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M03",
+      "estimate": -4.15,
+      "lo": -8.08,
+      "hi": -0.22,
+      "choices": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M04",
+      "estimate": -6.76,
+      "lo": -10.8,
+      "hi": -2.72,
+      "choices": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M05",
+      "estimate": -5.47,
+      "lo": -8.8,
+      "hi": -2.14,
+      "choices": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M06",
+      "estimate": -6.18,
+      "lo": -10.06,
+      "hi": -2.3,
+      "choices": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M07",
+      "estimate": -3.89,
+      "lo": -7.43,
+      "hi": -0.35,
+      "choices": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M08",
+      "estimate": -3.7,
+      "lo": -7.76,
+      "hi": 0.36,
+      "choices": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M09",
+      "estimate": -1.44,
+      "lo": -5.71,
+      "hi": 2.83,
+      "choices": [
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M10",
+      "estimate": -5.82,
+      "lo": -9.98,
+      "hi": -1.66,
+      "choices": [
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M11",
+      "estimate": -4.54,
+      "lo": -7.71,
+      "hi": -1.37,
+      "choices": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M12",
+      "estimate": -5.17,
+      "lo": -9.34,
+      "hi": -1.0,
+      "choices": [
+        0,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M13",
+      "estimate": -3.85,
+      "lo": -8.04,
+      "hi": 0.34,
+      "choices": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M14",
+      "estimate": -3.62,
+      "lo": -6.08,
+      "hi": -1.16,
+      "choices": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M15",
+      "estimate": -4.88,
+      "lo": -8.09,
+      "hi": -1.67,
+      "choices": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M16",
+      "estimate": -1.63,
+      "lo": -5.61,
+      "hi": 2.35,
+      "choices": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M17",
+      "estimate": -4.56,
+      "lo": -7.32,
+      "hi": -1.8,
+      "choices": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M18",
+      "estimate": -4.51,
+      "lo": -8.15,
+      "hi": -0.87,
+      "choices": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M19",
+      "estimate": -3.81,
+      "lo": -7.25,
+      "hi": -0.37,
+      "choices": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M20",
+      "estimate": -3.09,
+      "lo": -5.68,
+      "hi": -0.5,
+      "choices": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M21",
+      "estimate": -3.48,
+      "lo": -7.55,
+      "hi": 0.59,
+      "choices": [
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M22",
+      "estimate": -4.26,
+      "lo": -8.42,
+      "hi": -0.1,
+      "choices": [
+        1,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M23",
+      "estimate": 0.23,
+      "lo": -2.94,
+      "hi": 3.4,
+      "choices": [
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M24",
+      "estimate": -4.13,
+      "lo": -8.5,
+      "hi": 0.24,
+      "choices": [
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M25",
+      "estimate": -1.46,
+      "lo": -5.18,
+      "hi": 2.26,
+      "choices": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M26",
+      "estimate": -5.56,
+      "lo": -8.45,
+      "hi": -2.67,
+      "choices": [
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M27",
+      "estimate": -0.48,
+      "lo": -4.23,
+      "hi": 3.27,
+      "choices": [
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M28",
+      "estimate": -3.64,
+      "lo": -7.92,
+      "hi": 0.64,
+      "choices": [
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M29",
+      "estimate": -3.04,
+      "lo": -7.19,
+      "hi": 1.11,
+      "choices": [
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M30",
+      "estimate": -2.0,
+      "lo": -6.1,
+      "hi": 2.1,
+      "choices": [
+        2,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M31",
+      "estimate": -0.49,
+      "lo": -3.14,
+      "hi": 2.16,
+      "choices": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M32",
+      "estimate": -2.58,
+      "lo": -6.04,
+      "hi": 0.88,
+      "choices": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "M33",
+      "estimate": 0.35,
+      "lo": -2.87,
+      "hi": 3.57,
+      "choices": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "M34",
+      "estimate": -0.85,
+      "lo": -4.5,
+      "hi": 2.8,
+      "choices": [
+        2,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "M35",
+      "estimate": 0.3,
+      "lo": -2.1,
+      "hi": 2.7,
+      "choices": [
+        2,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "M36",
+      "estimate": -0.45,
+      "lo": -4.13,
+      "hi": 3.23,
+      "choices": [
+        2,
+        2,
+        1,
+        1
+      ]
+    }
+  ]
+}

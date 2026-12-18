@@ -15,6 +15,10 @@ Python 3.10+ 标准库即可运行。以下从技能根目录调用，输入均�
 
 宽度用 --width-mm 调整。渲染后按成稿宽度检查标签遮挡、符号缺失、图内外单位及灰度效果。需要 Word 嵌图时可用本地 SVG 渲染器生成 300 至 600 dpi PNG 并同时交付矢量源。
 
+## 计量结果 / Econometric estimates
+
+[七类计量图](../assets/econometrics/README.md)支持多期 DID、平行趋势敏感性、安慰剂密度、合成控制路径、稳健性森林图、边际效应与分组异质性、规格曲线。先核对[原刊图号与模板差别](../assets/econometrics/papers.md)。Use the supplied estimand, units, reference, interval type and support. Keep the same rank across the estimate and design panels.
+
 ## 按证据选图 / Choose an exhibit
 
 先查[中文原页记录](visual/report-cn.md)或[英文原页记录](visual/report-en.md)，再确认目标刊和研究目的。原页观察与本工具的模拟示例分开使用。

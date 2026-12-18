@@ -77,6 +77,33 @@
 
 思维导图供研究构思时单独使用。两份 PDF 均含公式、回归表、事件研究图、理论机制图和样本筛选图。
 
+## 计量经济学制图
+
+七个专用工具，八种图形。所有数值均为模拟数据，同一行的中英文版本使用相同输入。点击图片查看矢量原图，点击 JSON 获取可编辑图源。
+
+[论文原图与设计依据](assets/econometrics/papers.md) · [输入格式与命令](assets/econometrics/README.md) · [MCP 调用](references/mcp-usage.md)
+
+<table>
+  <tr><th width="50%">多期 DID 事件研究 · <a href="assets/econometrics/cn/did_event.json">JSON</a></th><th width="50%">Multi-period DID event study · <a href="assets/econometrics/en/did_event.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/did_event.svg"><img src="assets/econometrics/cn/did_event.svg" width="100%" alt="多期 DID 事件研究"></a></td><td><a href="assets/econometrics/en/did_event.svg"><img src="assets/econometrics/en/did_event.svg" width="100%" alt="Multi-period DID event study"></a></td></tr>
+  <tr><th width="50%">平行趋势敏感性 · <a href="assets/econometrics/cn/trend_sensitivity.json">JSON</a></th><th width="50%">Parallel trends sensitivity · <a href="assets/econometrics/en/trend_sensitivity.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/trend_sensitivity.svg"><img src="assets/econometrics/cn/trend_sensitivity.svg" width="100%" alt="平行趋势敏感性"></a></td><td><a href="assets/econometrics/en/trend_sensitivity.svg"><img src="assets/econometrics/en/trend_sensitivity.svg" width="100%" alt="Parallel trends sensitivity"></a></td></tr>
+  <tr><th width="50%">安慰剂核密度 · <a href="assets/econometrics/cn/placebo_density.json">JSON</a></th><th width="50%">Placebo density · <a href="assets/econometrics/en/placebo_density.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/placebo_density.svg"><img src="assets/econometrics/cn/placebo_density.svg" width="100%" alt="安慰剂核密度"></a></td><td><a href="assets/econometrics/en/placebo_density.svg"><img src="assets/econometrics/en/placebo_density.svg" width="100%" alt="Placebo density"></a></td></tr>
+  <tr><th width="50%">合成控制拟合路径 · <a href="assets/econometrics/cn/synthetic_path.json">JSON</a></th><th width="50%">Synthetic control paths · <a href="assets/econometrics/en/synthetic_path.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/synthetic_path.svg"><img src="assets/econometrics/cn/synthetic_path.svg" width="100%" alt="合成控制拟合路径"></a></td><td><a href="assets/econometrics/en/synthetic_path.svg"><img src="assets/econometrics/en/synthetic_path.svg" width="100%" alt="Synthetic control paths"></a></td></tr>
+  <tr><th width="50%">稳健性系数森林图 · <a href="assets/econometrics/cn/robustness_forest.json">JSON</a></th><th width="50%">Robustness forest plot · <a href="assets/econometrics/en/robustness_forest.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/robustness_forest.svg"><img src="assets/econometrics/cn/robustness_forest.svg" width="100%" alt="稳健性系数森林图"></a></td><td><a href="assets/econometrics/en/robustness_forest.svg"><img src="assets/econometrics/en/robustness_forest.svg" width="100%" alt="Robustness forest plot"></a></td></tr>
+  <tr><th width="50%">异质性与边际效应 · <a href="assets/econometrics/cn/marginal_effects.json">JSON</a></th><th width="50%">Heterogeneity and marginal effects · <a href="assets/econometrics/en/marginal_effects.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/marginal_effects.svg"><img src="assets/econometrics/cn/marginal_effects.svg" width="100%" alt="异质性与边际效应"></a></td><td><a href="assets/econometrics/en/marginal_effects.svg"><img src="assets/econometrics/en/marginal_effects.svg" width="100%" alt="Heterogeneity and marginal effects"></a></td></tr>
+  <tr><th width="50%">规格曲线 · <a href="assets/econometrics/cn/specification_curve.json">JSON</a></th><th width="50%">Specification curve · <a href="assets/econometrics/en/specification_curve.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/specification_curve.svg"><img src="assets/econometrics/cn/specification_curve.svg" width="100%" alt="规格曲线"></a></td><td><a href="assets/econometrics/en/specification_curve.svg"><img src="assets/econometrics/en/specification_curve.svg" width="100%" alt="Specification curve"></a></td></tr>
+  <tr><th width="50%">分组异质性 · <a href="assets/econometrics/cn/heterogeneity.json">JSON</a></th><th width="50%">Subgroup heterogeneity · <a href="assets/econometrics/en/heterogeneity.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/cn/heterogeneity.svg"><img src="assets/econometrics/cn/heterogeneity.svg" width="100%" alt="分组异质性"></a></td><td><a href="assets/econometrics/en/heterogeneity.svg"><img src="assets/econometrics/en/heterogeneity.svg" width="100%" alt="Subgroup heterogeneity"></a></td></tr>
+</table>
+
+输入须来自已核对的结果。工具不运行 DID、HonestDiD、合成控制或规格搜索。安慰剂图按给定带宽计算核密度。
+
 ## 图表专项与新模板
 
 第二轮重新扫描全部 1,000 篇 PDF。2,940 个图题候选按缩略图外观编码，4,738 个表题候选按几何和像素测量。223 篇中另有 291 个不同页面接受 308 项定向核查。图题候选中 146 个无法可靠分类。100 个机制候选页中确认 84 个有机制图。统计按语言和期刊分别查询。
@@ -175,7 +202,7 @@ python -I -B -X utf8 scripts/smoke.py
 ## Skill 和 MCP
 
 - 支持 Skill 的客户端可将完整仓库放在技能目录，保留文件夹名称 `econ-finance-paper`，入口为 [SKILL.md](SKILL.md)。只用命令行时无需注册服务。
-- [本机 MCP 配置和十六项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
+- [本机 MCP 配置和二十三项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
 - 服务通过标准输入输出运行，只处理本地文件。客户端可能将请求和结果交给模型提供方。敏感数据应遵守原始授权和所在机构的共享要求。
 
 ## 版权与来源

@@ -1,0 +1,55 @@
+{
+  "kind": "marginal_effects",
+  "title": "Heterogeneity in bond spreads (simulated)",
+  "note": "Simulated subgroup estimates with pointwise intervals. No between-group tests.",
+  "width_mm": 180,
+  "palette": "duo",
+  "xlabel": "Change in spread (basis points)",
+  "interval": "95% CI",
+  "digits": 1,
+  "rows": [
+    {
+      "group": "Size",
+      "label": "Small",
+      "estimate": -3.1,
+      "lo": -6.8,
+      "hi": 0.2
+    },
+    {
+      "group": "Size",
+      "label": "Large",
+      "estimate": -7.4,
+      "lo": -12.5,
+      "hi": -1.6
+    },
+    {
+      "group": "Rating",
+      "label": "Investment grade",
+      "estimate": -2.2,
+      "lo": -4.1,
+      "hi": 0.5
+    },
+    {
+      "group": "Rating",
+      "label": "Speculative grade",
+      "estimate": -8.6,
+      "lo": -15.3,
+      "hi": -2.3
+    },
+    {
+      "group": "Maturity",
+      "label": "Short term",
+      "estimate": -5.3,
+      "lo": -8.2,
+      "hi": -2.9
+    },
+    {
+      "group": "Maturity",
+      "label": "Long term",
+      "estimate": -4.4,
+      "lo": -9.6,
+      "hi": 1.9
+    }
+  ],
+  "mode": "groups"
+}

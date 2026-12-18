@@ -83,7 +83,7 @@ def validate_spec(spec: Path) -> None:
 def invoke(script: str, directory: Path, *args: object) -> str:
     """Run only a packaged Python entry point, with no shell or caller-defined switches."""
     target = HERE / script
-    if script not in {"figures.py", "journal.py", "exhibits.py", "panel_table.py", "china_area.py"} or not target.is_file():
+    if script not in {"figures.py", "journal.py", "exhibits.py", "panel_table.py", "china_area.py", "econometrics.py"} or not target.is_file():
         raise ValueError("Required helper is missing in this installation.")
     python = sys.executable
     if script in {"journal.py", "panel_table.py"}:
@@ -157,6 +157,9 @@ def make_server(root: Path):
             if code == "cn":
                 originals["map-city.json"] = assets / "exhibits" / "cn" / "map-city.json"
                 originals["china-codes.json"] = assets / "china" / "anchors.json"
+            for stem in ("did_event", "trend_sensitivity", "placebo_density", "synthetic_path",
+                         "robustness_forest", "marginal_effects", "specification_curve", "heterogeneity"):
+                originals[stem + ".json"] = assets / "econometrics" / code / (stem + ".json")
             originals["table.json"] = assets / "panel-tables" / (code + ".json")
             originals["pathways.json"] = assets / "pathways" / (code + ".json")
             originals["outline.json"] = assets / "pathways" / ("map-" + code + ".json")
@@ -266,6 +269,41 @@ def make_server(root: Path):
     def build_panel_table(profile: str, source: str, output: str) -> dict:
         """Build a native Word regression table with grouped headers, panels and explicit SE or t labels from a project JSON. Supply cn/en and a new DOCX path."""
         return exhibit(profile, source, output, "panel_table.py")
+
+    @tool
+    def draw_did_event(profile: str, source: str, output: str) -> dict:
+        """Plot multi-period DID estimates and supplied bounds by event time. Supply the omitted period without bounds. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "did_event")
+
+    @tool
+    def draw_trend_sensitivity(profile: str, source: str, output: str) -> dict:
+        """Compare the original interval with supplied relative-magnitude or smoothness sensitivity bounds. Does not run HonestDiD. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "trend_sensitivity")
+
+    @tool
+    def draw_placebo_density(profile: str, source: str, output: str) -> dict:
+        """Plot a Gaussian KDE of supplied placebo draws with the observed estimate and explicit bandwidth. No p-value calculation. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "placebo_density")
+
+    @tool
+    def draw_synthetic_path(profile: str, source: str, output: str) -> dict:
+        """Compare observed and synthetic paths with a supplied intervention date. No weight estimation. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "synthetic_path")
+
+    @tool
+    def draw_robustness_forest(profile: str, source: str, output: str) -> dict:
+        """Compare estimates and supplied intervals across specifications, highlighting exactly one baseline. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "robustness_forest")
+
+    @tool
+    def draw_marginal_effects(profile: str, source: str, output: str) -> dict:
+        """Plot marginal effects with supplied limits across a moderator or by group. Does not fit interactions. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "marginal_effects")
+
+    @tool
+    def draw_specification_curve(profile: str, source: str, output: str) -> dict:
+        """Align supplied estimates and intervals with a specification-choice matrix, preserving IDs and ties. Use cn/en, project JSON and a new SVG file."""
+        return exhibit(profile, source, output, "econometrics.py", "specification_curve")
 
     @tool
     def draw_event(source: str, output: str, base: str | None = None, columns: int = 1,

@@ -1,0 +1,47 @@
+{
+  "kind": "trend_sensitivity",
+  "width_mm": 180,
+  "palette": "duo",
+  "title": "Sensitivity of the investment effect to parallel trends violations (simulated)",
+  "note": "Simulated bounds under a relative magnitude restriction for the mean effect over the first three treated periods. The original and zero-restriction intervals are supplied separately.",
+  "xlabel": "Relative magnitude bound",
+  "ylabel": "Investment rate change (pp)",
+  "restriction": "relative",
+  "interval": "Robust 95% confidence interval",
+  "original": {
+    "lo": 0.48,
+    "hi": 1.68
+  },
+  "rows": [
+    {
+      "m": 0,
+      "lo": 0.43,
+      "hi": 1.74
+    },
+    {
+      "m": 0.5,
+      "lo": 0.29,
+      "hi": 1.89
+    },
+    {
+      "m": 1,
+      "lo": 0.1,
+      "hi": 2.06
+    },
+    {
+      "m": 1.5,
+      "lo": -0.15,
+      "hi": 2.31
+    },
+    {
+      "m": 2,
+      "lo": -0.4,
+      "hi": 2.56
+    },
+    {
+      "m": 2.5,
+      "lo": -0.65,
+      "hi": 2.79
+    }
+  ]
+}

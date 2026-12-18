@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" lang="en" width="180mm" height="111.944mm" viewBox="0 0 510.236 317.323">
+  <title>Marginal effects by firm leverage (simulated)</title>
+  <desc>The line traces the supplied simulated effects. Shading shows pointwise 95% confidence intervals.</desc>
+  <rect x="0" y="0" width="510.236" height="317.323" fill="white" />
+  <g id="grid">
+    <line x1="44.47" y1="277.323" x2="493.001" y2="277.323" stroke="#d7dadd" stroke-width="0.45" />
+    <text x="38.47" y="280.323" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−15</text>
+    <line x1="44.47" y1="228.658" x2="493.001" y2="228.658" stroke="#d7dadd" stroke-width="0.45" />
+    <text x="38.47" y="231.658" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−10</text>
+    <line x1="44.47" y1="179.994" x2="493.001" y2="179.994" stroke="#d7dadd" stroke-width="0.45" />
+    <text x="38.47" y="182.994" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−5</text>
+    <line x1="44.47" y1="131.329" x2="493.001" y2="131.329" stroke="#d7dadd" stroke-width="0.45" />
+    <text x="38.47" y="134.329" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <line x1="44.47" y1="82.665" x2="493.001" y2="82.665" stroke="#d7dadd" stroke-width="0.45" />
+    <text x="38.47" y="85.665" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">5</text>
+    <line x1="44.47" y1="34" x2="493.001" y2="34" stroke="#d7dadd" stroke-width="0.45" />
+    <text x="38.47" y="37" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">10</text>
+    <line x1="44.47" y1="277.323" x2="44.47" y2="280.323" stroke="#161616" stroke-width="0.65" />
+    <text x="44.47" y="291.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+    <line x1="134.176" y1="277.323" x2="134.176" y2="280.323" stroke="#161616" stroke-width="0.65" />
+    <text x="134.176" y="291.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">20</text>
+    <line x1="223.882" y1="277.323" x2="223.882" y2="280.323" stroke="#161616" stroke-width="0.65" />
+    <text x="223.882" y="291.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">40</text>
+    <line x1="313.589" y1="277.323" x2="313.589" y2="280.323" stroke="#161616" stroke-width="0.65" />
+    <text x="313.589" y="291.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">60</text>
+    <line x1="403.295" y1="277.323" x2="403.295" y2="280.323" stroke="#161616" stroke-width="0.65" />
+    <text x="403.295" y="291.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">80</text>
+    <line x1="493.001" y1="277.323" x2="493.001" y2="280.323" stroke="#161616" stroke-width="0.65" />
+    <text x="493.001" y="291.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">100</text>
+    <line x1="44.47" y1="34" x2="44.47" y2="277.323" stroke="#161616" stroke-width="0.65" />
+    <line x1="44.47" y1="277.323" x2="493.001" y2="277.323" stroke="#161616" stroke-width="0.65" />
+  </g>
+  <text x="268.736" y="308.323" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616">Initial debt-to-assets ratio (%)</text>
+  <text x="11" y="155.661" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616" transform="rotate(-90 11 155.661)">Marginal effect on spread (basis points)</text>
+  <g id="bands">
+    <polygon points="89.323,150.795 98.294,152.722 107.264,154.425 116.235,155.905 125.206,157.16 134.176,158.182 143.147,158.98 152.117,159.555 161.088,159.905 170.059,160.022 179.029,159.915 188,159.584 196.971,159.029 205.941,158.241 214.912,157.238 223.882,155.992 232.853,154.532 241.824,152.839 250.794,150.931 259.765,148.78 268.736,146.415 277.706,143.816 286.677,141.004 295.647,137.948 304.618,134.677 313.589,131.173 322.559,127.455 331.53,123.494 340.501,119.319 349.471,114.91 358.442,110.287 367.412,105.42 376.383,100.34 385.354,95.025 394.324,89.497 403.295,83.725 412.266,77.74 421.236,71.52 430.207,65.087 439.177,58.41 448.148,51.519 448.148,163.448 439.177,164.08 430.207,164.81 421.236,165.628 412.266,166.543 403.295,167.555 394.324,168.665 385.354,169.862 376.383,171.156 367.412,172.548 358.442,174.037 349.471,175.614 340.501,177.288 331.53,179.059 322.559,180.918 313.589,182.884 304.618,184.938 295.647,187.089 286.677,189.337 277.706,191.673 268.736,194.106 259.765,196.637 250.794,199.255 241.824,201.98 232.853,204.793 223.882,207.703 214.912,210.701 205.941,213.806 196.971,216.998 188,220.288 179.029,223.675 170.059,227.15 161.088,230.722 152.117,234.391 143.147,238.148 134.176,242.012 125.206,245.963 116.235,250.012 107.264,254.149 98.294,258.392 89.323,262.723" fill="#cde3ec" fill-opacity="0.82" stroke="#1b5c7d" stroke-width="0.4" />
+  </g>
+  <g id="zero">
+    <line x1="44.47" y1="131.329" x2="493.001" y2="131.329" stroke="#161616" stroke-width="0.75" stroke-dasharray="4 2" />
+  </g>
+  <g id="effects">
+    <polyline points="89.323,208.706 98.294,207.509 107.264,206.234 116.235,204.91 125.206,203.508 134.176,202.048 143.147,200.511 152.117,198.924 161.088,197.26 170.059,195.537 179.029,193.737 188,191.887 196.971,189.96 205.941,187.975 214.912,185.921 223.882,183.799 232.853,181.609 241.824,179.361 250.794,177.045 259.765,174.66 268.736,172.207 277.706,169.696 286.677,167.117 295.647,164.47 304.618,161.754 313.589,158.98 322.559,156.138 331.53,153.228 340.501,150.25 349.471,147.213 358.442,144.108 367.412,140.936 376.383,137.694 385.354,134.395 394.324,131.027 403.295,127.592 412.266,124.088 421.236,120.526 430.207,116.895 439.177,113.197 448.148,109.43" fill="none" stroke="#1b5c7d" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+  <g id="legend">
+    <line x1="95.898" y1="15" x2="114.898" y2="15" stroke="#1b5c7d" stroke-width="1.25" />
+    <text x="119.898" y="18" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Marginal effect</text>
+    <rect x="214.568" y="11" width="19" height="8" fill="#cde3ec" stroke="#1b5c7d" stroke-width="0.4" />
+    <text x="238.568" y="18" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">Pointwise 95% confidence interval</text>
+  </g>
+</svg>

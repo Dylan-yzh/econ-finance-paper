@@ -1,0 +1,376 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" lang="zh-CN" width="180mm" height="131.233mm" viewBox="0 0 510.236 372">
+  <title>债券利差的规格曲线</title>
+  <desc>模拟数据。所有 36 项设定均保留，逐项区间未作多重性校正。</desc>
+  <rect x="0" y="0" width="510.236" height="372" fill="white" />
+  <text x="5" y="12" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616" font-weight="bold">A   估计值与区间</text>
+  <text x="501.236" y="12" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">95% 逐项置信区间</text>
+  <text x="11" y="107.5" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616" transform="rotate(-90 11 107.5)">利差变动（基点）</text>
+  <line x1="91.4" y1="188" x2="501.236" y2="188" stroke="#cfd5d8" stroke-width="0.4" />
+  <text x="85.4" y="191" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−15</text>
+  <line x1="91.4" y1="147.75" x2="501.236" y2="147.75" stroke="#cfd5d8" stroke-width="0.4" />
+  <text x="85.4" y="150.75" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−10</text>
+  <line x1="91.4" y1="107.5" x2="501.236" y2="107.5" stroke="#cfd5d8" stroke-width="0.4" />
+  <text x="85.4" y="110.5" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">−5</text>
+  <line x1="91.4" y1="67.25" x2="501.236" y2="67.25" stroke="#161616" stroke-width="0.7" stroke-dasharray="4 2" />
+  <text x="85.4" y="70.25" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">0</text>
+  <line x1="91.4" y1="27" x2="501.236" y2="27" stroke="#cfd5d8" stroke-width="0.4" />
+  <text x="85.4" y="30" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">5</text>
+  <line x1="91.4" y1="27" x2="91.4" y2="188" stroke="#161616" stroke-width="0.65" />
+  <line x1="91.4" y1="188" x2="501.236" y2="188" stroke="#161616" stroke-width="0.65" />
+  <text x="5" y="223" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="10" fill="#161616" font-weight="bold">B   模型设定</text>
+  <text x="501.236" y="223" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="9" fill="#161616">按估计值升序排列</text>
+  <line x1="5" y1="234" x2="501.236" y2="234" stroke="#a9b0b4" stroke-width="0.5" />
+  <text x="5" y="255.3" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616" font-weight="bold">样本期</text>
+  <text x="85.4" y="244.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">短期</text>
+  <text x="85.4" y="255.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">中期</text>
+  <text x="85.4" y="266.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">长期</text>
+  <line x1="5" y1="272" x2="501.236" y2="272" stroke="#a9b0b4" stroke-width="0.5" />
+  <text x="5" y="293.3" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616" font-weight="bold">样本</text>
+  <text x="85.4" y="282.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">全部</text>
+  <text x="85.4" y="293.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">平衡面板</text>
+  <text x="85.4" y="304.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">共同支撑</text>
+  <line x1="5" y1="310" x2="501.236" y2="310" stroke="#a9b0b4" stroke-width="0.5" />
+  <text x="5" y="325.8" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616" font-weight="bold">控制变量</text>
+  <text x="85.4" y="320.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">基础</text>
+  <text x="85.4" y="331.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">扩展</text>
+  <line x1="5" y1="337" x2="501.236" y2="337" stroke="#a9b0b4" stroke-width="0.5" />
+  <text x="5" y="352.8" text-anchor="start" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616" font-weight="bold">权重</text>
+  <text x="85.4" y="347.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">等权</text>
+  <text x="85.4" y="358.3" text-anchor="end" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">规模加权</text>
+  <line x1="5" y1="364" x2="501.236" y2="364" stroke="#a9b0b4" stroke-width="0.5" />
+  <g id="specifications">
+    <g data-id="M02" data-rank="1">
+      <title>M02 · -7.14 [-10.66, -3.62] · 短期 · 全部 · 基础 · 规模加权</title>
+      <line x1="97.092" y1="153.063" x2="97.092" y2="96.391" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="97.092" cy="124.727" r="2.25" fill="#1b5c7d" />
+      <circle cx="97.092" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="97.092" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="97.092" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="97.092" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M04" data-rank="2">
+      <title>M04 · -6.76 [-10.8, -2.72] · 短期 · 全部 · 扩展 · 规模加权</title>
+      <line x1="108.477" y1="154.19" x2="108.477" y2="89.146" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="108.477" cy="121.668" r="2.25" fill="#1b5c7d" />
+      <circle cx="108.477" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="108.477" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="108.477" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="108.477" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M06" data-rank="3">
+      <title>M06 · -6.18 [-10.06, -2.3] · 短期 · 平衡面板 · 基础 · 规模加权</title>
+      <line x1="119.861" y1="148.233" x2="119.861" y2="85.765" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="119.861" cy="116.999" r="2.25" fill="#1b5c7d" />
+      <circle cx="119.861" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="119.861" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="119.861" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="119.861" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M10" data-rank="4">
+      <title>M10 · -5.82 [-9.98, -1.66] · 短期 · 共同支撑 · 基础 · 规模加权</title>
+      <line x1="131.245" y1="147.589" x2="131.245" y2="80.613" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="131.245" cy="114.101" r="2.25" fill="#1b5c7d" />
+      <circle cx="131.245" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="131.245" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="131.245" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="131.245" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M26" data-rank="5">
+      <title>M26 · -5.56 [-8.45, -2.67] · 长期 · 全部 · 基础 · 规模加权</title>
+      <line x1="142.63" y1="135.273" x2="142.63" y2="88.743" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="142.63" cy="112.008" r="2.25" fill="#1b5c7d" />
+      <circle cx="142.63" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="142.63" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="142.63" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="142.63" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M05" data-rank="6">
+      <title>M05 · -5.47 [-8.8, -2.14] · 短期 · 平衡面板 · 基础 · 等权</title>
+      <line x1="154.014" y1="138.09" x2="154.014" y2="84.477" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="154.014" cy="111.283" r="2.25" fill="#1b5c7d" />
+      <circle cx="154.014" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="154.014" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="154.014" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="154.014" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M12" data-rank="7">
+      <title>M12 · -5.17 [-9.34, -1] · 短期 · 共同支撑 · 扩展 · 规模加权</title>
+      <line x1="165.398" y1="142.437" x2="165.398" y2="75.3" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="165.398" cy="108.868" r="2.25" fill="#1b5c7d" />
+      <circle cx="165.398" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="165.398" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="165.398" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="165.398" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M15" data-rank="8">
+      <title>M15 · -4.88 [-8.09, -1.67] · 中期 · 全部 · 扩展 · 等权</title>
+      <line x1="176.783" y1="132.375" x2="176.783" y2="80.694" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="176.783" cy="106.534" r="2.25" fill="#1b5c7d" />
+      <circle cx="176.783" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="176.783" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="176.783" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="176.783" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M01" data-rank="9">
+      <title>M01 · -4.85 [-8.41, -1.29] · 短期 · 全部 · 基础 · 等权</title>
+      <line x1="188.167" y1="134.951" x2="188.167" y2="77.635" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="188.167" cy="106.292" r="2.25" fill="#1b5c7d" />
+      <circle cx="188.167" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="188.167" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="188.167" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="188.167" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M17" data-rank="10">
+      <title>M17 · -4.56 [-7.32, -1.8] · 中期 · 平衡面板 · 基础 · 等权</title>
+      <line x1="199.551" y1="126.176" x2="199.551" y2="81.74" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="199.551" cy="103.958" r="2.25" fill="#1b5c7d" />
+      <circle cx="199.551" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="199.551" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="199.551" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="199.551" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M11" data-rank="11">
+      <title>M11 · -4.54 [-7.71, -1.37] · 短期 · 共同支撑 · 扩展 · 等权</title>
+      <line x1="210.936" y1="129.315" x2="210.936" y2="78.278" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="210.936" cy="103.797" r="2.25" fill="#1b5c7d" />
+      <circle cx="210.936" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="210.936" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="210.936" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="210.936" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M18" data-rank="12">
+      <title>M18 · -4.51 [-8.15, -0.87] · 中期 · 平衡面板 · 基础 · 规模加权</title>
+      <line x1="222.32" y1="132.858" x2="222.32" y2="74.254" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="222.32" cy="103.556" r="2.25" fill="#1b5c7d" />
+      <circle cx="222.32" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="222.32" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="222.32" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="222.32" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M22" data-rank="13">
+      <title>M22 · -4.26 [-8.42, -0.1] · 中期 · 共同支撑 · 基础 · 规模加权</title>
+      <line x1="233.704" y1="135.031" x2="233.704" y2="68.055" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="233.704" cy="101.543" r="2.25" fill="#1b5c7d" />
+      <circle cx="233.704" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="233.704" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="233.704" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="233.704" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M03" data-rank="14">
+      <title>M03 · -4.15 [-8.08, -0.22] · 短期 · 全部 · 扩展 · 等权</title>
+      <line x1="245.089" y1="132.294" x2="245.089" y2="69.021" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="245.089" cy="100.657" r="2.25" fill="#1b5c7d" />
+      <circle cx="245.089" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="245.089" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="245.089" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="245.089" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M24" data-rank="15">
+      <title>M24 · -4.13 [-8.5, 0.24] · 中期 · 共同支撑 · 扩展 · 规模加权</title>
+      <line x1="256.473" y1="135.675" x2="256.473" y2="65.318" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="256.473" cy="100.496" r="2.25" fill="#1b5c7d" />
+      <circle cx="256.473" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="256.473" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="256.473" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="256.473" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M07" data-rank="16">
+      <title>M07 · -3.89 [-7.43, -0.35] · 短期 · 平衡面板 · 扩展 · 等权</title>
+      <line x1="267.857" y1="127.061" x2="267.857" y2="70.067" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="267.857" cy="98.564" r="2.25" fill="#1b5c7d" />
+      <circle cx="267.857" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="267.857" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="267.857" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="267.857" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M13" data-rank="17">
+      <title>M13 · -3.85 [-8.04, 0.34] · 中期 · 全部 · 基础 · 等权</title>
+      <line x1="279.242" y1="131.972" x2="279.242" y2="64.513" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="279.242" cy="98.243" r="2.25" fill="#1b5c7d" />
+      <circle cx="279.242" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="279.242" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="279.242" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="279.242" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M19" data-rank="18">
+      <title>M19 · -3.81 [-7.25, -0.37] · 中期 · 平衡面板 · 扩展 · 等权</title>
+      <line x1="290.626" y1="125.612" x2="290.626" y2="70.228" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="290.626" cy="97.921" r="2.25" fill="#1b5c7d" />
+      <circle cx="290.626" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="290.626" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="290.626" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="290.626" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M08" data-rank="19">
+      <title>M08 · -3.7 [-7.76, 0.36] · 短期 · 平衡面板 · 扩展 · 规模加权</title>
+      <line x1="302.01" y1="129.718" x2="302.01" y2="64.352" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="302.01" cy="97.035" r="2.25" fill="#1b5c7d" />
+      <circle cx="302.01" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="302.01" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="302.01" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="302.01" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M28" data-rank="20">
+      <title>M28 · -3.64 [-7.92, 0.64] · 长期 · 全部 · 扩展 · 规模加权</title>
+      <line x1="313.395" y1="131.006" x2="313.395" y2="62.098" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="313.395" cy="96.552" r="2.25" fill="#1b5c7d" />
+      <circle cx="313.395" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="313.395" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="313.395" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="313.395" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M14" data-rank="21">
+      <title>M14 · -3.62 [-6.08, -1.16] · 中期 · 全部 · 基础 · 规模加权</title>
+      <line x1="324.779" y1="116.194" x2="324.779" y2="76.588" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="324.779" cy="96.391" r="2.25" fill="#1b5c7d" />
+      <circle cx="324.779" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="324.779" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="324.779" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="324.779" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M21" data-rank="22">
+      <title>M21 · -3.48 [-7.55, 0.59] · 中期 · 共同支撑 · 基础 · 等权</title>
+      <line x1="336.163" y1="128.028" x2="336.163" y2="62.501" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="336.163" cy="95.264" r="2.25" fill="#1b5c7d" />
+      <circle cx="336.163" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="336.163" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="336.163" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="336.163" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M20" data-rank="23">
+      <title>M20 · -3.09 [-5.68, -0.5] · 中期 · 平衡面板 · 扩展 · 规模加权</title>
+      <line x1="347.548" y1="112.974" x2="347.548" y2="71.275" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="347.548" cy="92.124" r="2.25" fill="#1b5c7d" />
+      <circle cx="347.548" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="347.548" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="347.548" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="347.548" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M29" data-rank="24">
+      <title>M29 · -3.04 [-7.19, 1.11] · 长期 · 平衡面板 · 基础 · 等权</title>
+      <line x1="358.932" y1="125.13" x2="358.932" y2="58.315" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="358.932" cy="91.722" r="2.25" fill="#1b5c7d" />
+      <circle cx="358.932" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="358.932" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="358.932" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="358.932" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M32" data-rank="25">
+      <title>M32 · -2.58 [-6.04, 0.88] · 长期 · 平衡面板 · 扩展 · 规模加权</title>
+      <line x1="370.316" y1="115.872" x2="370.316" y2="60.166" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="370.316" cy="88.019" r="2.25" fill="#1b5c7d" />
+      <circle cx="370.316" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="370.316" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="370.316" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="370.316" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M30" data-rank="26">
+      <title>M30 · -2 [-6.1, 2.1] · 长期 · 平衡面板 · 基础 · 规模加权</title>
+      <line x1="381.701" y1="116.355" x2="381.701" y2="50.345" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="381.701" cy="83.35" r="2.25" fill="#1b5c7d" />
+      <circle cx="381.701" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="381.701" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="381.701" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="381.701" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M16" data-rank="27">
+      <title>M16 · -1.63 [-5.61, 2.35] · 中期 · 全部 · 扩展 · 规模加权</title>
+      <line x1="393.085" y1="112.41" x2="393.085" y2="48.332" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="393.085" cy="80.371" r="2.25" fill="#1b5c7d" />
+      <circle cx="393.085" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="393.085" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="393.085" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="393.085" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M25" data-rank="28">
+      <title>M25 · -1.46 [-5.18, 2.26] · 长期 · 全部 · 基础 · 等权</title>
+      <line x1="404.469" y1="108.949" x2="404.469" y2="49.057" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="404.469" cy="79.003" r="2.25" fill="#1b5c7d" />
+      <circle cx="404.469" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="404.469" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="404.469" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="404.469" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M09" data-rank="29">
+      <title>M09 · -1.44 [-5.71, 2.83] · 短期 · 共同支撑 · 基础 · 等权</title>
+      <line x1="415.854" y1="113.216" x2="415.854" y2="44.469" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="415.854" cy="78.842" r="2.25" fill="#1b5c7d" />
+      <circle cx="415.854" cy="241.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="415.854" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="415.854" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="415.854" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M34" data-rank="30">
+      <title>M34 · -0.85 [-4.5, 2.8] · 长期 · 共同支撑 · 基础 · 规模加权</title>
+      <line x1="427.238" y1="103.475" x2="427.238" y2="44.71" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="427.238" cy="74.093" r="2.25" fill="#1b5c7d" />
+      <circle cx="427.238" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="427.238" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="427.238" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="427.238" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M31" data-rank="31">
+      <title>M31 · -0.49 [-3.14, 2.16] · 长期 · 平衡面板 · 扩展 · 等权</title>
+      <line x1="438.622" y1="92.527" x2="438.622" y2="49.862" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="438.622" cy="71.194" r="2.25" fill="#1b5c7d" />
+      <circle cx="438.622" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="438.622" cy="290.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="438.622" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="438.622" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M27" data-rank="32">
+      <title>M27 · -0.48 [-4.23, 3.27] · 长期 · 全部 · 扩展 · 等权</title>
+      <line x1="450.007" y1="101.302" x2="450.007" y2="40.927" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="450.007" cy="71.114" r="2.25" fill="#1b5c7d" />
+      <circle cx="450.007" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="450.007" cy="279.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="450.007" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="450.007" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M36" data-rank="33">
+      <title>M36 · -0.45 [-4.13, 3.23] · 长期 · 共同支撑 · 扩展 · 规模加权</title>
+      <line x1="461.391" y1="100.496" x2="461.391" y2="41.249" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="461.391" cy="70.872" r="2.25" fill="#1b5c7d" />
+      <circle cx="461.391" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="461.391" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="461.391" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="461.391" cy="355.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M23" data-rank="34">
+      <title>M23 · 0.23 [-2.94, 3.4] · 中期 · 共同支撑 · 扩展 · 等权</title>
+      <line x1="472.775" y1="90.917" x2="472.775" y2="39.88" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="472.775" cy="65.398" r="2.25" fill="#1b5c7d" />
+      <circle cx="472.775" cy="252.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="472.775" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="472.775" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="472.775" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M35" data-rank="35">
+      <title>M35 · 0.3 [-2.1, 2.7] · 长期 · 共同支撑 · 扩展 · 等权</title>
+      <line x1="484.16" y1="84.155" x2="484.16" y2="45.515" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="484.16" cy="64.835" r="2.25" fill="#1b5c7d" />
+      <circle cx="484.16" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="484.16" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="484.16" cy="328.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="484.16" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+    <g data-id="M33" data-rank="36">
+      <title>M33 · 0.35 [-2.87, 3.57] · 长期 · 共同支撑 · 基础 · 等权</title>
+      <line x1="495.544" y1="90.354" x2="495.544" y2="38.512" stroke="#687e8b" stroke-width="0.72" />
+      <circle cx="495.544" cy="64.433" r="2.25" fill="#1b5c7d" />
+      <circle cx="495.544" cy="263.5" r="2" fill="#161616" data-dimension="0" />
+      <circle cx="495.544" cy="301.5" r="2" fill="#161616" data-dimension="1" />
+      <circle cx="495.544" cy="317.5" r="2" fill="#161616" data-dimension="2" />
+      <circle cx="495.544" cy="344.5" r="2" fill="#161616" data-dimension="3" />
+    </g>
+  </g>
+  <text x="97.092" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">1</text>
+  <text x="142.63" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">5</text>
+  <text x="199.551" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">10</text>
+  <text x="256.473" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">15</text>
+  <text x="313.395" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">20</text>
+  <text x="370.316" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">25</text>
+  <text x="427.238" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">30</text>
+  <text x="495.544" y="200" text-anchor="middle" font-family="Times New Roman, SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="8.5" fill="#161616">36</text>
+</svg>

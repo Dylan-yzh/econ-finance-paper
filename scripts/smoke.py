@@ -63,6 +63,9 @@ async def test(work: Path):
 
             require({"journal_layout", "find_layout_examples"}.issubset(names), "Missing corpus tools")
             require("draw_china_area" in names, "Missing China area tool")
+            econometrics = ("did_event", "trend_sensitivity", "placebo_density", "synthetic_path",
+                            "robustness_forest", "marginal_effects", "specification_curve")
+            require(all("draw_"+k in names for k in econometrics), "Missing econometrics tools")
             special = ("map", "scatter", "heatmap")
             require({"visual_evidence", "draw_exhibit", "build_panel_table"}.issubset(names), "Missing visual tools")
             require(all("draw_" + kind in names for kind in special), "Missing specialist tools")
@@ -116,6 +119,25 @@ async def test(work: Path):
                     require(actual == n and v["items"][0]["pdf_page"]>0,"Visual index mismatch")
                 v = await call("visual_evidence", profile=code, shape="interval", limit=1)
                 require(v["records"] == (78 if code=="cn" else 218),"Shape mismatch")
+                for k in econometrics:
+                    tool = "draw_"+k
+                    src = folder+"/"+k+".json"
+                    dest = "outputs/"+code+"-"+k+".svg"
+                    await call(tool, profile=code, source=folder+"/bars.json", output=dest, reject=True)
+                    await call(tool, profile=code, source="../outside.json", output=dest, reject=True)
+                    result = await call(tool, profile=code, source=src, output=dest)
+                    await call(tool, profile=code, source=src, output=dest, reject=True)
+                    raw = (work/dest).read_bytes()
+                    require(hashlib.sha256(raw).hexdigest() == result["sha256"], "Bad econometric digest")
+                    expected = (ASSETS/"econometrics"/code/(k+".svg")).read_text("utf-8")
+                    require(raw.decode("utf-8") == expected, "Preview mismatch for "+k)
+                group_path = "outputs/"+code+"-groups.svg"
+                await call("draw_marginal_effects", profile=code, source=folder+"/heterogeneity.json",
+                           output=group_path)
+                require((work/group_path).read_text("utf-8") ==
+                        (ASSETS/"econometrics"/code/"heterogeneity.svg").read_text("utf-8"),
+                        "Subgroup example mismatch")
+                print(code, "7 econometric tools and 8 examples verified through MCP")
                 kinds = ("forest","bars","line","panels","pathways","outline","table",*special)
                 if code == "cn":
                     kinds += ("map-city",)
@@ -226,7 +248,7 @@ async def test(work: Path):
             require((work / "existing.svg").read_bytes() == b"existing", "Original was modified")
             require(not (work / "bad.docx").exists(), "Invalid output was published")
             require((work / "paper.json").read_bytes() == original, "Spec was modified")
-            print("PASS: 16 tools registered, bilingual exhibits, Word and path tests.")
+            print("PASS: 23 tools registered, bilingual exhibits, Word and path tests.")
             if not os.environ.get("ECON_TEST_MAPS"):
                 print("Area rendering skipped without ECON_TEST_MAPS. Rejection tests passed.")
 

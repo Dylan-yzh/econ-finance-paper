@@ -1,6 +1,6 @@
 ---
 name: econ-finance-paper
-description: 国内中文与国际英文经济、金融及能源环境实证论文排版。Format English and Chinese economics and finance manuscripts, tables, event studies, choropleths, scatter plots, heatmaps and diagrams. 用于期刊或学术竞赛稿、三线回归表、双重差分事件图、金融组合与CAR表、分级设色地图、散点图、热图、机制图、样本流程和研究思维导图、Word成稿、数表一致性与匿名核对。支持按刊查询中英文版式分布、候选图表原文页码和出版样例。适合指定期刊或按中文应用经济学惯例重排，单纯行情查询和新估计不触发。
+description: 国内中文与国际英文经济、金融及能源环境实证论文排版。Format English and Chinese economics and finance manuscripts, tables, event studies, sensitivity intervals, specification curves, marginal effects, choropleths, scatter plots, heatmaps and diagrams. 用于期刊或学术竞赛稿、三线回归表、多期 DID、平行趋势敏感性、安慰剂核密度、合成控制、稳健性森林图、异质性和边际效应、规格曲线、金融组合与CAR表、分级设色地图、散点图、热图、机制图、样本流程和研究思维导图、Word成稿、数表一致性与匿名核对。支持按刊查询中英文版式分布、候选图表原文页码和出版样例。适合指定期刊或按中文应用经济学惯例重排，单纯行情查询和新估计不触发。
 ---
 
 # 经济金融论文排版
@@ -33,6 +33,16 @@ For a submission follow the current author guide. For a published-style comparis
 5. 中国地图先查[官方原图与用图说明](assets/china/README.md)。省级用 map.json，地级市用 map-city.json，以六位代码定位行政中心。保留国界和南海诸岛附图，专题草图公开前另行送审，不将点位称为市域面。要求省域、市域填色时用 [draw_china_area](assets/china/areas.md)，另传匹配层级的完整全国 GeoJSON。核对岛屿与境界线，区别样本外和缺失值。缺少边界时说明限制，不以点代面。其他地区差异用 `draw_map`，核对区划版本、投影、ID、分母、分档及缺失。点对关系用 `draw_scatter`，默认不拟合。只在明确要求时启用描述性全样本 OLS，换入真实数据时先移除示例中的 `fit`。相关矩阵或正负数值网格用 `draw_heatmap`，核对行列顺序、单位、色标与缺失。见[三种图的输入与自测](assets/exhibits/README.md)。
 6. Use `draw_china_area` for Chinese province or city polygons with a separate complete national GeoJSON. Use `draw_map` for other spatial rates, `draw_scatter` for paired observations and `draw_heatmap` for supplied matrices. Verify the projection and ID join, omit the sample's optional fit unless requested, and fix comparable heatmaps to one scale. Missing data must stay distinct from zero.
 7. Review the target journal before borrowing a form. Use the published page for evidence and a template for execution. Preserve missing values, distinguish pointwise intervals from simultaneous coverage and separate planning maps from tested paths.
+
+## 计量图 / Econometrics
+
+先读[输入和示例](assets/econometrics/README.md)，按需查[原刊中的图号与取舍](assets/econometrics/papers.md)。示例是模拟数据，换成真实结果时同步替换题名、注释、轴单位和区间口径。保留原始设定、未显著结果和缺失记录。
+
+- 多期 DID 用 `draw_did_event`，基期不填系数和区间。交错实施注明估计量与聚合方法。供给 CSV 时可沿用 `draw_event`。
+- 平行趋势敏感性用 `draw_trend_sensitivity`，区分相对幅度、平滑度与原始区间，不能从普通区间猜稳健端点。
+- `draw_placebo_density` 需要安慰剂估计、主估计与带宽。核密度高度不能当作置换 p 值。`draw_synthetic_path` 保留干预前拟合偏差，缺期断开。
+- `draw_robustness_forest` 只标一个基准。`draw_marginal_effects` 可选连续或分组，组间比较须另有差异检验。`draw_specification_curve` 须有每个规格的 ID、区间和完整设定，禁止筛掉不利规格后排序。
+- Use verified inputs only. Label pointwise versus simultaneous coverage, preserve the support of the moderator and distinguish a trend sensitivity bound from a coefficient. A sorted curve is descriptive. No estimator, randomization test or multiplicity adjustment runs automatically.
 
 ## 决定风格
 

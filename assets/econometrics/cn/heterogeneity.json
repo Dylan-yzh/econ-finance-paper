@@ -1,0 +1,55 @@
+{
+  "kind": "marginal_effects",
+  "title": "债券利差的异质性（模拟）",
+  "note": "模拟分组估计。区间为逐点置信区间，未检验组间差异。",
+  "width_mm": 180,
+  "palette": "duo",
+  "xlabel": "利差变化（基点）",
+  "interval": "95% 置信区间",
+  "digits": 1,
+  "rows": [
+    {
+      "group": "规模",
+      "label": "小型",
+      "estimate": -3.1,
+      "lo": -6.8,
+      "hi": 0.2
+    },
+    {
+      "group": "规模",
+      "label": "大型",
+      "estimate": -7.4,
+      "lo": -12.5,
+      "hi": -1.6
+    },
+    {
+      "group": "评级",
+      "label": "投资级",
+      "estimate": -2.2,
+      "lo": -4.1,
+      "hi": 0.5
+    },
+    {
+      "group": "评级",
+      "label": "非投资级",
+      "estimate": -8.6,
+      "lo": -15.3,
+      "hi": -2.3
+    },
+    {
+      "group": "期限",
+      "label": "短期",
+      "estimate": -5.3,
+      "lo": -8.2,
+      "hi": -2.9
+    },
+    {
+      "group": "期限",
+      "label": "长期",
+      "estimate": -4.4,
+      "lo": -9.6,
+      "hi": 1.9
+    }
+  ],
+  "mode": "groups"
+}

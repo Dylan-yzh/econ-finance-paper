@@ -77,6 +77,33 @@ Both editions use the same simulated bond data. Select a title to read the three
 
 The mind map is a separate planning aid. Each PDF includes the equation, regression table, event study, mechanism diagram and sample selection chart.
 
+## Econometric figures
+
+Seven tools, eight displays. Each pair uses the same simulated values. Select an image for the vector original or JSON for editable inputs.
+
+[Published figures and design decisions](assets/econometrics/papers.md) · [Inputs and commands](assets/econometrics/README.md) · [MCP calls](references/mcp-usage.md)
+
+<table>
+  <tr><th width="50%">Multi-period DID event study · <a href="assets/econometrics/en/did_event.json">JSON</a></th><th width="50%">多期 DID 事件研究 · <a href="assets/econometrics/cn/did_event.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/did_event.svg"><img src="assets/econometrics/en/did_event.svg" width="100%" alt="Multi-period DID event study"></a></td><td><a href="assets/econometrics/cn/did_event.svg"><img src="assets/econometrics/cn/did_event.svg" width="100%" alt="多期 DID 事件研究"></a></td></tr>
+  <tr><th width="50%">Parallel trends sensitivity · <a href="assets/econometrics/en/trend_sensitivity.json">JSON</a></th><th width="50%">平行趋势敏感性 · <a href="assets/econometrics/cn/trend_sensitivity.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/trend_sensitivity.svg"><img src="assets/econometrics/en/trend_sensitivity.svg" width="100%" alt="Parallel trends sensitivity"></a></td><td><a href="assets/econometrics/cn/trend_sensitivity.svg"><img src="assets/econometrics/cn/trend_sensitivity.svg" width="100%" alt="平行趋势敏感性"></a></td></tr>
+  <tr><th width="50%">Placebo density · <a href="assets/econometrics/en/placebo_density.json">JSON</a></th><th width="50%">安慰剂核密度 · <a href="assets/econometrics/cn/placebo_density.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/placebo_density.svg"><img src="assets/econometrics/en/placebo_density.svg" width="100%" alt="Placebo density"></a></td><td><a href="assets/econometrics/cn/placebo_density.svg"><img src="assets/econometrics/cn/placebo_density.svg" width="100%" alt="安慰剂核密度"></a></td></tr>
+  <tr><th width="50%">Synthetic control paths · <a href="assets/econometrics/en/synthetic_path.json">JSON</a></th><th width="50%">合成控制拟合路径 · <a href="assets/econometrics/cn/synthetic_path.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/synthetic_path.svg"><img src="assets/econometrics/en/synthetic_path.svg" width="100%" alt="Synthetic control paths"></a></td><td><a href="assets/econometrics/cn/synthetic_path.svg"><img src="assets/econometrics/cn/synthetic_path.svg" width="100%" alt="合成控制拟合路径"></a></td></tr>
+  <tr><th width="50%">Robustness forest plot · <a href="assets/econometrics/en/robustness_forest.json">JSON</a></th><th width="50%">稳健性系数森林图 · <a href="assets/econometrics/cn/robustness_forest.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/robustness_forest.svg"><img src="assets/econometrics/en/robustness_forest.svg" width="100%" alt="Robustness forest plot"></a></td><td><a href="assets/econometrics/cn/robustness_forest.svg"><img src="assets/econometrics/cn/robustness_forest.svg" width="100%" alt="稳健性系数森林图"></a></td></tr>
+  <tr><th width="50%">Heterogeneity and marginal effects · <a href="assets/econometrics/en/marginal_effects.json">JSON</a></th><th width="50%">异质性与边际效应 · <a href="assets/econometrics/cn/marginal_effects.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/marginal_effects.svg"><img src="assets/econometrics/en/marginal_effects.svg" width="100%" alt="Heterogeneity and marginal effects"></a></td><td><a href="assets/econometrics/cn/marginal_effects.svg"><img src="assets/econometrics/cn/marginal_effects.svg" width="100%" alt="异质性与边际效应"></a></td></tr>
+  <tr><th width="50%">Specification curve · <a href="assets/econometrics/en/specification_curve.json">JSON</a></th><th width="50%">规格曲线 · <a href="assets/econometrics/cn/specification_curve.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/specification_curve.svg"><img src="assets/econometrics/en/specification_curve.svg" width="100%" alt="Specification curve"></a></td><td><a href="assets/econometrics/cn/specification_curve.svg"><img src="assets/econometrics/cn/specification_curve.svg" width="100%" alt="规格曲线"></a></td></tr>
+  <tr><th width="50%">Subgroup heterogeneity · <a href="assets/econometrics/en/heterogeneity.json">JSON</a></th><th width="50%">分组异质性 · <a href="assets/econometrics/cn/heterogeneity.json">JSON</a></th></tr>
+  <tr><td><a href="assets/econometrics/en/heterogeneity.svg"><img src="assets/econometrics/en/heterogeneity.svg" width="100%" alt="Subgroup heterogeneity"></a></td><td><a href="assets/econometrics/cn/heterogeneity.svg"><img src="assets/econometrics/cn/heterogeneity.svg" width="100%" alt="分组异质性"></a></td></tr>
+</table>
+
+Supply verified results. The tools do not fit DID or synthetic controls, run HonestDiD or search for specifications. The placebo chart computes a density with the supplied bandwidth.
+
 ## Visual evidence and new templates
 
 The second pass rescanned all 1,000 PDFs. It covers 2,940 figure candidates coded from thumbnails and 4,738 table candidates measured using geometry and pixels. The targeted review comprised 308 checks on 291 distinct pages from 223 articles. We retained 146 unclear figure candidates. Of 100 first mechanism candidates, 84 showed a mechanism diagram. Query the two languages separately.
@@ -202,12 +229,19 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `draw_heatmap` | `{"profile":"en","source":"Example-EN/heatmap.json","output":"heatmap.svg"}` |
 | `build_panel_table` | `{"profile":"en","source":"Example-EN/table.json","output":"grouped.docx"}` |
 | `find_evidence` | `{"profile":"en","query":"Energy Policy","limit":3}` |
+| `draw_did_event` | `{"profile":"en","source":"Example-EN/did_event.json","output":"did_event.svg"}` |
+| `draw_trend_sensitivity` | `{"profile":"en","source":"Example-EN/trend_sensitivity.json","output":"trend_sensitivity.svg"}` |
+| `draw_placebo_density` | `{"profile":"en","source":"Example-EN/placebo_density.json","output":"placebo_density.svg"}` |
+| `draw_synthetic_path` | `{"profile":"en","source":"Example-EN/synthetic_path.json","output":"synthetic_path.svg"}` |
+| `draw_robustness_forest` | `{"profile":"en","source":"Example-EN/robustness_forest.json","output":"robustness_forest.svg"}` |
+| `draw_marginal_effects` | `{"profile":"en","source":"Example-EN/marginal_effects.json","output":"marginal_effects.svg"}` |
+| `draw_specification_curve` | `{"profile":"en","source":"Example-EN/specification_curve.json","output":"specification_curve.svg"}` |
 | `draw_event` | `{"source":"Example-EN/event.csv","output":"event.svg","xlabel":"Year","ylabel":"Spread change (bp)"}` |
 | `draw_diagram` | `{"source":"Example-EN/flow.json","output":"flow.svg"}` |
 | `build_paper` | `{"source":"Example-EN/paper.json","output":"draft.docx"}` |
 | `check_paper` | `{"source":"draft.docx","spec":"Example-EN/paper.json"}` |
 
-Both creation tools write synthetic examples. They do not translate or estimate a user's paper. Set `ECON_TEST_MAPS` to the local boundaries directory for both area renders. The smoke test checks all sixteen tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
+Both creation tools write synthetic examples. They do not translate or estimate a user's paper. Set `ECON_TEST_MAPS` to the local boundaries directory for both area renders. The smoke test checks all 23 tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
 
 ## License and sources
 
