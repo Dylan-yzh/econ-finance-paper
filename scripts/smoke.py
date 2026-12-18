@@ -62,6 +62,7 @@ async def test(work: Path):
                 return obj if obj else json.loads(res.content[0].text)
 
             require({"journal_layout", "find_layout_examples"}.issubset(names), "Missing corpus tools")
+            require("draw_china_area" in names, "Missing China area tool")
             special = ("map", "scatter", "heatmap")
             require({"visual_evidence", "draw_exhibit", "build_panel_table"}.issubset(names), "Missing visual tools")
             require(all("draw_" + kind in names for kind in special), "Missing specialist tools")
@@ -158,6 +159,30 @@ async def test(work: Path):
                             for edge in tree.findall(".//{*}polyline"):
                                 xy=[p.split(",") for p in edge.attrib["points"].split()]
                                 require(all(x==a or y==b for (x,y),(a,b) in zip(xy,xy[1:])),"Not orthogonal")
+                if code == "cn":
+                    (work/"bad.geojson").write_text('{"type":"FeatureCollection","features":[]}', "utf-8")
+                    for bad_path in ("../bad.geojson", "bad.geojson", "bad.json"):
+                        await call("draw_china_area", profile=code, source=folder+"/map.json",
+                                   boundaries=bad_path, output="invalid.svg", reject=True)
+                    require(not (work/"invalid.svg").exists(), "Invalid area sheet published")
+                    if os.environ.get("ECON_TEST_MAPS"):
+                        for level, stem, n in (("province", "map", 34), ("city", "map-city", 293)):
+                            path = level+".geojson"
+                            shutil.copyfile(Path(os.environ["ECON_TEST_MAPS"])/path, work/path)
+                            args = dict(profile=code, source=folder+"/"+stem+".json", boundaries=path,
+                                        output=level+".svg")
+                            response = await call("draw_china_area", **args)
+                            await call("draw_china_area", **args, reject=True)
+                            raw = (work/args["output"]).read_bytes()
+                            require(hashlib.sha256(raw).hexdigest() == response["sha256"], "Bad area output")
+                            tree = ElementTree.fromstring(raw)
+                            require(tree.get("data-geojson-sha256") == hashlib.sha256((work/path).read_bytes()).hexdigest(),
+                                    "Boundary hash mismatch")
+                            areas = tree.find(".//{*}g[@id='areas']")
+                            require(sum(g.get("data-bin") != "excluded" for g in areas) == n, "Sample mismatch")
+                            require(sum(g.get("data-bin") == "missing" for g in areas) == 1, "Lost missing value")
+                            require(len(tree.findall(".//{*}path[@data-type='maritime']")) >= 10, "Lost line")
+                            print(level, len(areas), "area features verified via MCP")
                 print(code, subset["count"], "records, template and exhibits verified")
             for tool in ("draw_exhibit","build_panel_table","draw_map","draw_scatter","draw_heatmap"):
                 await call(tool,profile="all",source="bad.json",output="new.svg",reject=True)
@@ -201,7 +226,9 @@ async def test(work: Path):
             require((work / "existing.svg").read_bytes() == b"existing", "Original was modified")
             require(not (work / "bad.docx").exists(), "Invalid output was published")
             require((work / "paper.json").read_bytes() == original, "Spec was modified")
-            print("PASS: 15 tools, bilingual exhibits (including map, scatter and heatmap), native Word tables, source and path checks.")
+            print("PASS: 16 tools registered, bilingual exhibits, Word and path tests.")
+            if not os.environ.get("ECON_TEST_MAPS"):
+                print("Area rendering skipped without ECON_TEST_MAPS. Rejection tests passed.")
 
 
 if __name__ == "__main__":

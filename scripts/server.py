@@ -31,7 +31,7 @@ except ModuleNotFoundError as exc:
 HERE = Path(__file__).resolve().parent
 INDEX = HERE.parent / "references" / "journals.csv"
 FIELDS = ("journal", "kind", "title", "year", "locator", "observation", "use", "url")
-SIZE = {".csv": 8, ".json": 8, ".docx": 64, ".png": 32, ".jpg": 32, ".jpeg": 32}
+SIZE = {".geojson": 16, ".csv": 8, ".json": 8, ".docx": 64, ".png": 32, ".jpg": 32, ".jpeg": 32}
 DEVICE = re.compile(r"(?i)^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin\$|conout\$)(?:\.|$)")
 
 
@@ -83,7 +83,7 @@ def validate_spec(spec: Path) -> None:
 def invoke(script: str, directory: Path, *args: object) -> str:
     """Run only a packaged Python entry point, with no shell or caller-defined switches."""
     target = HERE / script
-    if script not in {"figures.py", "journal.py", "exhibits.py", "panel_table.py"} or not target.is_file():
+    if script not in {"figures.py", "journal.py", "exhibits.py", "panel_table.py", "china_area.py"} or not target.is_file():
         raise ValueError("Required helper is missing in this installation.")
     python = sys.executable
     if script in {"journal.py", "panel_table.py"}:
@@ -240,6 +240,17 @@ def make_server(root: Path):
     def draw_map(profile: str, source: str, output: str) -> dict:
         """Draw an offline map. Chinese map.json and map-city.json place data at provincial or city seats on the complete official sheet. These local drafts require separate review before publication. Generic choropleths use inline polygons. Use cn/en and a new SVG path."""
         return exhibit(profile, source, output, "exhibits.py", "map")
+
+    @tool
+    def draw_china_area(profile: str, source: str, boundaries: str, output: str) -> dict:
+        """Make an internal China area-fill SVG from map.json or map-city.json and a matching complete national .geojson (16 MiB max). No automatic boundary downloads. Separate review required for publication."""
+        if profile not in ("cn", "en"):
+            raise ValueError("Choose cn or en.")
+        src = local(root, source, (".json",))
+        geo = local(root, boundaries, (".geojson",))
+        result = write_result(root, output, src, "china_area.py", profile, ("--boundaries", str(geo)))
+        result["publication_review_required"] = True
+        return result
 
     @tool
     def draw_scatter(profile: str, source: str, output: str) -> dict:

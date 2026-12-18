@@ -35,6 +35,6 @@ python scripts/exhibits.py en assets/exhibits/en/forest.json -o estimates.svg
 python scripts/panel_table.py cn assets/panel-tables/cn.json -o grouped.docx
 ```
 
-[中国地图](../assets/china/README.md)按省级或地级市行政中心绘制专题点。中国地图与通用分级设色地图均用 `draw_map`，分组散点图用 `draw_scatter`，热图用 `draw_heatmap`。参见[中英文图源、运行命令与边界数据来源](../assets/exhibits/README.md)。地图按 ID 核对地区，散点图在确认需要时才加拟合线，热图保留负号与缺失。跨图比较须固定分档或色标范围。
+[省域、市域填色](../assets/china/areas.md)用 `draw_china_area` 读取配套全国 GeoJSON，保留全部境界线。另有[中国地图](../assets/china/README.md)按省级或地级市行政中心绘制专题点。中国地图与通用分级设色地图均用 `draw_map`，分组散点图用 `draw_scatter`，热图用 `draw_heatmap`。参见[中英文图源、运行命令与边界数据来源](../assets/exhibits/README.md)。地图按 ID 核对地区，散点图在确认需要时才加拟合线，热图保留负号与缺失。跨图比较须固定分档或色标范围。
 
 For the bilingual [map, scatter and heatmap examples](../assets/exhibits/README.md), supply your own region IDs, paired observations or matrix. The literature index calls the heatmap family `matrix`. Use `heatmap` in the rendering JSON. The map generator draws geographic regions. Use the planning template above for a mind map.

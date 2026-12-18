@@ -43,6 +43,7 @@
 | draw_exhibit | `{"profile":"en","source":"International/forest.json","output":"estimates.svg"}` | 横向点区间、折线、分组柱、多面板 SVG |
 | draw_map | `{"profile":"cn","source":"国内示例/map.json","output":"分布.svg"}` | 中国省级行政区中心点，34 个地区 |
 | draw_map | `{"profile":"cn","source":"国内示例/map-city.json","output":"城市.svg"}` | 中国地级市中心点，293 个城市。见[官方底图与使用说明](../assets/china/README.md) |
+| draw_china_area | `{"profile":"cn","source":"国内示例/map.json","boundaries":"maps/province.geojson","output":"省域.svg"}` | [省域和市域填色](../assets/china/areas.md)，另传本地全国 GeoJSON |
 | draw_scatter | `{"profile":"en","source":"International/scatter.json","output":"points.svg"}` | 分组散点，示例显式开启全样本拟合 |
 | draw_heatmap | `{"profile":"cn","source":"国内示例/heatmap.json","output":"相关.svg"}` | 相关矩阵或正负数值网格 |
 | build_panel_table | `{"profile":"cn","source":"国内示例/table.json","output":"分组.docx"}` | 含跨列表头和多组结果的独立原生 Word 表 |
@@ -58,7 +59,7 @@ find_evidence 可选 profile 参数，cn 查国内，en 查国际并以英文返
 
 服务只接受 stdio，按固定工具执行，无远程监听端口。输入须为已有普通文件，不接受绝对路径、上级跳转、软链接、重解析点和硬链接。CSV 和 JSON 单个文件最多 8 MiB，图片 32 MiB，DOCX 64 MiB。每次辅助程序最长运行 90 秒。请在受信任的独立工作目录运行，不与会在处理期间替换目录或文件的进程共享。此接口没有操作系统级隔离能力。
 
-在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖十五项工具、图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
+在完成安装的 Skill 根目录执行下列命令。自测启动真实的 stdio 子进程，读取随包索引并在临时目录中处理模拟数据，覆盖十六项工具。设定 ECON_TEST_MAPS 后可验证省市面图生成，未设置时该工具仅验证拒绝路径。其余测试涵盖图表生成、可编辑表格、改值后检出差异、路径越界和同名拒写。它不修改客户端配置。
 
 ```text
 python -I -B -X utf8 scripts/smoke.py

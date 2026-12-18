@@ -97,6 +97,8 @@ These examples use simulated data and hypothetical pathways. Forest plots preser
 
 ### Maps, scatter plots and heatmaps
 
+[Province and city area fills](assets/china/areas.md) use `draw_china_area` with your local national GeoJSON. Complete geometry, missing values and regions outside the sample remain separate. The original sheet below illustrates the independent point-map workflow.
+
 The Chinese templates use the complete official China sheet, including national borders and the South China Sea inset. [34 provincial units](assets/exhibits/cn/map.json) and [293 prefecture-level cities](assets/exhibits/cn/map-city.json) are represented at administrative seats. The preview shows the original sheet, GS(2021)5448. Local data overlays require separate review before publication. The English template retains the US choropleth. Numerical examples are simulated.
 
 <table>
@@ -195,6 +197,7 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `draw_exhibit` | `{"profile":"en","source":"Example-EN/forest.json","output":"estimates.svg"}` |
 | `draw_map` | `{"profile":"en","source":"Example-EN/map.json","output":"map.svg"}` |
 | `draw_map` | `{"profile":"cn","source":"Example-CN/map-city.json","output":"cities.svg"}` |
+| `draw_china_area` | `{"profile":"cn","source":"Example-CN/map-city.json","boundaries":"maps/city.geojson","output":"city-areas.svg"}` |
 | `draw_scatter` | `{"profile":"en","source":"Example-EN/scatter.json","output":"scatter.svg"}` |
 | `draw_heatmap` | `{"profile":"en","source":"Example-EN/heatmap.json","output":"heatmap.svg"}` |
 | `build_panel_table` | `{"profile":"en","source":"Example-EN/table.json","output":"grouped.docx"}` |
@@ -204,7 +207,7 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `build_paper` | `{"source":"Example-EN/paper.json","output":"draft.docx"}` |
 | `check_paper` | `{"source":"draft.docx","spec":"Example-EN/paper.json"}` |
 
-Both creation tools write synthetic examples. They do not translate or estimate a user's paper. The smoke test exercises all fifteen tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
+Both creation tools write synthetic examples. They do not translate or estimate a user's paper. Set `ECON_TEST_MAPS` to the local boundaries directory for both area renders. The smoke test checks all sixteen tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
 
 ## License and sources
 
