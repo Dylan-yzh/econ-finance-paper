@@ -1,6 +1,6 @@
 # Econ Finance Paper
 
-[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [Layout data](references/layout/report-en.md) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [Visual evidence](#visual-evidence-and-new-templates) · [MIT license](LICENSE)
+[简体中文](README.zh-CN.md) · [Quick start](#build-your-first-manuscript) · [Layout data](references/layout/report-en.md) · [English files](assets/profiles/en/) · [中文源文件](assets/profiles/cn/) · [Visual evidence](#visual-evidence-and-new-templates) · [Client tests & MCP refresh](#client-tests-and-mcp-refresh) · [MIT license](LICENSE)
 
 Build editable Word manuscripts, regression tables and figures for economics and finance. Use the Python scripts, the [editorial skill](SKILL.md) or a [local MCP server](#local-mcp-server).
 
@@ -81,7 +81,7 @@ The mind map is a separate planning aid. Each PDF includes the equation, regress
 
 Seven tools, eight displays. Each pair uses the same simulated values. Select an image for the vector original or JSON for editable inputs.
 
-[Published figures and design decisions](assets/econometrics/papers.md) · [Inputs and commands](assets/econometrics/README.md) · [MCP calls](references/mcp-usage.md)
+[Published figures and design decisions](assets/econometrics/papers.md) · [Inputs and commands](assets/econometrics/README.md) · [MCP calls](references/mcp-usage.md) · [42/42 client calls passed](#client-tests-and-mcp-refresh)
 
 <table>
   <tr><th width="50%">Multi-period DID event study · <a href="assets/econometrics/en/did_event.json">JSON</a></th><th width="50%">多期 DID 事件研究 · <a href="assets/econometrics/cn/did_event.json">JSON</a></th></tr>
@@ -242,6 +242,24 @@ The server uses stdio. Its file arguments are relative to the configured workspa
 | `check_paper` | `{"source":"draft.docx","spec":"Example-EN/paper.json"}` |
 
 Both creation tools write synthetic examples. They do not translate or estimate a user's paper. Set `ECON_TEST_MAPS` to the local boundaries directory for both area renders. The smoke test checks all 23 tools in a temporary directory, including refusal to overwrite existing files and detection of altered table entries.
+
+## Client tests and MCP refresh
+
+**42/42 calls passed.** Each client ran the [seven econometric tools](#econometric-figures) with simulated Chinese and English inputs at [commit `3fff93c`](https://github.com/Dylan-yzh/econ-finance-paper/tree/3fff93ce1b55df5a34cdf221224de65f4164de8d/assets/econometrics). Each SVG parsed successfully, had the expected language tag and matched the SHA-256 of its published example. The marginal effects test used the continuous example. The grouped view was not counted separately. These checks cover rendering and file output only.
+
+| Client | Chinese | English | What refreshed the tool list after the update |
+| --- | ---: | ---: | --- |
+| Codex | 7/7 | 7/7 | Start a new conversation in the same project and call MCP there. An existing conversation may retain the old list. |
+| Claude Desktop (Linux inside Cubiola) | 7/7 | 7/7 | Save your work, quit Claude completely inside Cubiola (`Ctrl+Q` in this test), reopen it and start a new chat. Reloading the page alone did not work. |
+| Antigravity Desktop | 7/7 | 7/7 | Open **Plugins → Installed → MCP Servers**. Next to `econ-finance-paper`, choose **⋮ → Restart**. The count rose from 9 to 23. |
+
+**Verify the refresh.** The tested revision registers 23 tools. If your client filters the list, look for `draw_did_event` and `draw_specification_curve`. Try this prompt to check that the client can render a figure.
+
+> Use only the econ-finance-paper MCP server. Call `create_en_paper` with `{"folder":"Check-EN"}`. Then call `draw_did_event` with `{"profile":"en","source":"Check-EN/did_event.json","output":"check-en.svg"}`. Return the output path, byte count and SHA-256.
+
+Open `check-en.svg` under `--workspace` and compare it with the [English example](assets/econometrics/en/did_event.svg). For another run, choose a fresh folder and output name and update `source` accordingly.
+
+**Still missing tools?** Check the Python interpreter and absolute `scripts/server.py` path in the [client configuration](#local-mcp-server). If the client runs a separate installed copy, update that copy too. If a tool appears but cannot find its input, check the directory passed to `--workspace`. Paths inside Cubiola can differ from host paths.
 
 ## License and sources
 

@@ -1,6 +1,6 @@
 # 经济金融论文排版
 
-[English](README.md) · [快速开始](#快速开始) · [版式统计](references/layout/report-cn.md) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [图表专项](#图表专项与新模板) · [MIT 许可](LICENSE)
+[English](README.md) · [快速开始](#快速开始) · [版式统计](references/layout/report-cn.md) · [中文源文件](assets/profiles/cn/) · [英文源文件](assets/profiles/en/) · [图表专项](#图表专项与新模板) · [三端实测与 MCP 刷新](#三端实测与-mcp-刷新) · [MIT 许可](LICENSE)
 
 用已有的研究结果生成可编辑的 Word 论文、三线回归表、原生公式和图表。可直接运行 Python 脚本，也可通过 [Skill 和 MCP](#skill-和-mcp) 使用。
 
@@ -81,7 +81,7 @@
 
 七个专用工具，八种图形。所有数值均为模拟数据，同一行的中英文版本使用相同输入。点击图片查看矢量原图，点击 JSON 获取可编辑图源。
 
-[论文原图与设计依据](assets/econometrics/papers.md) · [输入格式与命令](assets/econometrics/README.md) · [MCP 调用](references/mcp-usage.md)
+[论文原图与设计依据](assets/econometrics/papers.md) · [输入格式与命令](assets/econometrics/README.md) · [MCP 调用](references/mcp-usage.md) · [三端实测 42/42 通过](#三端实测与-mcp-刷新)
 
 <table>
   <tr><th width="50%">多期 DID 事件研究 · <a href="assets/econometrics/cn/did_event.json">JSON</a></th><th width="50%">Multi-period DID event study · <a href="assets/econometrics/en/did_event.json">JSON</a></th></tr>
@@ -204,6 +204,24 @@ python -I -B -X utf8 scripts/smoke.py
 - 支持 Skill 的客户端可将完整仓库放在技能目录，保留文件夹名称 `econ-finance-paper`，入口为 [SKILL.md](SKILL.md)。只用命令行时无需注册服务。
 - [本机 MCP 配置和二十三项工具](references/mcp-usage.md)提供期刊查询、两种模拟模板、制图、建稿与核对。客户端中的相对路径以服务器的 `--workspace` 为准。工作目录应与代码目录分开，选择专用项目文件夹。
 - 服务通过标准输入输出运行，只处理本地文件。客户端可能将请求和结果交给模型提供方。敏感数据应遵守原始授权和所在机构的共享要求。
+
+## 三端实测与 MCP 刷新
+
+**42/42 次调用通过。** 在[实测版本 `3fff93c`](https://github.com/Dylan-yzh/econ-finance-paper/tree/3fff93ce1b55df5a34cdf221224de65f4164de8d/assets/econometrics) 上，三个客户端分别用中英文模拟数据调用了[七种计量制图工具](#计量经济学制图)。每张 SVG 均可解析，语言标记正确，SHA-256 与对应的发布版样图一致。边际效应使用连续变量示例，分组图未单独计入。测试范围为制图与文件输出，不含模型估计。
+
+| 客户端 | 中文 | 英文 | 更新代码后，本次生效的刷新操作 |
+| --- | ---: | ---: | --- |
+| Codex | 7/7 | 7/7 | 在同一项目开启新会话，从新会话调用 MCP。旧会话可能保留旧工具列表。 |
+| Claude Desktop（Cubiola 内的 Linux 版） | 7/7 | 7/7 | 在 Cubiola 内保存工作，完全退出 Claude（本次用 `Ctrl+Q`），重新打开并新建对话。仅刷新页面未生效。 |
+| Antigravity Desktop | 7/7 | 7/7 | 打开 **Plugins → Installed → MCP Servers**，在 `econ-finance-paper` 右侧选择 **⋮ → Restart**。本次工具数从 9 增至 23。 |
+
+**刷新后验证。** 实测版本完整注册 23 个工具。若客户端只显示部分工具，先查找 `draw_did_event` 和 `draw_specification_curve`。可以把下面这段发给客户端，验证能否实际出图。
+
+> 只用 econ-finance-paper MCP。先调用 `create_cn_paper`，参数为 `{"folder":"Check-CN"}`。再调用 `draw_did_event`，参数为 `{"profile":"cn","source":"Check-CN/did_event.json","output":"check-cn.svg"}`。请返回输出路径、字节数和 SHA-256。
+
+打开 `--workspace` 下的 `check-cn.svg`，与[中文样图](assets/econometrics/cn/did_event.svg)对照。重测时换用未占用的文件夹名和输出名，同步修改 `source`。
+
+**仍看不到新工具？** 检查[客户端启动配置](references/mcp-usage.md)中的 Python 解释器和 `scripts/server.py` 绝对路径。若客户端用的是单独安装的副本，也要更新该副本。工具可见但找不到输入时，核对 `--workspace` 指向的目录，尤其注意 Cubiola 内的路径与宿主机路径可能不同。
 
 ## 版权与来源
 
